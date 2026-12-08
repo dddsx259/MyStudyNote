@@ -1,0 +1,291 @@
+semiconductor	半导体
+transistor	晶体管
+BJT	双极性结型晶体管,bipolar junction transistor
+Bipolar Junction Transistor	双极结型晶体管
+MOS	金属-氧化物-半导体晶体管，Metal-Oxide-Semiconductor Transistor
+Metal-Oxide-Semiconductor Transistor	金属-氧化物-半导体晶体管
+optoelectronics	光电子学
+resistor	电阻
+capacitor	电容
+inductor	电感
+Passive Device	被动元件 (无源器件)
+Active Device	主动元件 (有源器件)
+electric charge flow	电荷流
+pn junctions	pn 结
+insulator	绝缘体
+impurity atoms	杂质原子
+Charge Carrier	载流子
+IV characteristics	伏安特性
+valence electrons	价电子，即外层电子
+covalent bond	共价键
+free electrons	自由电子
+holes	空穴
+Energy Band	能带
+valence band	价带
+band gap	能隙
+energy level	能级
+orders of magnitude	数量级
+density	密度
+Silicon	硅
+Electron-Hole Pair Interaction	空穴-电子对
+conduction band	传导带
+donor atom	供电子原子；配位原子（N参杂区中的原子）
+concentration	密度
+acceptor atom	受电子原子；受体原子（P参杂区中的原子
+diode	二极管
+Majority Carriers	多数载流子
+Boolean algebra	布尔代数
+circuit	电路
+gate	栅极
+transistor circuit	晶体管电路：由一个或多个晶体管组成的电路，用于放大、开关或调节电流和电压。
+dopant	掺杂剂
+equilibrium	平衡
+reverse bias	反向偏置
+forward bias	正向偏置
+potential	电位
+electric field	电场
+open circuit	断路，开路
+exponential	指数的
+relatively constant	相对常数关系（相对恒定）
+Bipolar Transistor	双极型晶体管，三极管
+doped Si region	掺杂硅区
+polarity	极性
+base	基极
+collector	集电极
+Transconductance	跨导
+parameter	参数
+dielectric	绝缘体的，电介质的
+dielectric material	介电材料：一种具有高电阻性能的材料，能够在电场中存储电荷而不导电。常用于电容器、绝缘材料等领域。
+Parallel-plate Capacitor	平行板电容器
+oxide	氧化物
+Si substrate	硅衬底
+MOSFET	金属氧化物半导体场效应晶体管（Metal-Oxide -Semiconductor Field Effect Transistor）
+channel	沟道（微电子学），信道（通信学）
+source	源极，电源
+drain	（场效应晶体管的）漏极
+positive potential	正电位
+negative potential	负电位
+metal gate	金属栅极
+depletion region	耗尽区：在PN结中，由于扩散过程，少数载流子被耗尽而形成的区域。
+inversion layer	反转层
+Negative Ions	负离子
+CMOS	互补金属氧化物半导体（Complementary Metal-Oxide-Semiconductor Transistor）
+asic	特定用途集成电路（application specific integrated circuit）
+microcontroller chips	微控制器芯片，单片机芯片
+microprocessor	微处理器
+n-well	n阱
+power utilization	能量利用
+noise immunity	抗干扰
+Moore’s Law	摩尔定律
+miniaturization	小型化
+atomic level	原子级别
+Optical absorption	光学吸收
+incident photon	入射光子
+photon	光子
+surmount	跨越
+bandgap	能带隙
+Photodetector	光学探测器
+Recombination	复合，在半导体中，电子从导带跃迁回到价带并填补空穴的过程
+ Luminescence	发光，物质吸收能量后重新发射光子的现象
+lattice vibration	晶格振动
+phonons	声子
+LED	发光二极管（light-emitting diode）
+light-emitting diode	发光二极管
+IR	红外辐射（Infrared Radiation）
+Infrared Radiation	红外辐射
+visible	可见光
+electroluminescence	[电子] 场致发光电
+LCD	液晶显示屏（liquid crystal display）
+liquid crystal display	液晶显示屏
+Analog Communication	模拟通信
+Modulator	调制器
+Demodulator	解调器
+Message signal	信息信号
+Transmitted signal	发送信号
+source coding	源编码
+channel coding	信道编码
+fidelity	保真度
+Source encoder	信源编码器
+Channel encoder	信道编码器
+distortion	失真
+redundancy	冗余
+transmitted waveform	发射波形
+cellular	蜂窝网络
+propagation	传播，传播方向
+multipath	多路径的
+multipath propagation for wireless	无线多径传播
+thermal noise	热噪声
+Hard Decision	硬决策
+Soft Decision	软决策
+sync	同时，同步
+channel equalization	频道均衡
+Channel decoder	通道译码器
+Source decoder	信源译码器
+Signal transmission	信号传输：需要将数字数据转换为可以通过物理通道发送的模拟信号
+Signal reception	信号接收：需要将模拟接收信号转换回数字数据
+Modulation	调制
+Multiplexing	多路复用
+Baseband Transmission	基带传输
+compatible	兼容的
+medium	媒介
+baseband signa	基带信号
+high-frequency signal	高频信号
+carrier	载波
+impractical	不兼容的
+modulate	调制
+magnetic field	磁场
+propagate	传播
+AC generator	交流发电机
+wire	电线
+transverse wave	横波
+Spectrum	光谱，波谱
+Electromagnetic Spectrum	电磁波谱
+frequency	频率
+wavelength	波长
+Broadband Transmission	宽带传输
+sine wave	正弦波
+Sideband	边带
+side frequencie	边频
+side frequency	边频
+frequency domain	频域
+time domain	时域
+AM	 调幅，Amplitude Modulation
+Amplitude Modulation	调频
+Pulse Modulation	脉冲调制
+pulse	脉冲
+rectangular wave	矩形波
+broad spectrum	宽频谱的，广谱的
+harmonic signal	谐波信号，有余弦实部和相同频率的正弦虚部组合的复数信号
+anode	阳极
+cathode	阴极，负极
+H/W	硬件，hardware
+hardware	硬件
+S/W	软件，software
+software	软件
+tangible	有形的
+abstraction	抽象，指通过定义良好的接口封装（低级）细节的过程
+encapsulating	封装
+interface	接口，界面
+layering	分层
+sub-system	子系统
+hierarchy	层次制度
+block diagram	块状图
+boundary	边界
+internal quantity	内部量
+physical quantity	物理量
+Input Device	输入装置
+webcam	网络摄像头
+monitor	显示器
+Arithmetic operation	算术运算
+memory system	存储系统
+ALU	算术逻辑单元，Arithmetic and Logic Unit
+Arithmetic and Logic Unit	算术逻辑单元
+Bit operations	位运算：一种计算机程序中的运算，它对二进制数的每一位进行操作，包括位移、与、或、异或、取反等操作。
+Control Unit	控制单元：计算机中央处理器的一部分，负责指导其运行，将存储在内存中的指令转换为决定数据通路和其他组件操作的信号。
+instruction	指令
+volatile	易丢失的
+direct access device	直接访问设备
+RAM	随机存取存储器，Random Access Memory
+ROM	只读存储器，read only memory
+latency	延迟时间
+cache	缓存
+execute	执行
+Embedded System	嵌入式系统
+Edge computing	边缘计算
+Sequential Processor	顺序计算器
+Parallel Processor	并行处理器
+sequential serial processing	顺序串行处理
+GPU-Accelerated Computing	GPU加速计算
+offload	卸载
+compute intensive portion	计算密集型部分
+interpreter	编译器
+machine instruction	机器指令
+network address	网络地址
+LAN	局域网，local area network
+WAN	广域网，wide area network
+ubiquitous computing	普适计算
+Analog System	模拟系统
+Analog Data	模拟数据
+discrete	离散的
+Binary Data	二进制数据
+Sampling	抽样
+Quantization	量子化
+ADC	模拟数字转换器，Analog to Digital Converter
+robust	鲁棒性（抗干扰能力）
+DAC	数字模拟转换器，Digital-to-Analog Converter
+remainder	余数
+MSB	最高有效位,the Most Significant Bit
+loop	循环
+combinational	可复合的
+electron	电子
+proton	质子
+neutron	中子
+nucleus	原子核
+orbit	轨道
+electrically NEUTRAL	电中性
+Atomic number	原子序数
+Valence electron	价电子
+outermost orbit	最外层轨道
+Free electron	自由电子
+positive charged terminal	电源正极
+negative charged terminal	电源负极
+potential difference	电势差
+voltage drop	电压降：电流在电路中流动时沿路径逐渐降低的电势
+Digital multimeter	万用表
+rated voltage	额定电压
+power ratings	功率评级：指特定设备允许通过的最高功率输入。
+rated	额定的
+power usage	用电量：指在特定时间内使用的电力的量度。
+EMF	电动势，Electromotive Force
+electromotive	电动势的
+kinetic	运动的
+kinetic energy	动能
+load	负载
+Faraday's Law	法拉第定律
+induced EMF	感生电动势
+motional EMF	动生电动势
+magnetic flux	磁通量
+Electrical Motor	电机
+Ohm	欧姆，电阻单位
+ampere	安培，电流单位
+volt	伏特，电压单位
+AC	交流电，alternating current
+DC	直流电，direct current
+transformer	变压器
+skin effect	皮肤效应：在高频条件下导体中电流分布的一种特性，导体表面附近的电流比内部大，导致电阻随频率增加而增加
+hertz	赫兹，频率单位
+Thermal Power Plant	火力发电厂
+Steam Turbine	蒸汽轮机
+uranium	铀
+generator	发电机
+Hydroelectric Power Plant	水力发电厂
+potential energy	势能
+Pumped Storage	抽水蓄能
+Wind Turbine	风力涡旋机
+Solar Power Plant	太阳能发电厂
+Concentrated Solar	集中式太阳能：一种太阳能发电技术，通过使用反射器将太阳光线聚焦在一个小区域内，从而产生高温，驱动涡轮机发电。
+lense	透镜
+heliostat	定日镜；日光反射装置
+Transmission Loss	传输损耗
+Physical 2-terminal energy-dissipative device	物理双端能量耗散器件
+Series circuit	串联电路
+Parallel circuit	并联电路
+closed loop	闭环
+Delta-Star Transformation	星形-三角形变换
+Cell	电池
+phasor	相量
+amplitude	振幅
+phase angle	相位角
+phase difference	相位差
+phase	相位
+resistive	电阻的
+RMS	(交流电路的)有效值，Root Mean Square
+Farad	法拉，电容单位
+coulomb	库伦，电荷量单位
+Joule	焦耳，能量单位
+tolerance	公差
+inductance	电感
+Henry	亨利，电感单位
+central core、	电感的磁芯
+tuned resonant	振荡电路
+saturation current	饱和电流：通过电离气体或电子管的极限电流，进一步增加电压不会产生更多的电流增加。

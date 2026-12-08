@@ -1,0 +1,46 @@
+ENGG1300 术语
+axial Load：轴向载荷，指作用于物体轴线方向上的力，通常与横向载荷相对
+static system：静态系统
+statically determinate structure:静定结构，指在静力学分析中，可以通过平衡方程求解所有支反力和内力的结构
+beam：梁，横梁
+frame：框架
+pin-jointed trusses：铰接桁架
+cable structure：缆索结构；悬索结构
+stress and atrain：应力和应变，是描述物体受力和变形的概念。应力是物体内部的力分布，而应变是物体由于受力而发生的形变
+Hooke's law：胡克定律
+restraint：约束
+redundancy：冗余（机器、系统等某部件发生故障后的替代装置）
+equilibrium equation：平衡方程
+cross sectional area：横截面积
+be subjected to：被...约束/影响
+equal and opposite：等大反向
+end：端点
+section：截面
+centroid：质心
+under tension：处于张力状态
+axial stress：轴向应力，被定义为力与杆横截面积的比值
+ratio：比例
+prismatic：棱柱的
+distributed loads：分布荷载
+uniformly distributed load ：均匀分布荷载
+triangularly distributed load：三角形荷载
+vertical stress：垂直应力
+Hydrostatic：流体静力学的
+normal to：正交于（垂直）
+cantilever wall：悬臂墙，是一种建于斜坡上的建筑物，主要用于加固土坡或石坡，防止山崩以及土块和石块的落下，从而保护行人和附近建筑物的安全，同时也可防止水土侵蚀
+vertical stress：垂直应力
+material strength：材料强度（the maximum stress that can be resisted by the material），指材料在受到外力作用时抵抗破坏的能力
+tensile：可拉伸的
+strain：应变（改变的长度比原长）
+dimensionless：无量纲量
+deformation：形变
+unit：单位，量纲
+microstrain units：微应变单位，是一种用于测量材料应变的小型单位
+
+
+
+
+
+
+
+

@@ -1,0 +1,363 @@
+ABSTRACT
+ This article examines the role of education in alleviating poverty in a context of high rates of
+ income inequalities. It will argue that despite public attention on the incomes of top earners,
+ education policy has been largely silent on the education of elites. Rather it has focused on
+ extending opportunities to those at the other end of the income distribution. By improving school
+ performance and widening access to higher education, it is claimed that poverty can be alleviated
+ by increasing rates of social mobility from disadvantaged families. This article will highlight
+ several problems with this analysis that amount to a fundamental contradiction at the heart of
+ education policy as a route to poverty reduction.
+ 1. Introduction
+ This article examines the role of education in alleviating poverty in a period of high rates of income inequalities. It will argue that
+ despite public attention on the incomes of top earners, education policy has been largely silent on the education of elites. Rather it has
+ focused on extending opportunities to those at the other end of the income distribution. By improving school performance and
+ widening access to higher education, it is claimed that poverty reduction can be achieved by increasing rates of intergenerational
+ social mobility for students from disadvantaged backgrounds. Much of this policy discourse is consistent with a human capital view of
+ ‘learning equals earning’ which assumes either that supply will create its own demand, or that technological change is skill-biased,
+ leading to a rising demand for a more qualified workforce. Accordingly, education is seen to reduce the risk of poverty on the proviso
+ that students develop the employability skills demanded in the labour market. This article outlines several problems with this
+ analysis, which amounts to a fundamental contradiction at the heart of education policy as a route to poverty reduction. We argue
+ that in respect to poverty reduction the education system is significantly constrained in its potential to ‘compensate for society’
+ (Bernstein, 1970), but this does not mean that education is a waste of time or resources (Caplan, 2018): rather, our argument points
+ to the need for a more holistic and contextual theory that recognises educational reform as a ‘complementary condition’ (Levin &
+ Kelley, 1994) for increasing social justice and individual well-being.
+ 2. Education, social inequality and the false promise of social mobility
+ As is well known, at least amongst social scientists, social and economic inequality differs from place to place but is increasing in  many of them (Piketty, 2014). There is also a growing body of evidence highlighting the negative impact of high levels of inequality
+ of income and wealth on individuals, institutions and societies (Atkinson, 2015; Dorling, 2014; Sachs, 2005; Stiglitz, 2012; Therborn,
+ 2013). In some countries, increases in social and economic inequalities appear to have led to a more prominent and persistent policy
+ narrative around social mobility. For example in the UK a Deputy Prime Minister declared a decade ago that social mobility was a
+ ‘principal goal’ for the government (Ball, 2017) whilst in 2018 a Secretary of State for Education said that social mobility was the
+ ‘core purpose’ of his department (Heselwood, 2018, p. 6). The most recent Conservative Party manifesto states ‘Talent and genius are
+ uniformly distributed throughout the country. Opportunity is not. Now is the time to close that gap’ (Conservative Party, 2019).
+ On a more international stage, the Organisation for Economic Cooperation and Development (OECD) has been vocal and per
+sistent in drawing attention to the nature, causes and implications of inequality and its relationship to social mobility. In A Broken
+ Social Elevator? How to Promote Social Mobility (OECD, 2018a), they provide an extensive account of inter-generational and intra
+generational social mobility in both developed and emerging countries. The major finding is that equality of opportunity is under
+mined by increasingly stark inequalities of outcome, with a general trend since the 1990s towards declining income mobility.
+ Furthermore, ‘earnings mobility prospects tend to be…weaker in countries where inequality is high, and stronger in countries where
+ inequality is low’ and there are ‘no countries which combine high inequality with high mobility’ (ibid, p. 35).
+ It is argued that these increasingly ‘sticky floors’ and ‘sticky ceilings’ have many highly negative consequences. Economic growth,
+ life satisfaction and well-being, social and political cohesion, and the extent to which people identify with democratic values are all in
+ various ways at stake. Alongside its comparative and aggregate analyses of data on a range of indicators, the OECD report also finds
+ evidence of changing attitudes and perceptions:
+ ‘In this context, it is not surprising that there is a growing perception in opinion surveys that societies and economies have become
+ less mobile and this if fuelling growing dissatisfaction with the economic system and hindering social cohesion and political
+ enchantment’ (ibid, p. 20).
+ Linked to the OECD’s broader The Framework for Policy Action on Inclusive Growth (e.g. 2015; 2018b), and recognising the more or
+ less universally declared country-level policy goal of maximising equality of opportunity, the Report (2018a) presents justifications
+ for policies that might contribute to reversing or mitigating these trends, with education continuing to be a prime site for inter
+vention. Targeted public spending on the most effective educational initiatives is the strategy that is viewed as most likely to make a
+ positive difference. The approach is illustrated with a series of examples from different countries, covering a wide range of activity,
+ including: childcare and early childhood education; investing specifically in low-performing schools in disadvantaged areas; avoiding
+ early tracking and selection based on ability; managing school choice to avoid segregation; designing and providing more routes that
+ are equivalent to the academic pathway in upper secondary; preventative measures to reduce school drop-out; dedicated support for
+ school-to-work transitions; improving access to higher education of under-represented groups (including the possibility of ‘class
+based affirmative action or contextual admission’ (p. 45); enhanced lifelong learning opportunities. Finally, the Report offers an
+ equally long list of policy tools that can be tailored to ‘country-specific conditions’ to:
+ ‘help them address one of the defining challenges of our time: promoting social mobility…This is key to fostering a more dynamic,
+ innovative, and most importantly, inclusive and fairer economy and society’ (OECD, 2018a, p. 56).
+ These OECD Reports acknowledge it cannot be assumed that educational investments lead to higher rates of social mobility,
+ despite a correlation between past spending on public education and higher current educational mobility in some countries. They also
+ acknowledge that some existing educational policy and practice may exacerbate social inequalities, a point we return to below. But
+ there are other serious difficulties with this approach. One is that it relies upon, and perhaps promotes ‘policy borrowing’ (Raffe,
+ 2011) of the sort that often flows from the outcomes of PISA (and other international student assessment comparisons), such that
+ important contextual differences are oversimplified and large parts of the world are considered to be ‘a commensurate space of School
+ system performance’, with specific countries taking on the role of the ‘reference society’ (Sellar & Lingard, 2013, p. 464; see also
+ Sahlberg, 2011, 2016). However, whilst important, this is not our immediate concern in this article. Here we will examine the role of
+ education in poverty reduction to expose the false premise on which much of the international policy debate is founded.
+ 3. What’s wrong with current approaches to education and poverty reduction?
+ There is a telling sleight of hand evident in the OECD account described above. Concerns about inequalities in income and wealth
+ are translated into the problem of stagnant or declining social mobility. Despite reference to ‘sticky ceilings’ and ‘opportunity
+ hoarding’, the approach generally recommends actions focused on segments of the lower end of the income distribution. It is re
+defined as a question of breaking the ‘cycle of deprivation’ by giving those from disadvantaged backgrounds more of a chance to
+ compete with those from prosperous families because, by encouraging them to raise their aspirations and take advantage of widening
+ access to education they can rise to the ranks of the middle classes (Brown, 2013). This ‘deficit model’ loses sight of elite reproduction
+ and stops short of exploring the relational dimensions, such as the dynamic inter-dependence of the social and economic processes
+ that appear to be making the rich richer, and the poor poorer (Piketty, 2014; Wilkinson & Pickett, 2009).
+ ‘Sticky floors’ are thus disconnected from ‘sticky ceilings’, and the strong implication is that a policy focus on the former will
+ somehow resolve the problems of the latter, or to put it differently, the reproduction of elite privilege. The fundamental problem of
+ poverty reduction is repositioned as one of ‘fairness’, ensuring that regardless of circumstances individuals have an equal chance to be
+ unequal, regardless of how large the prizes offered to the winners. Here poverty reduction is individualised rather than treated as a
+ collective problem which is part of the material foundations of society. Below we outline four related reasons for doubting the veracity of policy claims that education reform offers the best route to removing barriers to upward social mobility and poverty
+ reduction, especially in a context of educational, occupational, and economic transformation.
+ 3.1. Human capital and the labour scarcity view of social mobility
+ Most educational reforms aimed at poverty reduction such as those prescribed by the OECD continue to be premised on human
+ capital assumptions. Although there are different strands to the theory (Lauder, Brown, & Cheung, 2018), they share the same policy
+ solutions which view educational investment as offering the best prospects for achieving poverty reduction through increasing
+ educational opportunities and narrowing wage inequalities (Goldin & Katz, 2008). Gary Becker argued that:
+ ‘instead of assuming that differences in earnings mainly reflected whether workers held “good” or “bad” jobs, the human capital
+ approach assumed that earnings mainly measure how much workers had invested in their skills and knowledge. According to this
+ view, earnings would rise with the amount invested in education and training. On this interpretation, good jobs are mainly jobs
+ held by workers who have invested a lot in their human capital’ (Becker, 2011, xiii).
+ Along with Schultz (1993), Becker also argued that educational investment offered a universal theory, applicable to both de
+veloped and emerging economies as a way of tackling educational disadvantage.
+ More recently Hanushek and Woessmann (2015) attempted to refine this model by arguing that the standard measures of human
+ capital, based on years of education or level of attainment (qualifications), are inadequate because ‘the amount of learning per year of
+ schooling varies dramatically across countries’ (p.27). They also argue that qualifications do not capture the range of cognitive skills
+ that contribute to individual productivity, especially in a context of rapid technological change. But investments in education remain
+ key because ‘improvements in school outcomes lead to added GDP growth that could dramatically change the future prosperity of a
+ country’ (p.173). Likewise, much of the recent economics literature on the impact of new technologies and automation of occupa
+tional roles has focused on the relationship between skills and changing job tasks. Again, education is viewed as key to increasing
+ labour market opportunities and reducing income inequalities, and it is assumed that the education system can be reformed to meet
+ these rapidly changing needs of industry (Autor, 2015; Schwab, 2016).
+ Here we want to argue that the central thesis of human capital theory is fundamentally flawed because it is based on a labour
+ scarcity model, whereas poverty reduction needs to be studied from the perspective of job scarcity (Brown, Lauder, & Cheung, 2020).
+ Alabour scarcity model assumes that income distribution in market economies rests on citizens possessing (or acquiring) ‘a bundle of
+ valuable “human capital” that, due to its scarcity, generates a flow of income over the career path’ (Autor, 2015: 28).’ In contexts
+ where there are increasing numbers of occupational opportunities requiring higher levels of educational achievement, labour scarcity
+ may offer a viable policy approach. Indeed, the increasing investments in education systems in North America and Europe in the
+ second-half of the twentieth century were widely assumed to explain relatively high levels of social mobility in those continents..
+ But today’s labour markets, in both developed and emerging economies are characterised by a highly contingent relationship
+ between education, jobs and wages. It is a mistake to view educational reform as the main driver of social mobility and poverty
+ reduction. It is not self-evident that educational success will lead to advancement in the labour market. As Ball, suggests we have been
+ offered:
+ ‘a kind of fantasy economy with places for everyone, and located specifically as a responsibility of education…it is assumed [that]
+ education can interrupt social reproduction, even in periods of high unemployment, and if it does not, then (again) schools and
+ teachers are to blame’ (Ball, 2017, pp 197-8).
+ When weapproach the changing relationship between education, labour markets and income distribution from the perspective of
+ ‘job scarcity’, it points to a different conclusion– a serious capacity problem within market economies and at the heart of the world’s
+ labour markets (Brown et al., 2020). This capacity problem is characterised by a growing mismatch between a rising supply of
+ educated workers and a job market failing to deliver the economic prizes that a college or university education was supposed to offer
+ to the many rather than the few.
+ This has important implications for understanding the role of education as an instrument for poverty reduction. Studies of
+ intergenerational social mobility in the twentieth century show that the increasing numbers of students from less privileged back
+grounds entering higher status occupations than those of their parents was primarily due to changes in the occupational structure. In
+ other words, social mobility was the result of an increasing demand for workers in technical, managerial and professional occupa
+tions, for reasons that are, at best, marginally related to educational expansion (Brown, 2013).
+ In today’s labour markets, rather than vast numbers of new high skilled jobs, a large proportion of job openings are ‘replacement’
+ jobs, reflecting both less room at the top and the increasingly segmented ranks (rather than hollowed out) of the middle of the
+ occupational structure (Brown, Lauder, & Ashton, 2011; Holmes & Mayhew, 2012). The US Bureau of Labor Statistics (BLS) (2013)
+ predicted 50.6 million job openings between 2012–2022. Of these, more than two-thirds (67.2 %) would come from replacement
+ needs as existing workers shift jobs or retire, rather than resulting from new areas of economic activity creating new positions. And
+ nearly two-thirds (65.3 %) of total job openings in 2020 are expected to require no more than a high school diploma- a proportion
+ virtually unchanged from 2012.
+ Perhaps of even greater significance is the impact of digital innovation on the future of work that offers little comfort to those who
+ previously predicted a race between education and technology (Frey & Osborne, 2013; Goldin & Katz, 2008). Various studies have
+ produced contrasting conclusions on the scale and timing of jobs likely to be automated. Some claimed that almost half of Americans
+ are in jobs which could be automated over the next 10–20 years. Although such claims are exaggerated there is little evidence to  suggest that new technologies will create more jobs than they replace.1
+ If there is a growing problem of job scarcity, the major source of social mobility will depend on equalising relative life-chances or
+ what Erikson and Goldthorpe (1993) call social ‘fluidity’. Therefore, equalising opportunities for all would entail more downward
+ mobility as middle-class students make room for high-achieving students from working class backgrounds. As Goldthorpe and
+ Jackson (2007) suggest, ‘sustaining rising rates of upward mobility through greater fluidity must mean creating a society in which
+ downward mobility likewise becomes a more common experience, far more so in fact than in the postwar decades.’ (p.542).
+ In considering the role of education in poverty reduction, it is therefore worth reflecting on the fact that even in a period of
+ political consensus, where there was a widespread commitment to organise schooling on a more equal footing (Halsey, 1972), there
+ was little evidence that post World War II educational reforms resulted in a significant weakening in the relationship between social
+ background and education outcomes. If ‘education played little part’ (Goldthorpe & Jackson, 2007: 542), in achieving levels of social
+ mobility achieved in the second-half of the last century, it is difficult to see how the educational system can be organised to achieve
+ poverty reduction today in less favourable economic and political circumstances. This especially applies to countries that have
+ introduced market policies in education, giving parents the freedom to use their material and cultural resources to win a competitive
+ advantage, in what has become an increasing global competition.
+ 3.2. The expansion of higher education has created increasing social congestion: ‘trading up’ or ‘bumping down’?
+ International data shows significant rates of growth in higher education, driven by the view that expanding and widening access
+ can boost productivity at the same time as contributing to social justice. Although the idea that giving students from disadvantaged
+ backgrounds a college or university education as a way to reduce poverty and social deprivation is obviously appealing, it may signal
+ a misunderstanding of the role of educational credentials in the labour market. It ignores the fact that tertiary qualifications operate
+ as positional goods (Hirsch, 1976; Brown, 2000; Adnett & Davies, 2002; Hall, 2012) at least as much as they are taken as a proxy for
+ knowledge or skills. So powerful is this dimension that according to some US-based research, attending a ‘rust belt’ higher education
+ institution comes with a ‘reputational affect’ which is then likely to confirm or consolidate a limited trajectory (Stich, 2012; James,
+ 2014).
+ Although the rapid expansion of global higher education is predicted to continue (Calderon, 2018), it may do little to change the
+ relative position of people in the competition for high status universities and jobs, and could in fact worsen the chances of some. The
+ world’s most prestigious higher education provision is dominated by students with privileged backgrounds (Marginson, 2016), and
+ whilst processes of admission differ in detail, research comparing selection practices in the United States and UK demonstrate parallel
+ and deeply ingrained and cultural and social assumptions (Mountford-Zimdars, 2016). Research focused on the most prestigious
+ ‘Russell Group’ universities in the UK also shows that after decades of policy initiatives (including explicit institutional ‘access
+ agreements’ with a government agency), students from lower class backgrounds and from state schools remained much less likely to
+ apply to elite universities than equally qualified higher class and privately-educated students. These social class effects are com
+pounded by different rates of acceptance, especially by ethnicity (Boliver, 2013; and see Boliver, 2017; James, 2018).
+ The end result is that the expansion of higher education has led to increasing social congestion in the labour market due to what
+ we have described as job scarcity (Brown, 2013). If there are not enough of the jobs people expect in return for the time, effort and
+ money spent on pursuing higher education, there is an increasing mismatch between what is required to get a decent job and what it
+ required to do a decent job. This signals a fundamental crisis in the selection (or sorting) role of education as the political com
+mitment to keep the opportunity bargain alive confronts the realities of contemporary labour markets.
+ Credential inflation (Collins, 1979) is symptomatic of increasing social congestion in the competition for ‘distinction’ (Bourdieu,
+ 1984), fuelling the growth in both undergraduate and postgraduate study as a way of achieving a positional advantage. Bourdieu
+ (1984) observed that:
+ ‘The overproduction of qualifications, and the consequent devaluation, tend to become a structural constant when theoretically
+ equal chances of obtaining qualifications are offered to all the offspring of the bourgeoisie (regardless of birth rank or sex) while
+ the access of other classes to these qualifications also increases (in absolute terms). The strategies which one group may employ to
+ try to escape downclassing and to return to their class trajectory, and those which another group employs to rebuild the inter
+rupted path of a hoped-for trajectory, are now one of the most important factors in the transformation of social structures’ (p.147).
+ These positional imperatives explain why expansion of higher education is judged by some as a welcome extension of educational
+ opportunities, but by others as a threat to those whose families have benefited from education as a route to relatively high paying
+ jobs. This explains why universal higher education has social consequences, or as Hirsch noted ‘the key to personal welfare is…the
+ ability to stay ahead of the crowd. Generalized growth…increases the crush’ (1977:7) 
+ In Education and Jobs: The Great Training Robbery, Ivar Berg (1973) also points to the consequences of mass higher education in
+ America for those who do not get a college or university education. He argued that educational credentials had ‘become the new
+ property in America’, putting in place a ‘heritable set of values…which will most certainly reinforce the formidable class barriers that
+ remain’ (p.183). Acknowledging that there were some benefits to employers of having higher educated workers, Berg observed that
+ the increasing use of higher educational credentials as a screening mechanism ‘effectively consigns large numbers of people, espe
+cially young people, to a social limbo defined by low-skill, no-opportunity jobs in the peripheral labour market’ (p. 183).
+ This analysis seems even more pertinent today. In the context of an over-supply of qualified applicants, employers’ continued
+ preference for recruiting those with higher qualifications and other forms of cultural capital results in a new and more pernicious
+ version of the ‘great training robbery’ that Berg identified. There is a ‘bumping down’ process where over-qualified middle classes are
+ taking lower skilled and more precarious employment, and a consequence of this is to push out those with low academic qualifi
+cations, even if they could do the job to a satisfactory level of performance. This process is fuelled by the distinction between
+ graduates and non-graduates. But to understand the implications of this ‘robbery’ for poverty reduction, we need to see the theft as
+ double-edged. Not only does it under-value those without a graduate qualification, but it is also a form of robbery from those who
+ have made substantial investments of time, effort and money to gain a college or university education but who have not received the
+ job or income they were encouraged to strive for (Keep & Mayhew, 2004).
+ 3.3. Outmoded assumptions about the nature and causes of inequality
+ Further difficulties with contemporary education reforms stem from a failure to move beyond the human capital assumption that
+ income inequalities reflect differences in individual marginal productivity. Where in the past it may have seemed plausible to
+ attribute the distribution of incomes to education (as ‘investment in human capital’ or perhaps as credentials functioning as a
+ reasonable proxy for ability, capacity or productivity), detailed analysis of income distributions (using tax data) over time and across
+ countries throws such assumptions into serious doubt. Here, the work of Piketty presents a direct challenge to conventional thinking.
+ Piketty questions the conventional ‘wisdom’ that inequality decreases as a consequence of economic growth in advanced capitalism
+ (‘Kuznet’s Curve’). The more equitable income distributions in some countries in the mid-twentieth century have typically been seen
+ as evidence of economic growth benefitting most people, including through investment in education. Fig. 1 presents an example of
+ how Piketty’s data and analysis offers a direct challenge to such mainstream assumptions, showing the share of income held by the
+ top 10 per cent of the distribution in five Western economies between 1900 and 2010. Despite differences between the countries
+especially since the 1970s, the trends are quite similar, supporting Piketty’s thesis that the middle period of relative income equality
+ is primarily due to the effects of two world wars and to changes in the occupational structure. Piketty also demonstrates that the
+ dramatic ‘recovery’ of elite incomes since the 1970s, particularly visible in Anglo-Saxon countries, reflects increases in top salaries
+ rather than overall returns on capital.
+ Moeller & Tarlau (2016) and Roine (2017) consider the implications of this kind of analysis for how we understand education. For
+ Roine:
+ ‘…it is striking how much of the income growth is driven by the very top (the top one percent, or even the top 0.1 percent). If  education was the determining factor behind the growing inequalities, we would observe a much broader upswing across the
+ whole upper part of the distribution…Given this development, we have to seek out explanations for how a small number of
+ people, who are admittedly often well-educated, have come to earn so much more of the total in recent decades…’ (Roine, 2017;
+ 48-9).
+ Piketty’s explanation of this latter point does acknowledge that the roles of the highest paid executives (he calls them ‘super
+managers’) may have become more complex with increases in firm size. In other words, they are benefiting from the expansion of
+ transnational companies such as Apple, Google, IBM, etc. into global markets. However, his analysis also points to a ‘failure of
+ corporate governance and…the absence of a rational productivity justification’ (Piketty, 2014, p. 334). Piketty’s view is that to
+ understand inequality we must look well beyond the tools of economics, to political, cultural and global shifts in social norms,
+ including the role of market ideology justifying low rates of personal and corporate taxation. He mentions the strong possibility that
+ the explosion of top incomes is a form of ‘meritocratic extremism’, which refers to the way some societies appear to need to identify
+ specific individuals as ‘winners’ and to provide them with very high rewards if ‘they seem to have been selected on the basis of their
+ intrinsic merits rather than birth or background’ (ibid). He also points to the significance of the highest paid executives setting their
+ own salaries, and to tax laws which, since 1980, have provided strong incentives for them to demand ever higher incomes, especially
+ in the United States and United Kingdom, notwithstanding significant national differences in the distribution of income shown in
+ Fig. 1.
+ Although income inequalities have been growing in Sweden they remain much lower there than the United States or United
+ Kingdom. This helps us to understand why poverty reduction needs to focus on the redistribution of income and wealth, rather than
+ the false promise of increasing rates of intergenerational social mobility through educational expansion. We’ve shown that even the
+ OECD recognises that no country has combined high inequality with high mobility, in failing to recognised the close relationship
+ between ‘sticky floors’ and ‘sticky ceilings’ they downplay the detrimental impact of inequality on individual quality of life as well as
+ life chances.
+ Wilkinson and Pickett (2009) compared 21 rich countries by plotting the level of inequality against an index for health and social
+ problems (which include life expectancy, homicides, low educational achievement, obesity, mental illness, and others). Having
+ shown that there is no general association between the incidence of such problems and average income in these rich countries, they
+ go on to demonstrate a strong and positive correlation between these problems and inequality. Their analysis suggests that inequality
+ has pernicious effects, such as eroding trust, increasing anxiety, encouraging excessive consumption, and damaging health. Fur
+thermore, they suggest that for eleven different areas of health and social problems, outcomes are significantly worse in more unequal
+ countries, whether these are rich or poor. Most central to our current concerns, Wilkinson & Pickett highlight the need to narrow
+ inequalities in income and wealth to have any chance of alleviating poverty:
+ ‘…the quality of social relations…is built on material foundations. The scale of income differences has a powerful effect on how
+ we relate to each other. Rather than blaming parents, religion, values, education or the penal system, we…show that the scale of
+ inequality provides a powerful policy lever on the psychological wellbeing of all of us…both the broken society and the broken
+ economy resulted from the growth of inequality’ (pp. 4–5).
+ 3.4. Education as panacea
+ In his discussion of meritocracy and social mobility, Ball draws attention to deep-seated political and ideological divisions around
+ educational means and ends, and to the production of a strong rhetoric in which education framed in ‘traditional’ terms is presented
+ as the ‘answer’ to some of the very divisions it has generated. Here, debates about the whole range of life-chances are reduced to the
+ nature of educational provision and individual responses to it. For Ball, this idea of social mobility is more ‘slogan’ than ‘concept’,
+ ‘focusing attention on the “problem” of schools rather than the problem of the economy’ (Ball, 2017). Nevertheless, we’ve show how
+ education as a route to poverty reduction via social mobility persists as a widespread view, and its plausibility is no doubt bolstered
+ where policy rhetoric emphasises meritocracy, individualism and the role of market competition. Yet we would argue that it is also
+ the nature of education as a social institution that makes such a view of social mobility appear legitimate. There are two aspects to
+ consider, namely the sheer breadth of endeavour subsumed under the heading ‘education’, and the extent to which, at least in
+ developed capitalist societies, education may be a vehicle for the reproduction of social (including economic) inequalities.
+ Educational activities can of course support fundamental and largely positive changes for individuals, societies and economies.
+ For example, the role of education in social and economic development is broadly well evidenced. The Global Partnership for
+ Education and the World Bank Group have overseen investments of many billions of dollars designed to help realise Millennium
+ Development Goals agreed in Dakar in 2000, such as the provision of universal primary education and promoting the empowerment
+ of women3 . At least in the terms of mainstream economic models, the evidence for educational investment as a basis for economic
+ growth has also produced some positive results (Montenegro & Patrinos, 2014). But arguments for and about education are not
+ confined to economics.
+ There are many different perspectives and conceptualisations of education that contribute to our understanding of its significance
+ for people and the lives they have. For example, a celebrated and influential analysis is to be found in the work of the Brazilian  educator Paolo Freire, 2005. For Freire, educational activity was never ‘neutral’ (that is, it produces either conformity to existing
+ subjugation, or empowerment), and the literacy programmes he supported in Brazil and elsewhere were a vehicle for radical social
+ change amongst oppressed groups. In richer countries too, the effects of education in changing the lives of some individuals are
+ readily apparent, and the potential for transformation is central in much of the research-based literature on adult education, espe
+cially that in the broadly humanistic psychological tradition (e.g. Brookfield, 1987; Mezirow, 1991).
+ Recent research on higher education inspired by the work of Sen and Nussbaum considers labour market implications alongside a
+ more comprehensive list of capabilities which contribute to human flourishing (e.g. Boni & Walker, 2013), though other (socio
+logical) work has revealed the stresses and strains that can dominate experiences for those whose backgrounds do not include a
+ familiarity with going to university (Bathmaker et al., 2016; Reay, 2017). Such perspectives show us that the lived realities of
+ education– and the actions, hopes, ambitions and outcomes under that umbrella term- add up to a wide range of meanings beyond
+ those that have been most central to economics and also to much policy thinking about social mobility.
+ It must be acknowledged too that educational provision itself has interests (in the Bourdieusian sense), and whether or not driven
+ by explicitly instrumental considerations, educational provision often presents itself as a panacea, making strong claims about its
+ potential to alter life-chances. Added to the sheer breadth of simultaneous purposes and goals under the umbrella term ‘education’,it
+ is perhaps unsurprising that some of it may contribute to perpetuating an individualised, deficit view of social mobility.
+ Afinal reason that the ‘deficit’ concept of social mobility appears persuasive is that it chimes with the strongly individualised view
+ of what educational activity entails, achieves or is capable of achieving (James, 2015). It was Freire that distinguished his radical
+ concept of ‘conscientization’ from what he termed the ‘banking’ concept underpinning mainstream education, which champions
+ individualised acquisition. To the extent that schools focus on such investment in the self, they may lead their students to anticipate a
+ world of work in which it is expected that the individual’s level of income will be the marker of worth that trumps all others. It is well
+ evidenced that despite exceptions, educational institutions also tend to reproduce (or help to reproduce) the large economic and
+ social differences across the backgrounds of learners in a process that many sociologists have sought to understand. In Bourdieu’s
+ analysis this relies on ‘conversion’ between economic, social and cultural forms of capital (Bourdieu, 1986). For a recent analysis of
+ how such processes work at the ‘top end’ in the UK, see Friedman and Lauriston (2019).
+ 4. Conclusion: reframing the debate on education and poverty reduction
+ This article has identified some of the key reasons why the education system is extremely limited in its powers to reducing poverty
+ and increase intergenerational social mobility. The standard policy formula of widening educational access → increasing social mobility
+ →poverty reduction, does not stand up to close scrutiny and may have unintended consequences that serve to undermine the stated
+ purpose of educational reform.
+ This does not mean that education is a wasted investment (Caplan, 2018) or simply an institutional instrument for social re
+production (Bourdieu & Passeron, 1977). But it does mean that education needs to be studied as an integral part of a more holistic and
+ contextual theory that recognises educational reform as a ‘complementary condition’ (Levin & Kelley, 1994) for increasing social
+ justice and individual well-being.
+ In Levin and Kelly’s analysis of education’s contribution to economic competitiveness and productivity, they reject ‘the present
+ view that education almost single-handedly, can solve problems of productivity and competitiveness of the US economy,’ because
+ most of the empirical evidence shows how other factors determine outcomes that make the one factor approach ‘hopelessly naïve and
+ even dangerous’ (1994: 245).4
+ In the study of education and poverty this is highlighted by a consistent failure to acknowledge the sociological distinction
+ between ‘absolute’ and ‘relative’ dimensions of intergenerational social mobility, which have different implications for the role of
+ education in poverty reduction. In circumstances where there are increasing (absolute) numbers of occupational opportunities and
+ not enough qualified people to fill them, the education system can play an important role in extending access to students from less
+ privileged backgrounds in preparing them to benefit from emerging occupational opportunities. However, when the primary source
+ of social mobility depends on the reform of education systems to shift the ‘relative’ odds of academic success in favour of those from
+ poorer backgrounds- in competition with students from more privileged families- there is very little evidence that education is able
+ to succeed in compensating for social inequalities. Whilst education is always likely to have a key role in social mobility, it is more
+ realistically viewed as a complementary condition than as a wholly determining variable. It is clearly necessary to acknowledge and
+ incorporate a much wider range of reforms when seeking to increase social mobility and reduce poverty.
+ Here our analysis points to a poverty of ambition. It is not by chance that much of the focus on poverty reduction through
+ educational reform has been on tackling ‘sticky floors’ rather than ‘sticky ceilings’. For established political parties it is often ex
+pedient to address what are defined as the pathological behaviours of the poor rather than the pathologies of market capitalism.
+ Applying educational solvents to sticky floors can also be presented as a positive agenda in helping more tadpoles to become frogs, to
+ use Tawney’s analogy (see below). But the issue of ‘sticky ceilings’ is politically far more challenging as it poses a direct threat to the  interests and expectations of the middle classes and social elites. Policies aimed at increasing downward social mobility as a com
+plementary condition for enabling able students from poor backgrounds to access better jobs are always going to be difficult in terms
+ of mainstream political support (Atkinson, 2015; Ehrenreich, 1990).
+ Such issues present great difficulties in the realm of politics, but tackling them will not be served by conflations and confusions
+ between different concepts and ideas about equality– especially equality of opportunity, equality of condition, and equality of
+ outcome (Swift, 2004). A. H. Tawney (1964) described the limitations of focusing on equality of opportunity rather the equality of
+ condition- the extent to which positions are unequal. He championed a principle of equal worth, and saw any system tying education
+ to wealth as a ‘barbarity’.
+ Tawney thought it simplistic and unrealistic to advocate the equalisation of opportunities in any crude sense. In his view the main
+ reason ‘equality of opportunity’ is flawed results from a morally inadequate valuation of human beings. Tawney named this the
+ ‘Tadpole Philosophy’, the parallel being that only a small minority of tadpoles become frogs. According to this philosophy ‘the
+ conditions and needs of all were regarded as secondary to the opportunities available to a few’ (Wright, 1987, p. 73). However,
+ Tawney’s key point for current purposes is that a just society is not only judged by the level of social fluidity measured by trends in
+ upwards and downwards social mobility but by the quality of life enjoyed by those who are not socially mobile. It is the quality of life
+ of all, including those living in poverty that should shape the role of education (Brown, 2013). Moreover, the relationship between
+ equality of opportunity and equality of condition is not universal or fixed in time. Recent trends in occupational and economic re
+structuring point to significant changes in the relationship between them that need to be investigated in comparative terms to identify
+ the shifting relationship between education and poverty.
+ Parts of our analysis suggest that education providers often ‘buy into’ the myth that education can remedy or compensate for
+ inequalities in society. There is the real danger here that education in general (and providers in particular), will ultimately be held
+ accountable for the promises that they cannot keep. There is a dilemma here, in that education providers have a strong interest in
+ portraying what they offer as making a significant contribution to individual upward social mobility, whilst at the same time they
+ have a longer-term interest in building a subtle appreciation and consideration of all the other mechanisms that are implicated in
+ current levels of inequality and poverty. Perhaps ideally, education providers could contribute more directly to a re-framing of the
+ debate, confronting the role of education in generating inequality, or even concealing important dynamics by, for example, reifying
+ individual ability or consolidating narrow notions of deficit.
+ There is also a curricular dimension here. In addition to the wide range of skills and capacities it already nurtures, education has a
+ role in helping all young people to better understand the mechanisms that operate to foster inequality. This may include a critical
+ understanding of the way certain assumptions derived from economics find their way into policy; it may also entail challenges to the
+ role of education itself, or to the idea that more education is always a good thing.
+ If we take seriously Tawney’s point that social justice is ultimately about the quality of life enjoyed by those who are not socially
+ mobile– including many of those living below the poverty line- it points to a transformation of education purpose consistent with
+ UNESCO’s goal of ‘ensure inclusive and equitable quality education and promote lifelong learning opportunities for all by 2030.’5
+ This is not simply wishful thinking but a rational response to the collapse of industrial society on which current models of
+ education are based. Our analysis shows that poverty reduction not only depends on a high-quality education for all but a significant
+ redistribution of income, wealth and educational life-chances. Equally, today’s climate emergency not only points to a different kind
+ of technological future in which our understanding of work will be totally transformed, but to an education emergency as a com
+plementary condition for the transformation of human society, rather than simply holding out the prospects of a better economic
+ future to just a few more tadpoles.
+ Appendix A. Supplementary data
+ Supplementary material related to this article can be found, in the online version, at doi:https://doi.org/10.1016/j.ijer.2020.
+ 101537.

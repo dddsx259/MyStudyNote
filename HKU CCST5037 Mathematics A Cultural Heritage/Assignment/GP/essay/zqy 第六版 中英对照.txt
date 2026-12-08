@@ -1,0 +1,135 @@
+Beyond Elegance
+优雅之外
+
+What an Elegant Proof Helps Us Understand
+优雅证明帮我们理解什么
+
+CCST5037 Mathematics A Cultural Heritage
+
+
+1. What the square shows
+1. 这个正方形说明了什么
+
+Sixteen tiles can show why odd numbers add up to a square. Place one tile in a corner, then wrap three around it to make a two-by-two square. Repeat the process. Each time the side length increases by one, the number of tiles added is the next odd number. Figure 1 makes it easy to see why the sum of the first four odd numbers equals 4².
+十六块方砖可以说明为什么奇数之和等于一个平方数. 先在一角放一块砖, 再围上三块, 得到二乘二的正方形. 重复这一过程. 边长每增加一, 新加入的砖数就是下一个奇数. 图 1 使人容易看出: 前四个奇数之和等于 4².
+
+Figure 1 The same 4×4 square can be read as nested odd-number borders or as a chessboard. The border representation preserves how the square grows.
+图 1 同一个 4×4 正方形既可以读作嵌套的奇数边框, 也可以读作棋盘. 边框表示保留了正方形如何增长.
+
+Color those same tiles like a chessboard and the square looks just as orderly. Its alternating colors draw attention to which tiles are neighbors; L-shaped borders draw attention to when each tile was added. Two pleasing arrangements help a reader see different things. For a reader trying to explain a sum of odd numbers, the borders have particular value: they show directly how a sum of successive odd numbers counts the tiles in a square array.
+若把同样这些砖涂成棋盘格, 正方形看起来同样整齐. 交替的颜色把注意力引向哪些砖彼此相邻; L 形边框则把注意力引向每块砖是何时加入的. 两种令人愉悦的排布帮助读者看见不同的东西. 对试图解释奇数之和的读者而言, 边框有特别的价值: 它们直接表明, 连续奇数之和如何清点方形阵列中的砖块.
+
+We say that an elegant presentation can make readers understand an argument, but it is not enough to judge the mathematical value of the argument. Elegant presentation means an economical, well-organized account of an argument. To test how much this has an effect on understanding, ask how quickly and intuitively readers can grasp what relationships there are and what their mathematical significance is. Part of an argument’s mathematical value is in the relationships it explains and new discoveries it may suggest. This distinction matters to anyone who wants to share an argument or theorem with readers. G. H. Hardy’s A Mathematician’s Apology (1940) and Gian-Carlo Rota’s “The Phenomenology of Mathematical Beauty” (1997) give different accounts of what these readers have reason to admire.
+我们说, 优雅的呈现能使读者理解一个论证, 但这不足以评判该论证的数学价值. 优雅的呈现是指对论证所作的精简而组织良好的叙述. 要检验这对理解有多大影响, 可以问: 读者能多快、多直观地把握其中有哪些关系, 以及这些关系的数学意义是什么. 论证之数学价值的一部分, 在于它解释了哪些关系, 以及它可能提示哪些新发现. 这一区分对任何想与读者分享论证或定理的人都很重要. G. H. Hardy 的《一个数学家的辩白》(1940) 与 Gian-Carlo Rota 的《数学美的现象学》(1997) 对这类读者有理由赞赏什么, 给出了不同的说法.
+
+
+2. What Hardy praises and what Rota asks us to explain
+2. Hardy 所赞赏的, 与 Rota 要我们说明的
+
+In A Mathematician’s Apology Hardy says “Beauty is the first test” (1940, §10). His account of Euclid’s proof about primes gives that judgement something concrete to stand on. Let us suppose someone claims to have listed every prime number. Multiply all those primes on the list together and add one. Each listed prime divides the product exactly so dividing the new number by any of them leaves 1 over. But every integer greater than one has a prime divisor. At least one prime must have escaped the list. The new number might be composite itself.
+在《一个数学家的辩白》中, Hardy 说 "美是第一检验标准" (1940, §10). 他对欧几里得关于素数之证明的叙述, 使这一判断有了具体的落脚点. 假设有人声称已列出全部素数. 把表上所有素数相乘再加一. 表中每个素数都整除该乘积, 因此用其中任一个去除这个新数, 余数都是 1. 然而每个大于一的整数都有素因子. 因此至少有一个素数逃出了这张表. 新数本身可能是合数.
+
+Hardy finds “unexpectedness”, “inevitability” and “economy” in such arguments (1940 §18). There seems little reason to add one at first sight. But once we have considered the remainder it is hard to imagine a more economical move: The same one takes care of every prime on the list no matter how long that list gets. The economy of reasoning is not the same as brevity on the page. An editor could cut its presentation short by deleting the sentence about remainders. For a beginner that cut might hide the very feature Hardy likes. Sometimes an extra sentence is needed just to show the reader how little machinery a proof needs (even when it doesn’t add any new information). Even if that sentence adds no new information it can help the reader understand what mathematical significance the step has.
+Hardy 在这类论证中发现 "出人意料" "不可避免" 与 "经济" (1940, §18). 初看似乎没什么理由要加一. 但一旦我们考虑了余数, 就很难想象还有更经济的一步: 同一个 "加一" 对付表上每一个素数, 不论表变得多长. 推理的经济性并不等于纸面上的简短. 编辑可以通过删去关于余数的那句话, 把表述砍短. 对初学者而言, 这一删减可能恰恰遮蔽了 Hardy 所欣赏的特征. 有时需要多写一句, 只是为了让读者看见一个证明所需的工具是何等之少 (即使它并不增加新信息). 即便那句话不增加新信息, 它也能帮助读者理解该步骤的数学意义.
+
+Rota separates elegance of a lecture from beauty of the proof it gives. He takes Hermann Weyl’s proof of equidistribution theorem as an example of beautiful proof which can be given with different degrees of elegance (1997, pp. 177–178). Imagine two lectures that cover almost exactly the same material. The first lecturer introduces every symbol at the beginning and the second just as soon as they become useful. A listener will probably find the second easier to follow because both lecturers have proved the result by the same route but the second presentation is easier into the mathematics.
+Rota 把讲课的优雅与其所给出之证明的美区分开来. 他以 Hermann Weyl 关于一致分布定理的证明为例: 这是一个美丽的证明, 却可以以不同程度的优雅来讲授 (1997, pp. 177–178). 试想两堂课覆盖几乎完全相同的材料. 第一位讲师在开头引入全部符号, 第二位则在每个符号变得有用时才引入. 听者大概会觉得第二次更容易跟上, 因为两位讲师沿同一路线证明了同一结果, 但第二种呈现更容易进入数学本身.
+
+Rota imagines a mathematician who has checked an argument and still asks “What is this good for?” (1997, p. 181). That question can be answered within mathematics itself: a reader might want to know which earlier result the theorem explains or why two problems that look different admit the same solution. Rota calls this gain in understanding enlightenment: knowing why a result is true and what it connects to — not just saying it’s true. He also notes how quickly an experienced mathematician remembers a moment of insight but forgets the work that made it possible (1997, pp. 179–180): What looks immediately compelling to the lecturer may become compelling to a student only after a second example provides the missing connection. The lecturer who remembers only the moment of insight may not realise what the student has yet seen. In that case shortening the lecture would hide the work that makes the argument intelligible.
+Rota 设想一位数学家已核对过论证, 仍会问: "这有什么用?" (1997, p. 181). 这一问题可以在数学内部得到回答: 读者或许想知道该定理解释了此前的哪个结果, 或为何两个看起来不同的问题容许同一解法. Rota 把这种理解上的增益称为启蒙 (enlightenment): 知道一个结果为何为真、它与什么相连——而不只是宣称它为真. 他还指出, 有经验的数学家多么容易记住那一刻洞见, 却忘记使洞见成为可能的那番功夫 (1997, pp. 179–180): 对讲师而言立刻有说服力的东西, 对学生而言或许要等到第二个例子补上缺失的联系之后, 才变得有说服力. 只记住洞见时刻的讲师, 可能意识不到学生尚未看见什么. 在这种情形下, 缩短讲课会遮蔽使论证可理解的那番功夫.
+
+Surprise by itself does not tell us how much a proof has achieved. Rota contests Hardy’s emphasis on surprise: “A result may surprise the mathematician who finds little beauty in it” (1997, p. 172). But Hardy grants surprise and ingenuity to chess problems too (1940 §11); what makes Euclid’s proof different is partly how much else depends on primes (building blocks of arithmetic) (1940 §§14, 18). We take the disagreement to be about how much weight a reader should give an aesthetic response. The surprise of adding one draws attention to an idea worth looking at; to say what makes that idea valuable the reader still needs to explain what it achieves. A proof which doesn’t immediately please might still deepen understanding once a reader sees what connections it opens.
+惊奇本身并不能告诉我们一个证明成就了多少. Rota 挑战 Hardy 对惊奇的强调: "一个结果可能令数学家感到惊奇, 而此人却几乎找不到其中的美" (1997, p. 172). 但 Hardy 也把惊奇与巧妙归于象棋问题 (1940, §11); 使欧几里得证明与众不同的, 部分在于还有多少其他事物依赖于素数 (算术的基石) (1940, §§14, 18). 我们认为, 分歧在于读者应赋予审美反应多大权重. "加一" 带来的惊奇把注意力引向一个值得审视的想法; 要说明是什么使该想法有价值, 读者仍须解释它成就了什么. 一个并不立即令人愉悦的证明, 一旦读者看见它打开了哪些联系, 仍可能加深理解.
+
+
+3. What a second method can teach us
+3. 第二种方法能教给我们什么
+
+Two ways can answer the same mathematical question but make different things visible. In approximating π one method shows how regular polygons approximate a circle and another uses deeper algebraic relationships to calculate an approximation to π directly; in proving that the primes are infinite one method makes the contradiction immediate, the other obtains a different contradiction by linking number theory with analysis. These examples bring Hardy’s and Rota’s views together by showing how economy and elegance can separate from the depth of the mathematics involved.
+两种路径可以回答同一个数学问题, 却使不同的东西变得可见. 在逼近 π 时, 一种方法显示正多边形如何逼近圆, 另一种则利用更深的代数关系直接算出 π 的近似; 在证明素数无穷时, 一种方法使矛盾立刻显现, 另一种则通过把数论与分析相连而得到另一种矛盾. 这些例子把 Hardy 与 Rota 的观点汇合起来: 表明经济与优雅如何可以与所涉数学的深度相分离.
+
+Figure 2 Two methods of approxmating PI
+图 2 逼近 π 的两种方法
+
+Polygon bounds for π tell where the uncertainty is coming from and how to reduce it. More than two thousand years ago in Greece and later in China mathematicians used inscribed and circumscribed polygons to estimate π (Figure 2, left panel). Archimedes showed that perimeters of an inscribed and a circumscribed polygon bracket the circumference of a circle; since circumference = 2 π r those bounds are lower and upper bounds on π. Double the number of sides and the bounds tighten up: with 96 sides Archimedes showed that π lies between 3 + 10/71 and 3 + 1/7 (Archimedes, 1897 Proposition 3). In China Liu Hui estimated π using inscribed polygons in the third century. Zu Chongzhi (5th century) is credited with bounds giving π to seven decimal places in later accounts.
+π 的多边形界限告诉我们不确定性从何而来, 以及如何缩小它. 两千多年前的希腊, 以及后来的中国, 数学家用内接与外切多边形来估计 π (图 2, 左图). 阿基米德表明, 内接与外切多边形的周长夹住圆的周长; 由于周长 = 2πr, 这些界限就是 π 的上下界. 边数加倍则界限收紧: 用 96 边时, 阿基米德表明 π 介于 3 + 10/71 与 3 + 1/7 之间 (Archimedes, 1897, Proposition 3). 在中国, 刘徽于三世纪用内接多边形估计 π. 后世记载把给出七位小数之 π 界限归功于祖冲之 (五世纪).
+
+Ramanujan’s 1914 series for 1/π (Figure 2 right panel) shows how a method can be mathematically rich even if its reasoning is not obvious. Its first term gives π to six decimal places; each subsequent term adds roughly eight more. The formula’s constants like 9801, 26390 and 1103 look arbitrary at first sight but the series is related to modular equations and elliptic functions; one can check how quickly it gives the right digits without knowing why. The polygon diagram shows why its bounds are close together. To see what structures underlie the efficiency of Ramanujan’s series the reader needs a good grounding in relevant algebra. A numerical check will confirm digits while derivation is where those apparently arbitrary constants start to make sense.
+Ramanujan 1914 年关于 1/π 的级数 (图 2, 右图) 表明: 一种方法即使其推理并不显而易见, 仍可在数学上丰富. 其第一项给出六位小数的 π; 之后每一项大约再加八位. 公式中的常数如 9801, 26390 与 1103 初看显得任意, 但该级数与模方程和椭圆函数相关; 人们可以在不知其所以然的情况下核对它给出正确位数有多快. 多边形图示表明其界限为何靠得很近. 要看见支撑 Ramanujan 级数之效率的结构, 读者需要对相关代数有扎实基础. 数值核对可以确认位数, 而推导才是那些看似任意的常数开始说得通之处.
+
+Euclid’s proof shows what a proof can do with one move. Let the primes be p1 through p n; let N = p 1 ··· p n + 1; no prime in the list divides N so N has a prime divisor outside the list. With one construction Euclid gives us a counterexample to the claim that the list is complete. This explains why Hardy said of it (1940 §§12, 18) that “it is of the first rank for unexpectedness, inevitability and economy”. The pleasure is seeing that one move does it all. We don’t need to know where the missing prime lies or how the primes are distributed. Divisibility already gives the information needed to settle the question.
+欧几里得的证明表明, 一个证明用一步能做成什么. 设素数为 p₁ 到 pₙ; 令 N = p₁···pₙ + 1; 表中没有素数整除 N, 因此 N 有一个表外的素因子. 凭一次构造, 欧几里得就给出了 "表已完备" 这一主张的反例. 这就解释了 Hardy 为何说它 (1940, §§12, 18) "就出人意料, 不可避免与经济而言属第一流". 愉悦在于看见一步就完成全部. 我们不必知道缺失的素数在哪里, 也不必知道素数如何分布. 整除性已经给出了结案所需的信息.
+
+Euler’s proof of the same theorem makes a connection Euclid doesn’t need: it starts with 1 + 1/2 + 1/3 + 1/4 + … because every positive integer has a unique prime factorisation, expanding the product of geometric series for each prime gives every reciprocal exactly once (Euler, 1744). If there were only finitely many primes then there would be only finitely many factors each with finite sum. Their product is finite but partial sums of harmonic series grow unboundedly. The road seems out of proportion to the destination at first sight but divergence of a series tells us something about the supply of primes; this was later built on analytic number theory. Modern reconstruction isn’t in every detail Euler’s original argument: his 1744 treatment of divergent series is not rigorous by present standards.
+Euler 对同一定理的证明建立了欧几里得所不需要的联系: 它从 1 + 1/2 + 1/3 + 1/4 + … 出发, 因为每个正整数都有唯一素因子分解, 把每个素数对应的几何级数之积展开, 恰好给出每一个倒数一次 (Euler, 1744). 若只有有限多个素数, 则只有有限多个因子, 且每个因子的和都有限. 它们的乘积有限, 但调和级数的部分和无界增长. 初看路线似乎与目的地不成比例, 但级数发散告诉我们关于素数供给的某些事情; 这后来成为解析数论所建立其上的基础. 现代重构并非在每一细节上都是 Euler 的原论证: 他 1744 年对发散级数的处理, 按今日标准并不严格.
+
+Figure 3 Two proofs that there are infinitely many primes.
+图 3 证明存在无穷多素数的两种证明.
+
+The polygon bounds make the next step easy to see, much as Euclid's remainder makes the decisive step in his proof easy to check. Following the other two methods takes more work. Ramanujan's derivation links a calculation of π to modular equations, and Euler's proof links the infinitude of primes to the divergence of the harmonic series. Those links are part of what makes the two methods worth studying.
+多边形界限使下一步容易看见, 正如欧几里得的余数使他证明中的关键一步容易核对. 跟随另外两种方法则需要更多功夫. Ramanujan 的推导把 π 的计算与模方程相连, Euler 的证明把素数无穷与调和级数发散相连. 这些联系正是使两种方法值得研习的部分原因.
+
+
+4. Why humans crave elegance—and what AI reveals about mathematical depth
+4. 人为何渴求优雅——以及 AI 揭示了数学深度的什么
+
+Mathematicians have reasons to be choosy even when the shortest route does not lead to the most. To see that the remainder is one requires the reader to keep little in mind. Following Euler’s argument takes more work. You have to remember the individual geometric series while figuring out what their product has to do with harmonic series.
+即便最短路线并不通向最多, 数学家仍有理由挑剔. 要看出余数是一, 读者只需记住很少东西. 跟随 Euler 的论证则需要更多功夫. 你必须记住各个几何级数, 同时弄清它们的乘积与调和级数有何关系.
+
+Alternating quantifiers show one way a statement can ask more of its reader. The idea of counting alternations of “for all” and “there exists” comes from arithmetical hierarchy (Kleene, 1943). Here the examples are not to assign statements to formal levels but rather illustrate nesting rather than pigeon-holing them. One quantifier suffices to say that for all even numbers their square is even; another adds an alternation: for any number N there exists a prime greater than N; epsilon-delta definition of limit adds another: for all epsilon >0 there exists delta >0 such that for every x satisfying distance condition function value lies within epsilon of limit. A student might follow each clause separately but struggle to keep all three in view: for example he might choose different deltas for each x. Once epsilon is given the task is to find one delta which works for every x satisfying distance condition. Put the three clauses on separate lines in that order and the student checks when same delta has to work for several values of x.
+量词交替显示了一种陈述向读者提出更多要求的方式. 清点 "对所有" 与 "存在" 交替次数的想法来自算术分层 (Kleene, 1943). 此处的例子并非要把陈述归入形式层级, 而是说明嵌套, 而非把它们贴标签归类. 一个量词足以说: 对所有偶数, 其平方为偶; 再一个则加上一次交替: 对任意数 N, 存在大于 N 的素数; 极限的 ε-δ 定义再加一次: 对所有 ε>0, 存在 δ>0, 使得对每个满足距离条件的 x, 函数值落在极限的 ε 邻域内. 学生或许能分别跟上每一分句, 却难以同时把三者置于视野中: 例如他可能为每个 x 选取不同的 δ. 一旦给定 ε, 任务是找到一个对所有满足距离条件的 x 都成立的 δ. 把三个分句按该顺序分行列出, 学生就会核对: 何时同一个 δ 必须对若干个 x 值都管用.
+
+In the lecture on Weyl’s proof having a symbol where it first appears in the argument makes them remember one less thing up to that point. A short explanation of the main idea before technical details gives some idea of what to look for as they work through the proof. Euclid’s proof too can use an extra sentence. Showing that the same remainder occurs for every listed prime lets students see why Hardy liked the economy of adding one.
+在关于 Weyl 证明的课上, 在符号首次出现于论证之处再引入它, 使学生在那一点之前少记一件事. 在技术细节之前对主要想法作简短说明, 能让他们在推演证明时知道该留意什么. 欧几里得的证明也可以多用一句. 表明同一个余数对表上每个素数都出现, 能让学生看见 Hardy 为何欣赏 "加一" 的经济性.
+
+A structural connection may be hard to spot because it draws on fields that the reader does not know well or hard to follow because many steps are needed to establish it. AI systems can sometimes help search across fields or carry out long symbolic derivations, but a derivation still has to be checked. In November 2026 two claims of a proof of Riemann hypothesis appeared. Levent Alpöge, a mathematician at Anthropic said he had found one working with Claude; another human written preprint by Alessandro Maria Masullo also claimed a proof (Nature, 2026). Neither claim was verified when first reported. Nature described Alpöge’s document as “sketchy” and mathematicians found it difficult to digest; Masullo’s paper was under major revision (Nature, 2026). The documents alone did not settle the question: for all the importance of the claim the mathematicians reading Alpöge’s sketch still had to work out how its steps fit together.
+一种结构联系可能难以察觉, 因为它调用读者并不熟悉的领域; 也可能难以跟随, 因为确立它需要许多步骤. AI 系统有时可以帮助跨领域搜索或执行漫长的符号推导, 但推导仍须被核验. 2026 年 11 月出现了两项 Riemann 假设证明的宣称. Anthropic 的数学家 Levent Alpöge 说他与 Claude 合作找到了一份; Alessandro Maria Masullo 的另一份人工撰写预印本也宣称给出证明 (Nature, 2026). 首次报道时两项宣称都未经核实. Nature 称 Alpöge 的文稿 "粗略", 数学家觉得难以消化; Masullo 的论文正在大幅修订 (Nature, 2026). 单凭文稿并未能了结问题: 尽管宣称事关重大, 阅读 Alpöge 草稿的数学家仍须弄清其步骤如何衔接.
+
+To turn the argument into prose that a person could read would take more than 250,000 pages while the Lean formalisation he released runs to about 17 million lines of code in 175,187 files (Alpöge, 2026), both Riemann hypothesis and its generalisation to Dirichlet L-functions (Rubinstein, 2026). Even if every mathematician from the beginning of the subject to today read it for a lifetime they might not finish. Yu Deng (2026 Fields Medalist) said 250,000 pages couldn’t possibly be readable and he would wait until there was a version that could be read (Red Star News, 2026). A WeChat screenshot attributed to him was even more blunt: he wouldn’t look until there was a version of 500 pages or less (Zhihu user, 2026). But after checks by dozens of members of the Lean community the proof is very likely correct (Lean FRO & Mathlib Initiative, 2026; Scientific American, 2026). This is a vivid demonstration of AI’s ability to deal with long complicated information. At the same time a proof that humans cannot understand forces us to ask whether the value of mathematics is (at least in part) determined by our capacity to understand it.
+把该论证写成一个人能够阅读的散文将超过 250,000 页, 而他发布的 Lean 形式化约有 175,187 个文件中的 1700 万行代码 (Alpöge, 2026), 涵盖 Riemann 假设及其向 Dirichlet L-函数的推广 (Rubinstein, 2026). 即便从该学科开端到今日的每一位数学家终生阅读, 也可能读不完. 邓宇 (2026 年 Fields 奖得主) 说 250,000 页不可能可读, 他会等到有可读版本再看 (Red Star News, 2026). 一则归于他的微信截图更为直白: 要等到有 500 页或更短的版本他才看 (Zhihu user, 2026). 但经 Lean 社区数十名成员核验后, 该证明极有可能正确 (Lean FRO & Mathlib Initiative, 2026; Scientific American, 2026). 这生动展示了 AI 处理漫长复杂信息的能力. 与此同时, 一个人类无法理解的证明迫使我们追问: 数学的价值是否 (至少部分地) 取决于我们理解它的能力.
+
+Even after the formal checks are done, the announcements leave mathematicians with work of the sort Rota described. A machine can say each step follows; it cannot say which ideas make the proof work or whether those ideas will help with another problem. Checking a long derivation is one thing; saying what its central idea achieves is another.
+即便形式核验完成之后, 这些公告仍留给数学家 Rota 所描述的那种工作. 机器可以说每一步都随之成立; 它不能说是哪些想法使证明成立, 或这些想法是否有助于另一个问题. 核验漫长推导是一回事; 说明其中心想法成就了什么则是另一回事.
+
+
+5. What elegance lets us judge
+5. 优雅让我们得以评判什么
+
+Ask a student to draw the next border around the four-by-four square. If the student can explain why it takes four tiles along each of two sides and one more at the corner, then the teacher knows that the shape of the border has helped explain where nine comes from. A student might prefer the symmetry of chessboard coloring instead. For a lesson on odd numbers, the teacher could choose which arrangement is in visual order so that students work out how the square grows.
+让学生在四乘四正方形周围画出下一条边框. 若学生能解释为何两条边上各需四块砖、拐角再补一块, 教师便知道边框的形状已帮助说明 "九" 从何而来. 学生或许反而更喜欢棋盘着色的对称. 对一堂关于奇数的课, 教师可以选择哪种排布在视觉上更有序, 以便学生弄清正方形如何增长.
+
+A referee reading a second proof of a known theorem might ask “What does this new argument tell us?”. The first proof may have settled the question with very little machinery. A longer proof might be worth publishing if a connection it uncovers gives us a method we can use on another problem.
+审稿人读到已知定理的第二种证明时, 或许会问: "这一新论证告诉我们什么?". 第一种证明或许以极少的工具就了结了问题. 若更长的证明所揭示的联系给我们一种可用于另一问题的方法, 它仍可能值得发表.
+
+Elegant presentation can make a proof easier to understand. To judge how good the proof is mathematically, we have to ask what it achieves too: a rough first proof may settle a question which has resisted other approaches. When a proof is beautifully presented, we can ask which step made it clear enough for someone else to use?
+优雅的呈现能使证明更容易理解. 要评判证明在数学上有多好, 我们还必须问它成就了什么: 一份粗糙的首次证明或许了结了一个其他路径久攻不下的问题. 当证明被漂亮地呈现时, 我们可以问: 是哪一步使它清晰到足以让他人使用?
+
+
+References
+参考文献
+
+Alpöge, L. (2026, November 20). Note on the proof of the Riemann hypothesis [remark.pdf]. https://alpo.ge/remark.pdf
+
+Archimedes. (1897). Measurement of a circle (T. L. Heath, Trans.). In The works of Archimedes. Cambridge University Press. (Original work approx. 250 BCE)
+
+Euler, L. (1744). Variae observationes circa series infinitas. Commentarii academiae scientiarum Petropolitanae, 9, 160–188. (Euler Archive, E72)
+
+Hardy, G. H. (1940). A mathematician's apology. Cambridge University Press.
+
+Kleene, S. C. (1943). Recursive predicates and quantifiers. Transactions of the American Mathematical Society, 53(1), 41–73.
+
+Lean FRO & Mathlib Initiative. (2026, November 21). Lean verification of the Riemann hypothesis. Lean community blog. https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
+
+Nature. (2026, November 20; updated November 23). Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis. https://www.nature.com/articles/d41586-026-03812-7
+
+Ramanujan, S. (1914). Modular equations and approximations to π. Quarterly Journal of Pure and Applied Mathematics, 45, 350–372. (eq. 44)
+
+Red Star News. (2026, November 22). AI proves the Riemann hypothesis? Yu Deng: No comment until a readable version appears. https://dzrb.dzng.com/general/0/NEWS3834762ZPUKXAKKZXRYO
+
+Rota, G.-C. (1997). The phenomenology of mathematical beauty. Synthese, 111(2), 171–182.
+
+Rubinstein, M. (2026). The Alpöge–Claude proof of the generalized Riemann hypothesis: verification record and exposition (version 2, working draft). University of Waterloo. https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/
+
+Scientific American. (2026, November 20). The AI Riemann hypothesis proof is true, independent mathematicians confirm. https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/
+
+Zhihu user. (2026, November 19). Has the Riemann hypothesis really been proved by Claude? Responses from Terence Tao, Yu Deng and other Fields Medalists [Screenshot of a WeChat conversation]. Zhihu. https://zhuanlan.zhihu.com/p/2107378049335547833

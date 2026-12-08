@@ -1,0 +1,320 @@
+# =============================================================================
+# My Study Notes — .gitignore
+# 目标: 忽略体积大 / 可本地再生 / 环境类文件; 讲义 md 与小课件仍可纳入版本库.
+# 注意: gitignore 无法按「文件大小」过滤; 已 tracked 的大文件需另用
+#   git rm --cached <path> 后才会不再被提交 (本仓库按需手动处理, 勿自动 commit).
+# =============================================================================
+
+# ----- 环境 / 依赖 (体积大) -----
+.conda/
+.venv/
+venv/
+env/
+node_modules/
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# ----- 数据集 / 原始张量 (常数十 MB+) -----
+data/
+**/data/
+**/FashionMNIST/
+**/raw/
+**/*idx3-ubyte*
+**/*idx1-ubyte*
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.npz.gz
+
+# ----- 模型权重 / 实验产物 -----
+wandb/
+**/*.pt
+**/*.pth
+**/*.ckpt
+**/*.safetensors
+**/*.onnx
+# 大 fixture. assignment1-basics/.gitignore 里有 !tests/fixtures/**/*.pt,
+# 会盖过本文件的 **/*.pt, 所以 model.pt 的有效规则写在那个文件末尾.
+SU CS336/assignment1-basics/tests/fixtures/ts_tests/model.pt
+SU CS336/assignment1-basics/tests/fixtures/tinystories_sample_5M.txt
+
+# ----- 浏览器另存 / 压缩包 / 磁盘镜像 (webarchive 常 8MB+) -----
+*.webarchive
+*.dmg
+*.iso
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+# lab/assignment 的 zip 若需入库可对具体路径加 ! 例外
+*.zip
+__MACOSX/
+
+# ----- 可选大部头教材 (Boyd / Bartle / Ross 等, 独立编号于 Lec/textbook/) -----
+**/Lec/textbook/
+
+# ----- 手写扫描 handout (常数 MB 扫描件; 讲义不基于此生成) -----
+**/Lec/handout/
+
+# ----- 学生交稿扫描 / 个人提交包 (保留同目录题目 PDF 与 md; 交稿 PDF 常 1MB+) -----
+**/*-submission.pdf
+**/*_submission.pdf
+**/assignment/**/submission/
+**/lab/**/submission/
+# 若需把某次 .c 终稿入库: git add -f path/to/file.c
+
+# ----- 超大扫描/图片型课件 (单文件常 >10MB; 讲义 md 已覆盖知识点) -----
+# 文件夹已改为空格分词 (旧连字符路径保留一行, 防残留)
+HKU CCST5037 Mathematics A Cultural Heritage/Lec/Lec05 Mathematics and Education/*.pdf
+HKU CCST5037 Mathematics A Cultural Heritage/Lec/Lec06 Student Version/*.pdf
+HKU CCST5037 Mathematics A Cultural Heritage/Lec/Lec07 Non Euclidean Geometry/*.pdf
+HKU CCST5037 Mathematics A Cultural Heritage/Lec/Lec09/*.pdf
+HKU CCST5037 Mathematics A Cultural Heritage/Lec/Lec10 Movies and Literature/*.pdf
+HKU CCST5037 Mathematics A Cultural Heritage/Lec/Lec11 Mathematics and Society/*.pdf
+HKU CCST5037 Mathematics A Cultural Heritage/Lec/Lec05-Mathematics-and-Education/*.pdf
+HKU CCST5037 Mathematics A Cultural Heritage/Lec/Lec06-Student-Version/*.pdf
+HKU CCST5037 Mathematics A Cultural Heritage/Lec/Lec07-Non-Euclidean-Geometry/*.pdf
+HKU CCST5037 Mathematics A Cultural Heritage/Lec/Lec10-Movies-and-Literature/*.pdf
+HKU CCST5037 Mathematics A Cultural Heritage/Lec/Lec11-Mathematics-and-Society/*.pdf
+
+# ----- 大文件挡板 (≥5MB 已盘点; gitignore 不能按字节过滤, 靠路径/类型) -----
+# MATH3603 往年 in-class 扫描 (22–64MB)
+HKU MATH3603 Probability theory/docs/archives/previous/Lec/in-class-notes/
+# MIT 大论文 / 大课件 PDF
+Finished/MIT 6.S978 Deep Generative Models/Lec2/Glow*/
+Finished/MIT 6.S978 Deep Generative Models/Lec1/Deep Image Prior/
+Finished/MIT 6.S978 Deep Generative Models/Lec1/PatchMatch*/
+Finished/MIT 6.S978 Deep Generative Models/Lec1/lec1_intro.pdf
+Finished/MIT 6.S978 Deep Generative Models/Lec2/lec2_vae.pdf
+# CCGL 大阅读 / Presentation
+Finished/HKU CCGL5022 Globalization in Question/Readings/Lec3 Global Culture in Daily Life Food/Watson, 2006.pdf
+Finished/HKU CCGL5022 Globalization in Question/Readings/Lec3 Global Culture in Daily Life Food/Tam, 2002.pdf
+**/Project presentation.pdf
+Finished/HKU CCGL5022 Globalization in Question/Presentation/
+# d2l paddle 与大 cheatsheet
+Finished/Machine Learning & Deep Learning/d2l-zh/paddle/
+Finished/Machine Learning & Deep Learning/COMP3314 Cheatsheet.pdf
+# COMP3366 超大 slides / cheatsheet
+Finished/HKU COMP3366 Quantum algorithms and computer architecture/cheatsheet 3.pdf
+Finished/HKU COMP3366 Quantum algorithms and computer architecture/cheatsheet 3_compressed.pdf
+Finished/HKU COMP3366 Quantum algorithms and computer architecture/Lec 1 note.pdf
+Finished/HKU COMP3366 Quantum algorithms and computer architecture/Lec 4.pdf
+Finished/HKU COMP3366 Quantum algorithms and computer architecture/Lec 7 Implementation.pdf
+Finished/HKU COMP3366 Quantum algorithms and computer architecture/12 QML.pdf
+Finished/HKU COMP3366 Quantum algorithms and computer architecture/13 Supermacy.pdf
+# 其他 Finished 大 PDF
+Finished/HKU MATH2211 Multivariable calculus/HKU MATH2211 note.pdf
+Finished/HKU MATH2102 Linear algebra II/MATH2102 Cheatsheet print version.pdf
+# 当前学期: 扫描感/体积偏大的单份课件 (讲义 md 已覆盖)
+HKU MATH2241 Introduction to mathematical analysis /Lec/Lec08 chapter3 limits of functions part1.pdf
+HKU MATH2241 Introduction to mathematical analysis /Lec/Lec08 chapter3 limits of functions part1 handout.pdf
+# CCST GP 演示稿原件 (未压缩约 130MB, 超过 GitHub 100MB 上限; 压缩版约 1.7MB 仍可入库)
+HKU CCST5037 Mathematics A Cultural Heritage/GP/Presentation/CCST5037 Presentation Slides.pdf
+HKU CCST5037 Mathematics A Cultural Heritage/GP/Presentation/Pre slides draft.pdf
+HKU CCST5037 Mathematics A Cultural Heritage/Assignment/GP/Presentation/CCST5037 Presentation Slides.pdf
+HKU CCST5037 Mathematics A Cultural Heritage/Assignment/GP/Presentation/Pre slides draft.pdf
+# 其他已知 >=50MB (历史已 purge; 防再入库)
+Finished/HKU CCST9049 Metaverse/GP/vermillion/*.apk
+*.apk
+Finished/UCB CS189 Introduction to Machine Learning/docs/machlearn 讲义.pdf
+Finished/HKU CAES1000 Academic English/textbook/testbook/
+# print 构建用浏览器 / Playwright 运行时 (数百 MB)
+cache/print_build/chrome/
+cache/print_build/pylibs/
+cache/print_build/merged_raw.pdf
+# 已 tracked 的大文件需: git rm --cached -- <path> (勿在未请求时 commit)
+
+# ----- C / lab 编译产物 (保留 .c / Makefile / README / lec*_code_example 源码) -----
+*.o
+*.obj
+*.exe
+a.out
+**/lab*/**/lab1-heap
+**/lab*/**/lab2-signal
+**/lab*/**/lab2-singal
+**/lab*/**/lab3-process
+**/lab*/**/lab4-pthread
+**/pid.txt
+**/t1-pid.txt
+
+# ----- Python / Jupyter -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.ipynb_checkpoints/
+.env
+.env.*
+
+# ----- 日志与缓存 (含 course-learning sync cache) -----
+*.log
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+**/.sync-cache.json
+# 若已 tracked: git rm --cached -- '**/docs/.sync-cache.json' 后才停止出现在 status
+
+# ----- OS / 编辑器 -----
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.vscode/
+.idea/
+.cursor/
+*.swp
+*.swo
+*~
+
+# ----- 本地恢复残留 -----
+.git.broken-*/
+Finished/SA CS242/
+
+# ----- 推送体积挡板 (>=5MB; 本地保留, 不入库) -----
+cache/print_build/chunk.*
+cache/print_build/ud/
+Finished/CMU 15-213 Computer Systems/textbook/ComputerBooks.CN-3662-Computer Systems A Programmer's Perspective, 3nd Edition.pdf
+Finished/Foundations of Machine Learning/textbook/Foundations of Machine Learning.pdf
+Finished/Front-end(UW CS571 Building UI)/Lec/lec04-designthinking.pdf
+Finished/HKU CCGL5022 Globalization in Question/Lec/Lec1/Lecture 1 - Without 2026.pdf
+Finished/HKU CCGL5022 Globalization in Question/Lec/Lec1/Lecture 1 - Without 2026.pptx
+Finished/HKU CCGL5022 Globalization in Question/Lec/Lec1/TA_Welcome to CCGL5022!.pptx
+Finished/HKU CCGL5022 Globalization in Question/Lec/Lec2/CCGEL- Lecture 2- Theories. Without.pdf
+Finished/HKU CCGL5022 Globalization in Question/Lec/Lec2/CCGEL- Lecture 2- Theories. Without.pptx
+Finished/HKU CCGL5022 Globalization in Question/Lec/Lec3/Lecture 3 - food- NN. 2026 copy.pdf
+Finished/HKU CCGL5022 Globalization in Question/Lec/Lec3/Lecture 3 - food- NN. 2026 copy.pptx
+Finished/HKU CCGL5022 Globalization in Question/Lec/Lec4/Session 4. Shadow Education. CCC  2026.pptx
+Finished/HKU CCGL5022 Globalization in Question/Lec/Lec4/Shadow Education (1).pdf
+Finished/HKU COMP2120 Computer organization/Lec/Chapter 2.pdf
+Finished/HKU COMP2120 Computer organization/Lec/Chapter8.pdf
+Finished/HKU COMP2396 Object-oriented programming/Lec/Lecture_02_Classes_and_Objects.pdf
+Finished/HKU COMP2396 Object-oriented programming/Lec/Lecture_03_variables_and_arrays.pdf
+Finished/HKU COMP2396 Object-oriented programming/Lec/Lecture_04_State_and_Behavior_of_an_Objects.pdf
+Finished/HKU COMP2396 Object-oriented programming/Lec/Lecture_06_Inheritance.pdf
+Finished/HKU COMP2396 Object-oriented programming/test&quiz/2022Final Exam Paper.pdf
+Finished/HKU COMP3252 Algorithm design and analysis/textbook/CLRS, Introduction to Algorithms 2nd ed. - MIT Faculty.pdf
+Finished/HKU COMP3366 Quantum algorithms and computer architecture/Lec/0 Introduction.pdf
+Finished/HKU COMP3366 Quantum algorithms and computer architecture/Lec/12 QML (preview).pdf
+Finished/HKU COMP3366 Quantum algorithms and computer architecture/Lec/13 Supremacy (preview).pdf
+Finished/HKU COMP3366 Quantum algorithms and computer architecture/Lec/7 Implementation (preview).pdf
+Finished/HKU COMP3366 Quantum algorithms and computer architecture/Lec/7 Implementation.pdf
+Finished/HKU COMP3366 Quantum algorithms and computer architecture/assignment/Assignment 1 3366.pdf
+Finished/HKU COMP3366 Quantum algorithms and computer architecture/cheatsheet/cheatsheet 1.pdf
+Finished/HKU COMP3366 Quantum algorithms and computer architecture/cheatsheet/cheatsheet.pdf
+Finished/HKU COMP3366 Quantum algorithms and computer architecture/textbook/Quantum Computation and Quantum Information 10th Anniversary Edition by Michael A. Nielsen, Isaac L. Chuang.pdf
+Finished/HKU COMP3366 Quantum algorithms and computer architecture/tut/COMP3366_Tutorial_2_Handout.pdf
+Finished/HKU ENGG1300 Engineering mechanics/Lec/1300/pp/2022 Dec.pdf
+Finished/HKU ENGG1300 Engineering mechanics/Lec/1300/pp/2022 May.pdf
+Finished/HKU ENGG1300 Engineering mechanics/Lec/1300/pp/2023 Dec.pdf
+Finished/HKU ENGG1300 Engineering mechanics/Lec/1300/pp/2023 May.pdf
+Finished/HKU ENGG1310 Electricity and electronics/Lec/Topic 1  Microelectronics and Communications/学校slide+cummonication/ENGG1310_L1_SEMI_S7.pdf
+Finished/HKU ENGG1310 Electricity and electronics/Lec/Topic 1  Microelectronics and Communications/学校slide+cummonication/ENGG1310_L2_COMM_S7.pdf
+Finished/HKU ENGG1310 Electricity and electronics/Lec/Topic 2  Computer Engineering  Computer Systems and Applications/ENGG1310_CE_LT1_vtam_UPD.pdf
+Finished/HKU ENGG1310 Electricity and electronics/Lec/Topic 2  Computer Engineering  Computer Systems and Applications/学校slide+cummonication/ENGG1310_CE_LT1_vtam_UPD.pdf
+Finished/HKU ENGG1310 Electricity and electronics/Lec/Topic 3  Electrical Circuits and Systems/学校slide+cummonication/1_Electric Power Systems.pdf
+Finished/HKU ENGG1310 Electricity and electronics/docs/新建文件夹/Topic 1  Microelectronics and Communications/学校slide+cummonication/ENGG1310_L1_SEMI_S7.pdf
+Finished/HKU ENGG1310 Electricity and electronics/docs/新建文件夹/Topic 1  Microelectronics and Communications/学校slide+cummonication/ENGG1310_L2_COMM_S7.pdf
+Finished/HKU ENGG1310 Electricity and electronics/docs/新建文件夹/Topic 2  Computer Engineering  Computer Systems and Applications/ENGG1310_CE_LT1_vtam_UPD.pdf
+Finished/HKU ENGG1310 Electricity and electronics/docs/新建文件夹/Topic 2  Computer Engineering  Computer Systems and Applications/学校slide+cummonication/ENGG1310_CE_LT1_vtam_UPD.pdf
+Finished/HKU ENGG1310 Electricity and electronics/docs/新建文件夹/Topic 3  Electrical Circuits and Systems/学校slide+cummonication/1_Electric Power Systems.pdf
+Finished/HKU ENGG1310 Electricity and electronics/exam-review/P3 复习笔记.docx
+Finished/HKU ENGG1340 Computer programming II/Lec/module1/Linux environment.pdf
+Finished/HKU MATH1851 Calculus and ordinary differential equations/Lec/ojbk/Chapter1_new.pdf
+Finished/HKU MATH1851 Calculus and ordinary differential equations/Lec/ojbk/Chapter2_new.pdf
+Finished/HKU MATH1851 Calculus and ordinary differential equations/exercise/ojbk/Ex2.4.pdf
+Finished/HKU MATH1851 Calculus and ordinary differential equations/exercise/ojbk/Exercises_new.pdf
+Finished/HKU MATH1851 Calculus and ordinary differential equations/exercise/ojbk/Textbook Answers to Exercises - Copy.pdf
+Finished/HKU MATH1851 Calculus and ordinary differential equations/tut/ojbk/T1 Limits_solutions.pdf
+Finished/HKU MATH1851 Calculus and ordinary differential equations/tut/ojbk/T2 Continuity and Tangents_solutions.pdf
+Finished/HKU MATH1851 Calculus and ordinary differential equations/tut/part1/习题/T1 Limits_solutions.pdf
+Finished/HKU MATH1851 Calculus and ordinary differential equations/tut/part1/习题/T2 Continuity and Tangents_solutions.pdf
+Finished/HKU MATH1851 Calculus and ordinary differential equations/tut/part1/习题/T3 Differentiation Techniques_solutions.pdf
+Finished/HKU MATH1851 Calculus and ordinary differential equations/tut/part1/习题/T4 Derivative Applications and FTC_solutions.pdf
+Finished/HKU MATH1851 Calculus and ordinary differential equations/tut/part1/习题/T5 Techniques of Integration_solutions.pdf
+Finished/HKU MATH1851 Calculus and ordinary differential equations/tut/part1/习题/T6 Applications of Integration_solutions.pdf
+Finished/HKU MATH1851 Calculus and ordinary differential equations/tut/正在进行/T4 Derivative Applications and FTC_solutions.pdf
+Finished/HKU MATH1851 Calculus and ordinary differential equations/tut/正在进行/T5 Techniques of Integration_solutions.pdf
+Finished/HKU MATH1851 Calculus and ordinary differential equations/tut/正在进行/T6 Applications of Integration_solutions.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/Lec/1853/Part I (Linear Algebra) Lecture Notes/classAB_lesson2_note1_6Sep2024.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/Lec/1853/Part II (Probability and Statistics) Lecture Notes/Presentation1_new.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/Lec/1853/Part II (Probability and Statistics) Lecture Notes/Presentation2_new.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/Lec/1853/Part II (Probability and Statistics) Lecture Notes/Presentation3_new.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/Lec/1853/Part II (Probability and Statistics) Lecture Notes/Presentation4_new.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/Lec/1853/Part II (Probability and Statistics) Lecture Notes/Presentation5_new.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/Lec/ojbk/classAB_lesson2_note1_6Sep2024.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/Presentation/Part 2/课件/Presentation1_new.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/Presentation/Part 2/课件/Presentation2_new.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/Presentation/Part 2/课件/Presentation3_new.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/Presentation/Part 2/课件/Presentation4_new.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/Presentation/Part 2/课件/Presentation5_new.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/tut/1853/Part I (Linear Algebra) Tutorial Problems/Tutorial 3.pptx
+Finished/HKU MATH1853 Linear algebra, probability and statistics/tut/1853/Part II (Probability and Statistics) Tutorial Problems/T1 Preliminaries_Solutions.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/tut/1853/Part II (Probability and Statistics) Tutorial Problems/T2 Complex Numbers_Solutions.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/tut/1853/Part II (Probability and Statistics) Tutorial Problems/T3 Counting and Probability_Solutions.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/tut/1853/Part II (Probability and Statistics) Tutorial Problems/T4 Random Variables_Solutions.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/tut/1853/Part II (Probability and Statistics) Tutorial Problems/T5 Common Probability Distributions_Solutions.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/tut/1853/Part II (Probability and Statistics) Tutorial Problems/T6 The Normal Distribution_Solutions.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/tut/Part 2/tut/T1 Preliminaries_Solutions.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/tut/Part 2/tut/T2 Complex Numbers_Solutions.pdf
+Finished/HKU MATH1853 Linear algebra, probability and statistics/tut/ojbk/Tutorial 3.pptx
+Finished/HKU MATH2101 Linear algebra I/Lec/Cp1 handout.pdf
+Finished/HKU MATH2101 Linear algebra I/Lec/character (1).pdf
+Finished/HKU MATH2102 Linear algebra II/cheatsheet/MATH2102 Cheatsheet (Ch1-6).pdf
+Finished/HKU MATH3541 Algebraic topology/Lec/Dr. Ching写的课件（有涂改）.pdf
+Finished/HKU MATH3541 Algebraic topology/Lec/Dr. Ching写的课件（纯净版）.pdf
+Finished/HKU MATH3541 Algebraic topology/Lec/Lecture Notes written by Prof. Hua/20241129.pdf
+Finished/HKU MATH3541 Algebraic topology/Lec/Notes Written by Zhou Tian Yuan/20250526_MATH3541_Note_11.pdf
+Finished/HKU MATH3541 Algebraic topology/assignment/Assignment 1/3036127048 MATH3541 Assignment 1.pdf
+Finished/HKU MATH3541 Algebraic topology/assignment/Assignment 3/3036127048 MATH3541 Assignment 3.pdf
+Finished/HKU MATH3541 Algebraic topology/assignment/Assignment 6/3036127048 MATH3541 Assignment 6.pdf
+Finished/HKU MATH3541 Algebraic topology/test&quiz/20241218 MATH3541 Sample Test 2017.pdf
+Finished/HKU MATH3541 Algebraic topology/textbook/A Basic Course in Algebraic Topology (William S. Massey).pdf
+Finished/HKU MATH3541 Algebraic topology/textbook/Basic Topology (M. A. Armstrong).pdf
+Finished/HKU MATH3541 Algebraic topology/textbook/James R. Munkres Topology Prentice Hall, Incorporated, 2000 (James R. Munkres) (Z-Library).pdf
+Finished/HKU MATH3541 Algebraic topology/textbook/Topology, 2E (James Munkres) (Z-Library).pdf
+Finished/Machine Learning & Deep Learning/Lec/10. Multilayer Artificial Neural Network.pdf
+Finished/Machine Learning & Deep Learning/Lec/11. Convolutional Neural Network.pdf
+Finished/Machine Learning & Deep Learning/Lec/3. Logistic Regression, SVM, Decision Trees, KNN.pdf
+Finished/Machine Learning & Deep Learning/Lec/4. Data Preprocessing.pdf
+Finished/Machine Learning & Deep Learning/Lec/5. Dimensionality Reduction.pdf
+Finished/Machine Learning & Deep Learning/Lec/6. Evaluation Tuning.pdf
+Finished/Machine Learning & Deep Learning/Lec/7. Ensemble Learning.pdf
+Finished/Machine Learning & Deep Learning/Lec/8. Regression.pdf
+Finished/Machine Learning & Deep Learning/Lec/COMP3314 sources/COMP3314/3. Logistic Regression, SVM, Decision Trees, KNN.pdf
+Finished/Machine Learning & Deep Learning/Lec/COMP3314 sources/COMP3314/5. Dimensionality Reduction.pdf
+Finished/Machine Learning & Deep Learning/Lec/COMP3314 sources/COMP3314/Cheatsheet.pdf
+Finished/Machine Learning & Deep Learning/Lec/COMP3314 sources/COMP3314/python-machine-learning-2nd.pdf
+Finished/Machine Learning & Deep Learning/textbook/DeepLearningBook.pdf
+Finished/Stanford EE364a Convex Optimization/textbook/bv_cvxbook.pdf
+Finished/UCB CS126/textbook/Probability in Electrical Engineering and Computer Science.pdf
+Finished/UCB CS188/textbook/textbook_full.pdf
+Finished/UCB CS189 Introduction to Machine Learning/Lec/CS189 Lecnote from Lecturer/fa25-student/lec/lec07/lec07.ipynb
+Finished/UCB CS189 Introduction to Machine Learning/Lec/CS189 Lecnote from Lecturer/fa25-student/lec/lec16/lec16_colab.ipynb
+HKU CCST5037 Mathematics A Cultural Heritage/Assignment/GP/Presentation/Pre slides draft.pdf
+HKU CCST5037 Mathematics A Cultural Heritage/Assignment/Mathematical Articles/Dai Yuxuan 3036292116 (10 items).docx
+HKU CCST5037 Mathematics A Cultural Heritage/Assignment/Mathematical Articles/Dai Yuxuan 3036292116.pdf
+HKU COMP3230 Principles of operating systems/print/pdf/00 全部合并 (双面打印用).pdf
+HKU MATH2241 Introduction to mathematical analysis /Lec/Chapter 5 (2026).pdf
+HKU MATH2241 Introduction to mathematical analysis /exercise/MenimeterProblems2.pdf
+HKU MATH3900 Optimization for AI and data analytics/Lec/Lec02 unconstrained slides long.pdf
+HKU MATH3900 Optimization for AI and data analytics/Lec/Lec03 constrained slides long.pdf
+cache/print_build/chunk.0
+cache/print_build/chunk.1
+cache/print_build/chunk.2
+cache/print_build/chunk.3
+cache/print_build/chunk.4
+cache/print_build/chunk.5
+cache/print_build/chunk.6
+cache/print_build/chunk.7
+cache/print_build/ud/CachedData/6a44c352bd24569c417e530095901b649960f9f8/chrome/js/44108aacfd1b71ca_0

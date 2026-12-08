@@ -1,0 +1,13 @@
+Dear Professor Kane,
+
+Thank you for your reply. We are glad that the premise seems reasonable, and we would like to explain our source and clarify the claim.
+
+The idea came from a post on Zhihu(like Chinese version Quora), concerning the style of the mathematical manuscripts released by OpenAI in early October. The post observed that many of these manuscripts do not follow the short, elegant style that mathematicians often prize. This led us to ask how far aesthetic judgment and intuition can guide mathematical work.
+
+Our main text would be Gian-Carlo Rota’s essay “The Phenomenology of Mathematical Beauty” (Synthese, 1997; reprinted in Indiscrete Thoughts). It is short and not technically demanding. Rota argues that when mathematicians call a result beautiful, they often mean that it is enlightening: it shows why the result fits and why it seems inevitable. He adds that beauty cannot be pursued directly, that it depends on historical context, and that the first proof of a difficult theorem is seldom beautiful. A profound field may contain many awkward arguments and still be important.
+
+To clarify our claim: we do not regard mathematical aesthetics or intuition as dispensable. Both play an important role in choosing problems, understanding results, and revising proofs. Our argument is that both are limited. They do not guarantee correctness, and mathematical work can succeed before it looks natural or elegant.
+
+We would be grateful to know whether Rota’s essay is a suitable primary source for this claim.
+
+Best regards, Dai Yuxuan, Tim (3036292116) Ryan Zhao (3036297398)

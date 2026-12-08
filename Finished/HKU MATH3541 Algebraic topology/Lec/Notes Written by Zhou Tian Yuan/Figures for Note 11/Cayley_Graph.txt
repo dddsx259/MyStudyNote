@@ -1,0 +1,4 @@
+manim -pqh Cayley_Graph.py Integers
+manim -pqh Cayley_Graph.py Integers_Modulo_12
+manim -pqh Cayley_Graph.py D8_and_Q8
+manim -pqh Cayley_Graph.py F2

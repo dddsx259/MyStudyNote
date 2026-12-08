@@ -1,0 +1,69 @@
+<html><head><meta charset="utf-8"><style>
+@font-face {font-family: body; src: url(STIXGeneral.ttf);}
+@font-face {font-family: body; src: url(STIXGeneralBol.ttf); font-weight: bold;}
+@font-face {font-family: body; src: url(STIXGeneralItalic.ttf); font-style: italic;}
+@font-face {font-family: body; src: url(STIXGeneralBolIta.ttf); font-weight: bold; font-style: italic;}
+@font-face {font-family: mono; src: url(DejaVuSansMono.ttf);}
+body {font-family: body; font-size: 10.4pt; line-height: 1.45; color: #111111;}
+h1 {font-size: 16pt; margin: 0 0 3pt 0;}
+h2 {font-size: 12.2pt; margin: 14pt 0 5pt 0; padding-bottom: 2pt; border-bottom: 0.6pt solid #999999;}
+h3 {font-size: 10.5pt; margin: 10pt 0 3pt 0; color: #111111;}
+p {margin: 0 0 5pt 0; text-align: left; orphans: 3; widows: 3;}
+sup {font-size: 62%;}
+.nw {white-space: nowrap;}
+li {margin: 0 0 3pt 0;}
+ol, ul {margin: 0 0 6pt 0; padding-left: 20pt;}
+code {font-family: mono; font-size: 9pt;}
+</style></head><body>
+<h1>COMP3230 Problem Set #3</h1>
+<p>Dai Yuxuan 3036292116</p>
+<h2>Question 1</h2>
+<h3>(a)</h3>
+<p>The matrix is 2048 × 2048 × 4 = 16777216 bytes = 16 MB, so it occupies 16777216 / 4096 = <b>4096 pages</b>.</p>
+<h3>(b)</h3>
+<p><b>(i)</b> <span class="nw">A[i][j]</span> and A[i][j+1] are 4 bytes apart, and one page holds 4096 / 4 = 1024 integers, so one page (one TLB entry) serves about 1024 accesses in a row. Good spatial locality.</p>
+<p><b>(ii)</b> <span class="nw">A[j][i]</span> jumps 2048 × 4 = 8192 bytes = 2 pages per step, so every access goes to a different page and only 4 bytes of each page are used. One column touches 2047 pages, much more than the 256 TLB entries, so the entry is evicted before it is reused. Poor spatial locality.</p>
+<h3>(c)</h3>
+<p>For i = 0, j runs 1 to 2047 and page(A[j][0]) = j × 8192 / 4096 = 2j, so the pages are 2, 4, ..., 4094, i.e. <b>2047 distinct pages</b>. The TLB starts empty and each page is used only once, so there are <b>2047 misses</b> (100% miss rate).</p>
+<h3>(d)</h3>
+<p>Iterations = 2048 × 2047 / 2 = 2096128. Each iteration accesses A 4 times (read and write <span class="nw">A[i][j]</span>, read and write <span class="nw">A[j][i]</span>), so total accesses = 4 × 2096128 = 8384512.</p>
+<p>Row: row i occupies pages 2i and 2i+1. For i ≤ 1022 both pages are used (2 misses), for i ≥ 1023 only page 2i+1 is used (1 miss). The row page is reused in every iteration, so LRU keeps it and each page misses once:</p>
+<p>row misses ≈ 2 × 1023 + 1024 = 3070</p>
+<p>Column: the read and write of <span class="nw">A[j][i]</span> are on the same page, so the write hits. Every new j is a new page (stride 2 pages) and the old translation is evicted, so about one miss per iteration:</p>
+<p>column misses ≈ 2096128</p>
+<p>Total misses ≈ 3070 + 2096128 = 2099198, so</p>
+<p>hit rate = 1 − 2099198 / 8384512 ≈ 0.75 = <b>75%</b>.</p>
+<h3>(e)</h3>
+<p>A block touches B row pages and B column pages, i.e. 2B pages, and a row segment is 4B bytes. So:</p>
+<ul><li>4B ≤ 4096 (segment inside one page) → B ≤ 1024</li><li>2B ≤ 256 (working set fits in the TLB) → B ≤ 128</li><li>4B² ≤ 4096 (block inside one page) → B ≤ 32</li></ul>
+<p>Take <b>B = 32</b>: one block is 32 × 32 × 4 = 4096 bytes = 1 page, and the working set is 64 pages. The loop has 64 × 65 / 2 = 2080 blocks, so misses ≤ 2080 × 64 = 133120, and the hit rate goes up to about 98% instead of 75%.</p>
+<div style="page-break-before: always"></div><h2>Question 2</h2>
+<h3>(a)</h3>
+<p>Pages = 2<sup>32</sup> / 2<sup>12</sup> = 2<sup>20</sup> = 1048576, so the table has 1048576 entries, which is 1048576 × 4 = 4194304 bytes = <b>4 MB</b> per process. For 100 processes the page tables take 100 × 4 = <b>400 MB</b>.</p>
+<h3>(b)(1)</h3>
+<p>1 outer + 1 inner = <b>2 frames = 8 KB</b>.</p>
+<h3>(b)(2)</h3>
+<p>All 1024 PDIs are used: 1 outer + 1024 inner = <b>1025 frames = 4100 KB</b>. The single-level table needs 2<sup>20</sup> × 4 = 4 MB = 1024 frames, so two-level uses one extra frame for the outer directory; the inner tables already hold all 2<sup>20</sup> PTEs.</p>
+<h3>(c)(1)</h3>
+<p>Process A: all pages in PDI = 0, so 1 outer + 1 inner = <b>2 frames = 8 KB</b>.</p>
+<p>Process B: 1024 different PDIs, so 1 outer + 1024 inner = <b>1025 frames = 4100 KB</b>.</p>
+<h3>(c)(2)</h3>
+<p>The stack uses PTI 1014 to 1023, so PTI 0 to 1013 are free: <b>1014 pages</b>. Growing past that reaches PDI = 1022 and needs a new inner table.</p>
+<h2>Question 3</h2>
+<p>Let T be the number of disk blocks and D the number of inodes, which is also the number of data blocks.</p>
+<h3>(a)</h3>
+<p>T = 2<sup>40</sup> / 2<sup>12</sup> = 2<sup>28</sup> = <b>268435456 blocks</b>.</p>
+<h3>(b)</h3>
+<p>4096 / 256 = 16 inodes per block, so the inode table needs <b>D / 16 blocks</b>.</p>
+<h3>(c)</h3>
+<p>D bits = D / 8 bytes, and one block holds 4096 × 8 = 32768 bits, so the inode bitmap needs <b>D / 32768 blocks</b>.</p>
+<h3>(d)</h3>
+<p>The number of data blocks is D, so the data block bitmap also needs <b>D / 32768 blocks</b>.</p>
+<h3>(e)</h3>
+<p>M = D / 16 + D / 32768 + D / 32768 = (2048D + D + D) / 32768 = <b>1025D / 16384 blocks</b>.</p>
+<h3>(f)</h3>
+<p>With D = 2<sup>28</sup> = 268435456:</p>
+<p>inode table = 2<sup>28</sup> / 16 = 16777216 blocks</p>
+<p>bitmaps = 2 × (2<sup>28</sup> / 32768) = 2 × 8192 = 16384 blocks</p>
+<p>metadata = 16777216 + 16384 = 16793600 blocks</p>
+<p>percentage = 16793600 / 268435456 = 0.06256 ≈ <b>6.26%</b>.</p></body></html>

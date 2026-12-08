@@ -1,0 +1,1999 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>02 考场反查总表</title>
+<style>
+@page { size: A4; }
+html { -webkit-print-color-adjust: exact; }
+body { font-family: "PingFang SC","Songti SC","Times New Roman",serif; font-size: 10.4pt; line-height: 1.55; color:#111; margin:0; }
+h1 { font-size: 17pt; line-height:1.3; margin: 0 0 12pt; padding-bottom: 6pt; border-bottom: 1.2pt solid #333; }
+h2 { font-size: 13.5pt; line-height:1.35; margin: 15pt 0 7pt; padding: 3pt 0 3pt 6pt; border-left: 4pt solid #444; background:#f3f3f3; break-after: avoid; }
+h3 { font-size: 11.4pt; margin: 11pt 0 4pt; color:#111; break-after: avoid; }
+h4 { font-size: 10.6pt; margin: 8pt 0 3pt; break-after: avoid; }
+p { margin: 2.6pt 0; text-align: left; orphans: 2; widows: 2; }
+ul, ol { margin: 2.6pt 0 2.6pt 0; padding-left: 1.35em; }
+li { margin: 1.2pt 0; }
+li > ul, li > ol { margin: 1pt 0; }
+table { width: 100%; border-collapse: collapse; margin: 5pt 0; font-size: 8.5pt; line-height: 1.34; }
+th, td { border: 0.5pt solid #8a8a8a; padding: 2.2pt 2.8pt; vertical-align: top; text-align: left; }
+th { background: #e9e9e9; font-weight: 600; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+td, th { word-break: break-word; overflow-wrap: anywhere; }
+pre { background:#f6f6f6; border:0.5pt solid #d0d0d0; padding: 4pt 5pt; font-size: 8.1pt; line-height:1.34; white-space: pre-wrap; word-break: break-word; break-inside: avoid; margin: 4pt 0; }
+code { font-family: "SF Mono","Menlo",monospace; font-size: 8.7pt; background:#f2f2f2; padding: 0 1.2pt; border-radius: 1pt; }
+pre code { background: none; padding: 0; font-size: 8.1pt; }
+blockquote { margin: 4pt 0; padding: 2.5pt 7pt; border-left: 2.5pt solid #b5b5b5; background:#fafafa; color:#2b2b2b; }
+blockquote p { margin: 1.2pt 0; }
+hr { border: none; border-top: 0.5pt solid #c8c8c8; margin: 7pt 0; }
+a { color: #143d7a; text-decoration: none; }
+.math-display { text-align: center; margin: 4pt 0; }
+.math-inline { white-space: nowrap; }
+strong { font-weight: 600; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']], processEscapes: true },
+  svg: { fontCache: 'local' },
+  options: { enableMenu: false },
+  startup: { pageReady: () => MathJax.startup.defaultPageReady().then(() => { window.__MATH_READY__ = true; }) }
+};
+</script>
+<script src="tex-svg.js"></script>
+</head><body>
+<h1>02 考场反查总表</h1>
+<blockquote>
+<p>生成: final-review 叙事版 (2026-12-07) | 课程: COMP3230 Principles of Operating Systems
+考试: 2026-12-09 (三) 09:30–12:30 | 180 min | <strong>open-book</strong> | 7 题 100 分 (Q1 T/F 15 分 + Q2–Q7 各一主题)
+覆盖: 卷1–卷4 的 <strong>§1–§57</strong> + 真题与 PS 共 <strong>61 小问</strong> (2021 卷 30 / 2023 卷 21 / PS01–PS03 10) + 题族 <strong>F01–F17</strong>
+用法: 考场上只做一件事 —— 把题干里的英文词映射到 <code>卷N §n</code>, 翻到那节的「考场落点」行, 照骨架抄, 再代数字
+配套: <a href="00%20%E6%80%BB%E8%A7%88%E4%B8%8E%E5%A4%8D%E4%B9%A0%E8%B7%AF%E7%BA%BF.md">00 总览</a> · <a href="00%20%E8%80%83%E5%89%8D%2030%20%E5%88%86%E9%92%9F%E5%86%B2%E5%88%BA.md">00 考前 30 分钟冲刺</a> · <a href="01%208%20%E5%B0%8F%E6%97%B6%E4%B8%BB%E7%BA%BF%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF.md">01 8 小时主线学习路线</a> · 卷1–卷4</p>
+</blockquote>
+<p><a href="00%20%E6%80%BB%E8%A7%88%E4%B8%8E%E5%A4%8D%E4%B9%A0%E8%B7%AF%E7%BA%BF.md">← 返回 00 总览</a></p>
+<hr />
+<h2>0. 考场 60 秒流程</h2>
+<p>考场里唯一要练成本能的动作是这四步, 每一步都有时间盒; 超过时间盒就跳下一步, 不要在原地想。</p>
+<ol>
+<li><strong>圈英文关键词 (0–15 s)</strong>: 拿到小问先不读细节, 只圈名词短语 —— <code>page fault</code>、<code>TLB miss</code>、<code>allotment</code>、<code>banker</code>、<code>bitmap</code>、<code>reference bit</code>、<code>symbolic link</code>。圈完这 2–4 个词, 题族 (F01–F17) 基本就定了。</li>
+<li><strong>翻 §1 或 §2 (15–35 s)</strong>: 若题干像往年卷原句 → 走本文 <strong>§1 真题原句索引</strong> (61 小问, 按题号或关键词找行); 若是新表述 → 走本文 <strong>§2 关键词 A–Z</strong> (≥110 条, 按键词首字母二分)。两条路都只给一个答案: <code>卷N §n</code>。</li>
+<li><strong>翻到卷内 §n 的「考场落点」行 (35–50 s)</strong>: 每节最后一行有三样东西 —— 关键词、一段英文骨架、<code>A{k}</code> 例题号。<strong>不要读正文</strong>, 只抄骨架, 骨架里已经含机制名与结论句。</li>
+<li><strong>照骨架作答并代数字 (50–60 s 起)</strong>: 先写口径 (初始状态/平局/单位), 再抄骨架, 再代入题面数字, 最后一行单独写结论句 (<code>3 writes, 0 reads</code> 这种也算分)。</li>
+</ol>
+<p><strong>页码栏</strong>: 本文 §7 给出「文件 / 起始页 / 标签」三列的手写模板。开卷考试翻书的时间远大于想的时间, 所以页码栏的作用是让「本文 §1 说卷3 §47」之后, 你 5 秒内翻到卷3 第 47 节, 而不是先翻目录。装订时每一卷的第一页贴一个标签, 标签上写卷号; 页码栏只记「起始页」, 因为每卷内 §n 是按顺序排的, 顺序推算比查目录快。</p>
+<hr />
+<h2>1. 真题原句索引 (61 小问)</h2>
+<blockquote>
+<p><strong>关键词列</strong>一律取自原卷英文题干 (不是中文意译), 所以可以拿题干直接对字符串。
+<strong>A{k}</strong> 指该 § 所属卷的 <code>PartNN 题解思路</code> 条目; 卷→Part 对照: 卷1 §1–7→P01、§8–16→P02; 卷2 §17–23→P03、§24–29→P04; 卷3 §30–35→P05、§36–41→P06、§42–47→P07; 卷4 §48–57→P08。<code>P1/P2</code> 是同文档的证明条目。表内只出现各节「考场落点」行已经列出的编号。</p>
+</blockquote>
+<h3>1.1 2021-12-15 Final (30 小问)</h3>
+<table>
+<thead>
+<tr>
+<th>题号</th>
+<th>英文关键词 (2–4 个)</th>
+<th>卷§</th>
+<th>题解 A{k}</th>
+<th>题族</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1(1)</td>
+<td>always cause a context switch; blocking system call; exit; timer interrupt</td>
+<td>卷1 §9, §10</td>
+<td>A5/A6</td>
+<td>F01</td>
+</tr>
+<tr>
+<td>Q1(2)</td>
+<td>which statements are incorrect; signal a condition variable; holding a mutex; separate stacks</td>
+<td>卷2 §21, §17</td>
+<td>A1/A6</td>
+<td>F01</td>
+</tr>
+<tr>
+<td>Q1(3)</td>
+<td>advantages of segmentation; internal fragmentation; memory sharing; sparse address space</td>
+<td>卷3 §33</td>
+<td>A2</td>
+<td>F01</td>
+</tr>
+<tr>
+<td>Q1(4)</td>
+<td>timer interrupt; number of TLB misses; does this work</td>
+<td>卷1 §10, 卷3 §38</td>
+<td>A6/A3</td>
+<td>F01/F17</td>
+</tr>
+<tr>
+<td>Q1(5)</td>
+<td>two segments; valid memory access; grows negative; bounds</td>
+<td>卷3 §33</td>
+<td>A2</td>
+<td>F09</td>
+</tr>
+<tr>
+<td>Q1(6)</td>
+<td>deadlock possible; acquire locks in random order</td>
+<td>卷2 §24, §25</td>
+<td>A4/A5</td>
+<td>F11</td>
+</tr>
+<tr>
+<td>Q1(7)</td>
+<td>initial value of the semaphore; sem_post block; producer consumer</td>
+<td>卷2 §21</td>
+<td>A2</td>
+<td>F13</td>
+</tr>
+<tr>
+<td>Q1(8)</td>
+<td>hard link; symbolic link; read blocks; file descriptor</td>
+<td>卷4 §50</td>
+<td>A3</td>
+<td>F01</td>
+</tr>
+<tr>
+<td>Q2 a</td>
+<td>FIFO; when does each task finish; 2 ms CPU and 8 ms I/O</td>
+<td>卷1 §14, §13</td>
+<td>A1/A2</td>
+<td>F03/F05</td>
+</tr>
+<tr>
+<td>Q2 b</td>
+<td>round robin with 1 ms slice; time each finishes</td>
+<td>卷1 §15</td>
+<td>A3</td>
+<td>F03</td>
+</tr>
+<tr>
+<td>Q2 c</td>
+<td>round robin with 100 ms slice</td>
+<td>卷1 §15</td>
+<td>A3</td>
+<td>F03</td>
+</tr>
+<tr>
+<td>Q2 d</td>
+<td>four-level MLFQ; slices 1 2 4 8 ms; no priority boost</td>
+<td>卷1 §15</td>
+<td>A3</td>
+<td>F04</td>
+</tr>
+<tr>
+<td>Q3(1)</td>
+<td>leave a note; two staff; at most one person buys</td>
+<td>卷2 §19, §20</td>
+<td>A5/P1</td>
+<td>F12</td>
+</tr>
+<tr>
+<td>Q3(2)</td>
+<td>padlock the Common Room; mutex; arbitrarily many staff</td>
+<td>卷2 §19, §20</td>
+<td>A5/P1</td>
+<td>F12</td>
+</tr>
+<tr>
+<td>Q3(3)</td>
+<td>locks plus condition variables; WaitThenDrink; BuyCoffee</td>
+<td>卷2 §21, §22</td>
+<td>A1/A2</td>
+<td>F12</td>
+</tr>
+<tr>
+<td>Q4 a</td>
+<td>52-bit virtual address; 4 KiB pages; single-level; in pages</td>
+<td>卷3 §37</td>
+<td>A1</td>
+<td>F07</td>
+</tr>
+<tr>
+<td>Q4 b</td>
+<td>1 GiB pages; single-level page table</td>
+<td>卷3 §37, §41</td>
+<td>A1/A6</td>
+<td>F07</td>
+</tr>
+<tr>
+<td>Q4 c</td>
+<td>256 KiB pages; how many levels; how many bits</td>
+<td>卷3 §40</td>
+<td>A2</td>
+<td>F07</td>
+</tr>
+<tr>
+<td>Q4 d</td>
+<td>four-level paging; no TLB; 80 ns</td>
+<td>卷3 §39</td>
+<td>A4</td>
+<td>F08</td>
+</tr>
+<tr>
+<td>Q4 e</td>
+<td>TLB; 5 ns; how long does it take</td>
+<td>卷3 §39</td>
+<td>A4</td>
+<td>F08</td>
+</tr>
+<tr>
+<td>Q5 a</td>
+<td>page size; fault rate; instruction rate; explain these results</td>
+<td>卷3 §45, §41</td>
+<td>A3/A6</td>
+<td>F16</td>
+</tr>
+<tr>
+<td>Q5 b i</td>
+<td>clock; working set of M pages; M frames; high or low fault rate</td>
+<td>卷3 §47</td>
+<td>A1</td>
+<td>F16</td>
+</tr>
+<tr>
+<td>Q5 b ii</td>
+<td>clock hand; how many steps on average; victim</td>
+<td>卷3 §47</td>
+<td>A2</td>
+<td>F16</td>
+</tr>
+<tr>
+<td>Q5 c i</td>
+<td>approximate LRU; clear R bits every 6 accesses</td>
+<td>卷3 §46</td>
+<td>A3</td>
+<td>F06</td>
+</tr>
+<tr>
+<td>Q5 c ii</td>
+<td>LFU; highest hit rate</td>
+<td>卷3 §47</td>
+<td>A1</td>
+<td>F06</td>
+</tr>
+<tr>
+<td>Q5 c iii</td>
+<td>FIFO; 4 frames; tie replace the oldest</td>
+<td>卷3 §46</td>
+<td>A3</td>
+<td>F06</td>
+</tr>
+<tr>
+<td>Q6 a i</td>
+<td>symbolic link; third data block; how many disk block accesses</td>
+<td>卷4 §50</td>
+<td>A3</td>
+<td>F15</td>
+</tr>
+<tr>
+<td>Q6 a ii</td>
+<td>hard link; third data block</td>
+<td>卷4 §50</td>
+<td>A3</td>
+<td>F15</td>
+</tr>
+<tr>
+<td>Q6 b i</td>
+<td>tabular vs multi-level indexing; random access; large file; cold start</td>
+<td>卷4 §52</td>
+<td>A4</td>
+<td>F15</td>
+</tr>
+<tr>
+<td>Q6 b ii</td>
+<td>sequential access; large file</td>
+<td>卷4 §52</td>
+<td>A4</td>
+<td>F15</td>
+</tr>
+</tbody>
+</table>
+<h3>1.2 2023-12-13 Final (21 小问)</h3>
+<table>
+<thead>
+<tr>
+<th>题号</th>
+<th>英文关键词 (2–4 个)</th>
+<th>卷§</th>
+<th>题解 A{k}</th>
+<th>题族</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1 a</td>
+<td>restart from that instruction; system call; divide by zero; TLB miss</td>
+<td>卷1 §9</td>
+<td>A5</td>
+<td>F01</td>
+</tr>
+<tr>
+<td>Q1 b</td>
+<td>illegal memory access; who detects it; with hardware support</td>
+<td>卷1 §9, 卷3 §32</td>
+<td>A5/A1</td>
+<td>F01</td>
+</tr>
+<tr>
+<td>Q1 c</td>
+<td>not a memory management technique; paging; caching; fragmentation</td>
+<td>卷3 §34, §30</td>
+<td>A4</td>
+<td>F01</td>
+</tr>
+<tr>
+<td>Q1 d</td>
+<td>which bit is most useful; page replacement; reference bit</td>
+<td>卷3 §47, §37</td>
+<td>A2</td>
+<td>F01</td>
+</tr>
+<tr>
+<td>Q1 e</td>
+<td>fork() == 0; a = a + 5; print the address</td>
+<td>卷1 §4</td>
+<td>A1</td>
+<td>F01</td>
+</tr>
+<tr>
+<td>Q2 a</td>
+<td>correct on a multicore; also correct on a single core; converse</td>
+<td>卷2 §20</td>
+<td>P1</td>
+<td>F02</td>
+</tr>
+<tr>
+<td>Q2 b</td>
+<td>readers and writers; if and only if; both reading or both writing</td>
+<td>卷2 §23</td>
+<td>A3</td>
+<td>F02</td>
+</tr>
+<tr>
+<td>Q2 c</td>
+<td>binary semaphore; same thread must sem_post</td>
+<td>卷2 §21</td>
+<td>A2</td>
+<td>F02</td>
+</tr>
+<tr>
+<td>Q2 d</td>
+<td>cond_signal before cond_wait</td>
+<td>卷2 §21</td>
+<td>A1</td>
+<td>F02</td>
+</tr>
+<tr>
+<td>Q2 e</td>
+<td>sem_post before sem_wait</td>
+<td>卷2 §21</td>
+<td>A2</td>
+<td>F02</td>
+</tr>
+<tr>
+<td>Q3 a</td>
+<td>LFU; 20 references; tie replace the oldest; fault count</td>
+<td>卷3 §47</td>
+<td>A1</td>
+<td>F06</td>
+</tr>
+<tr>
+<td>Q3 b</td>
+<td>clock; 4 frames; fault count</td>
+<td>卷3 §47</td>
+<td>A2</td>
+<td>F06</td>
+</tr>
+<tr>
+<td>Q4 a</td>
+<td>48-bit virtual address; 40-bit physical address; 32-bit entries; 8 control bits</td>
+<td>卷3 §40, §37</td>
+<td>A2</td>
+<td>F07</td>
+</tr>
+<tr>
+<td>Q4 b</td>
+<td>TLB entry size</td>
+<td>卷3 §38</td>
+<td>A3</td>
+<td>F08</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>produce and consume k items; k differs; sizeofbuffer</td>
+<td>卷2 §22</td>
+<td>A1/A2</td>
+<td>F12</td>
+</tr>
+<tr>
+<td>Q6 a</td>
+<td>Max; Loan; Total; is the state safe</td>
+<td>卷2 §26</td>
+<td>A1</td>
+<td>F10</td>
+</tr>
+<tr>
+<td>Q6 b</td>
+<td>requests 6 units of R1; granted or refused</td>
+<td>卷2 §26</td>
+<td>A2</td>
+<td>F10</td>
+</tr>
+<tr>
+<td>Q6 c</td>
+<td>new process P4; maximum claim 4 2 3; requests 3 units of R3</td>
+<td>卷2 §26</td>
+<td>A3</td>
+<td>F10</td>
+</tr>
+<tr>
+<td>Q7 a</td>
+<td>64 GiB; block allocation table; how many blocks</td>
+<td>卷4 §51, §52</td>
+<td>A1</td>
+<td>F14</td>
+</tr>
+<tr>
+<td>Q7 b</td>
+<td>data block bitmap; how many blocks</td>
+<td>卷4 §51</td>
+<td>A1</td>
+<td>F14</td>
+</tr>
+<tr>
+<td>Q7 c</td>
+<td>remove the 99th block; disk I/O</td>
+<td>卷4 §53</td>
+<td>A2</td>
+<td>F15</td>
+</tr>
+</tbody>
+</table>
+<h3>1.3 PS01–PS03 (10 小问)</h3>
+<table>
+<thead>
+<tr>
+<th>题号</th>
+<th>英文关键词 (2–4 个)</th>
+<th>卷§</th>
+<th>题解 A{k}</th>
+<th>题族</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PS1 Q1</td>
+<td>mode switching; significant cache misses; dedicate a core to the kernel</td>
+<td>卷1 §12</td>
+<td>A6</td>
+<td>F17</td>
+</tr>
+<tr>
+<td>PS1 Q2</td>
+<td>blocking read; mode switch or context switch; timeline</td>
+<td>卷1 §9, §12</td>
+<td>A5</td>
+<td>F02</td>
+</tr>
+<tr>
+<td>PS1 Q3</td>
+<td>fork; execve; waitpid; zombie</td>
+<td>卷1 §4, §5</td>
+<td>A1/A2</td>
+<td>F01/F17</td>
+</tr>
+<tr>
+<td>PS1 Q4</td>
+<td>RR quantum 4 ms; MLFQ with 2 4 10; lottery approximates longest-not-run</td>
+<td>卷1 §15, §16</td>
+<td>A3/A4</td>
+<td>F03/F04/F05</td>
+</tr>
+<tr>
+<td>PS2 Q1</td>
+<td>transfer; deadlock; acquire in increasing id order</td>
+<td>卷2 §25, §24</td>
+<td>A4/A5</td>
+<td>F11/F12</td>
+</tr>
+<tr>
+<td>PS2 Q2</td>
+<td>readers-writers; semaphore fairness; condition variable fairness</td>
+<td>卷2 §23</td>
+<td>A3</td>
+<td>F13/F12</td>
+</tr>
+<tr>
+<td>PS2 Q3</td>
+<td>five processes seven resources; safe sequence; cycle; abort</td>
+<td>卷2 §26, §27</td>
+<td>A5</td>
+<td>F10/F11</td>
+</tr>
+<tr>
+<td>PS3 Q1</td>
+<td>matrix transpose; unique pages; TLB hit rate; blocking</td>
+<td>卷3 §38, §39</td>
+<td>A3/A4</td>
+<td>F16/F08</td>
+</tr>
+<tr>
+<td>PS3 Q2</td>
+<td>32-bit two-level page table; number of frames; layout</td>
+<td>卷3 §40</td>
+<td>A2</td>
+<td>F07</td>
+</tr>
+<tr>
+<td>PS3 Q3</td>
+<td>1 TiB; inode; metadata fraction</td>
+<td>卷4 §51</td>
+<td>A1</td>
+<td>F14</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. 关键词 A–Z (≥110 条)</h2>
+<blockquote>
+<p>按关键词首字母排序; 同一个字母内按第二字母排。用法: 圈出题干里的词 → 在本表找最近的一行 → 只取 <code>§</code> 列 → 翻那一节的「考场落点」。<strong>做法列只是「起手第一句」</strong>, 不是完整答案。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>英文关键词</th>
+<th>中文</th>
+<th>§</th>
+<th>一句话做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>address space</td>
+<td>地址空间</td>
+<td>§30</td>
+<td>先说「私有、连续、从 0 开始的假象」, 再点隔离靠翻译不靠搬移</td>
+</tr>
+<tr>
+<td>allocation (FAT chain)</td>
+<td>已分配块链</td>
+<td>§52</td>
+<td>第 k 块沿链走, 冷缓存 O(k) 次依赖读</td>
+</tr>
+<tr>
+<td>AMAT</td>
+<td>平均访存时间</td>
+<td>§39</td>
+<td>命中项乘 h、未命中项乘 (1−h), 不可互换</td>
+</tr>
+<tr>
+<td>anonymous page</td>
+<td>匿名页</td>
+<td>§42</td>
+<td>堆栈无文件背书, 换出必占 swap 槽</td>
+</tr>
+<tr>
+<td>atomicity violation</td>
+<td>原子性违反</td>
+<td>§28</td>
+<td>check-then-use 整段放进同一临界区</td>
+</tr>
+<tr>
+<td>available vector</td>
+<td>可用向量</td>
+<td>§26</td>
+<td>Total 减所有 Allocation 之和, 不是减 Max</td>
+</tr>
+<tr>
+<td>base and bounds</td>
+<td>基址与界限</td>
+<td>§32</td>
+<td>先查界再加 base; 越界抛异常且不产生物理地址</td>
+</tr>
+<tr>
+<td>Belady's anomaly</td>
+<td>Belady 异常</td>
+<td>§46</td>
+<td>只有 FIFO 会; LRU 与 OPT 是栈算法</td>
+</tr>
+<tr>
+<td>bitmap</td>
+<td>位图</td>
+<td>§51</td>
+<td>每块 1 位, 块数取 ceil(N/(8B))</td>
+</tr>
+<tr>
+<td>blocking system call</td>
+<td>阻塞型系统调用</td>
+<td>§9</td>
+<td>一定是换进程的必然触发点</td>
+</tr>
+<tr>
+<td>bounded buffer</td>
+<td>有界缓冲</td>
+<td>§22</td>
+<td>while 重查 + broadcast; 不变式 empty+full=MAX</td>
+</tr>
+<tr>
+<td>buddy and slab</td>
+<td>伙伴与平板</td>
+<td>§35</td>
+<td>伙伴按 2 的幂拆合, 平板按对象大小预切</td>
+</tr>
+<tr>
+<td>burst (CPU burst)</td>
+<td>CPU 突发</td>
+<td>§13</td>
+<td>等待 = 周转 − burst, 别忘减 I/O 等待</td>
+</tr>
+<tr>
+<td>cache (page cache)</td>
+<td>页缓存</td>
+<td>§49</td>
+<td>读命中 0 次盘, 写只是缓冲不是持久</td>
+</tr>
+<tr>
+<td>circular wait</td>
+<td>循环等待</td>
+<td>§25</td>
+<td>定全序按序申请, 环就构不成</td>
+</tr>
+<tr>
+<td>clock (second chance)</td>
+<td>时钟算法</td>
+<td>§47</td>
+<td>use=1 清 0 前进, use=0 换出; 命中不推进指针</td>
+</tr>
+<tr>
+<td>coalescing</td>
+<td>空闲块合并</td>
+<td>§34</td>
+<td>只并物理相邻; 碎片问题仍在</td>
+</tr>
+<tr>
+<td>compaction</td>
+<td>紧凑</td>
+<td>§34</td>
+<td>唯一消灭外部碎片, 代价停机搬 U 字节</td>
+</tr>
+<tr>
+<td>condition variable</td>
+<td>条件变量</td>
+<td>§21</td>
+<td>不记历史 ⇒ 必须 while 且必须配 mutex</td>
+</tr>
+<tr>
+<td>context switch</td>
+<td>上下文切换</td>
+<td>§11</td>
+<td>换的是进程; 必含至少一次 mode switch</td>
+</tr>
+<tr>
+<td>contiguous allocation</td>
+<td>连续分配</td>
+<td>§52</td>
+<td>随机 O(1), 但外部碎片与增长困难</td>
+</tr>
+<tr>
+<td>convoy effect</td>
+<td>护航效应</td>
+<td>§14</td>
+<td>长任务排在队头, 短任务全被挡</td>
+</tr>
+<tr>
+<td>copy-on-write</td>
+<td>写时复制</td>
+<td>§4</td>
+<td>值独立、地址相同, 一句话答完 fork 变量题</td>
+</tr>
+<tr>
+<td>critical section</td>
+<td>临界区</td>
+<td>§19</td>
+<td>互斥、前进、有界等待三条逐条判</td>
+</tr>
+<tr>
+<td>dangling link</td>
+<td>悬空链接</td>
+<td>§50</td>
+<td>目标删了链接仍在, 访问才失败</td>
+</tr>
+<tr>
+<td>data race</td>
+<td>数据竞争</td>
+<td>§29</td>
+<td>四条件同时成立; 加锁只消它, 不消逻辑竞态</td>
+</tr>
+<tr>
+<td>deadlock</td>
+<td>死锁</td>
+<td>§24</td>
+<td>全体永久阻塞且有环; 与饥饿、活锁分开写</td>
+</tr>
+<tr>
+<td>demand paging</td>
+<td>按需分页</td>
+<td>§45</td>
+<td>缺了才装, 首访必等一次磁盘</td>
+</tr>
+<tr>
+<td>dirty bit</td>
+<td>脏位</td>
+<td>§44</td>
+<td>只决定换出前写不写, 不决定谁该走</td>
+</tr>
+<tr>
+<td>disk block access</td>
+<td>盘块访问</td>
+<td>§53</td>
+<td>按盘上块数计, 同块的多处修改合并成 1 次</td>
+</tr>
+<tr>
+<td>dup</td>
+<td>复制描述符</td>
+<td>§49</td>
+<td>共享同一打开文件表项, 偏移共用</td>
+</tr>
+<tr>
+<td>EINTR</td>
+<td>被打断的系统调用</td>
+<td>§6</td>
+<td>慢系统调用被捕获的信号打断时返回 −1 且 errno 为 EINTR, 语义是「未完成」不是「失败」, 调用者必须重试</td>
+</tr>
+<tr>
+<td>entry size (PTE)</td>
+<td>页表项宽度</td>
+<td>§37</td>
+<td>帧号加控制位, 再向上取 2 的幂字节</td>
+</tr>
+<tr>
+<td>exec</td>
+<td>换映像</td>
+<td>§5</td>
+<td>成功不返回, PID 不变, 后续语句消失</td>
+</tr>
+<tr>
+<td>extent</td>
+<td>区段</td>
+<td>§52</td>
+<td>一段连续块, 大文件顺序访问最优</td>
+</tr>
+<tr>
+<td>external fragmentation</td>
+<td>外部碎片</td>
+<td>§34</td>
+<td>变长段必有, 任何 fit 策略都消不掉</td>
+</tr>
+<tr>
+<td>FAT (tabular)</td>
+<td>表格分配</td>
+<td>§52</td>
+<td>每块一项; 冷缓存随机访问沿链 O(k)</td>
+</tr>
+<tr>
+<td>fault</td>
+<td>故障</td>
+<td>§9</td>
+<td>指令未完成 ⇒ 处理完重做本条</td>
+</tr>
+<tr>
+<td>FIFO</td>
+<td>先进先出</td>
+<td>§46</td>
+<td>看装入时间; 命中不改队列</td>
+</tr>
+<tr>
+<td>file descriptor</td>
+<td>文件描述符</td>
+<td>§49</td>
+<td>是小整数下标, 不是结构体</td>
+</tr>
+<tr>
+<td>fork</td>
+<td>创建子进程</td>
+<td>§4</td>
+<td>一次调用两次返回: 子 0、父得 PID</td>
+</tr>
+<tr>
+<td>free list</td>
+<td>空闲链表</td>
+<td>§34</td>
+<td>两条不变量: 块不重叠、覆盖全部空闲区</td>
+</tr>
+<tr>
+<td>free-frame list</td>
+<td>空闲帧链表</td>
+<td>§44</td>
+<td>缺页先取帧, 链表空才选牺牲页</td>
+</tr>
+<tr>
+<td>global variable</td>
+<td>全局变量</td>
+<td>§17</td>
+<td>在数据段, 线程间可见; 只有栈是私有的</td>
+</tr>
+<tr>
+<td>growing direction</td>
+<td>增长方向</td>
+<td>§33</td>
+<td>负增长段的 offset 从高端算, base 指高地址端</td>
+</tr>
+<tr>
+<td>hard link</td>
+<td>硬链接</td>
+<td>§50</td>
+<td>存 inode 号; 不能跨分区; nlink 加 1</td>
+</tr>
+<tr>
+<td>hit rate</td>
+<td>命中率</td>
+<td>§45</td>
+<td>h=H/R=1−F/R, 先自查 H+F=R</td>
+</tr>
+<tr>
+<td>hold-and-wait</td>
+<td>持有并等待</td>
+<td>§25</td>
+<td>一次性申请全部资源即可破</td>
+</tr>
+<tr>
+<td>HRRN</td>
+<td>最高响应比优先</td>
+<td>§14</td>
+<td>响应比 = (等待+服务)/服务, 非抢占</td>
+</tr>
+<tr>
+<td>inode</td>
+<td>索引结点</td>
+<td>§51</td>
+<td>一条记录装下全部指针与元数据</td>
+</tr>
+<tr>
+<td>inode bitmap</td>
+<td>inode 位图</td>
+<td>§51</td>
+<td>位数由 inode 数定, 与数据位图分开算</td>
+</tr>
+<tr>
+<td>internal fragmentation</td>
+<td>内部碎片</td>
+<td>§36</td>
+<td>等大块的代价, 平均浪费半块</td>
+</tr>
+<tr>
+<td>interrupt</td>
+<td>中断</td>
+<td>§9</td>
+<td>异步, 已完成 ⇒ 返回下一条指令</td>
+</tr>
+<tr>
+<td>inverted page table</td>
+<td>倒排页表</td>
+<td>§41</td>
+<td>按帧索引, 全系统一张, 表项含页号</td>
+</tr>
+<tr>
+<td>journal</td>
+<td>日志</td>
+<td>§53</td>
+<td>先写日志并提交, 再改最终位置</td>
+</tr>
+<tr>
+<td>kernel stack</td>
+<td>内核栈</td>
+<td>§11</td>
+<td>每进程一份; 两级保存的顺序不能交换</td>
+</tr>
+<tr>
+<td>latency (rotational)</td>
+<td>旋转延迟</td>
+<td>§48</td>
+<td>平均 = 30/R 秒, R 为 RPM</td>
+</tr>
+<tr>
+<td>LFU</td>
+<td>最不经常使用</td>
+<td>§47</td>
+<td>换计数最小; 平局换最早装入; 计数按本次驻留</td>
+</tr>
+<tr>
+<td>linked allocation</td>
+<td>链式分配</td>
+<td>§52</td>
+<td>无外部碎片, 随机访问 O(k)</td>
+</tr>
+<tr>
+<td>livelock</td>
+<td>活锁</td>
+<td>§24</td>
+<td>都在跑却无人前进, 与死锁区分</td>
+</tr>
+<tr>
+<td>lost wakeup</td>
+<td>丢唤醒</td>
+<td>§21</td>
+<td>无人等待时 signal 丢失, 这是必须 while 的根因</td>
+</tr>
+<tr>
+<td>lottery scheduling</td>
+<td>彩票调度</td>
+<td>§16</td>
+<td>期望份额等于票比, 只有长期收敛</td>
+</tr>
+<tr>
+<td>LRU</td>
+<td>最近最少使用</td>
+<td>§46</td>
+<td>看最近引用; 命中也更新</td>
+</tr>
+<tr>
+<td>lseek</td>
+<td>移动读写偏移</td>
+<td>§49</td>
+<td>只改表项里的偏移, 0 次 I/O</td>
+</tr>
+<tr>
+<td>malloc and free</td>
+<td>堆分配</td>
+<td>§31</td>
+<td>库调用不是系统调用; free 只把块还回空闲链表, 不还给 OS</td>
+</tr>
+<tr>
+<td>Max matrix</td>
+<td>最大需求矩阵</td>
+<td>§26</td>
+<td>Need = Max − Allocation, 逐元素减</td>
+</tr>
+<tr>
+<td>Mesa semantics</td>
+<td>Mesa 语义</td>
+<td>§21</td>
+<td>唤醒只是提示, 被唤醒者必须重查谓词</td>
+</tr>
+<tr>
+<td>MLFQ</td>
+<td>多级反馈队列</td>
+<td>§15</td>
+<td>用尽 allotment 才降级; 主动让出不降</td>
+</tr>
+<tr>
+<td>mode switch</td>
+<td>模式切换</td>
+<td>§12</td>
+<td>不换进程; 两次 mode 不等于一次 context</td>
+</tr>
+<tr>
+<td>multi-level index</td>
+<td>多级索引</td>
+<td>§52</td>
+<td>至多 4 次读, 与逻辑块号无关</td>
+</tr>
+<tr>
+<td>multi-level page table</td>
+<td>多级页表</td>
+<td>§40</td>
+<td>每级恰占一页, L=ceil(VPN/k), 余数放最高级</td>
+</tr>
+<tr>
+<td>Need matrix</td>
+<td>需求矩阵</td>
+<td>§26</td>
+<td>进程完成时归还的是 Allocation 而不是 Max</td>
+</tr>
+<tr>
+<td>no preemption</td>
+<td>不可剥夺</td>
+<td>§25</td>
+<td>允许抢占即可破这一条</td>
+</tr>
+<tr>
+<td>open file table</td>
+<td>打开文件表</td>
+<td>§49</td>
+<td>系统级, 存偏移与能力; fork 后共享</td>
+</tr>
+<tr>
+<td>OPT</td>
+<td>最优替换</td>
+<td>§46</td>
+<td>换下次使用最远的页; 只作基准</td>
+</tr>
+<tr>
+<td>ordering violation</td>
+<td>顺序违反</td>
+<td>§28</td>
+<td>A 写完 B 才能读, 缺的是同步不是锁</td>
+</tr>
+<tr>
+<td>orphan</td>
+<td>孤儿进程</td>
+<td>§5</td>
+<td>父先退出, 被 init 收养</td>
+</tr>
+<tr>
+<td>page fault</td>
+<td>缺页</td>
+<td>§43</td>
+<td>present=0; 至少要 1 次盘读</td>
+</tr>
+<tr>
+<td>page table</td>
+<td>页表</td>
+<td>§36</td>
+<td>每进程一张, 用虚拟页号索引</td>
+</tr>
+<tr>
+<td>page-fault handler</td>
+<td>缺页处理程序</td>
+<td>§44</td>
+<td>取帧 → 脏则写回 → 读入 → 改表 → 重试</td>
+</tr>
+<tr>
+<td>PCB</td>
+<td>进程控制块</td>
+<td>§3</td>
+<td>四类信息落在一张表里</td>
+</tr>
+<tr>
+<td>prefetching</td>
+<td>预取</td>
+<td>§45</td>
+<td>q 大于 c_p/c_f 才划算, 且要有空闲帧</td>
+</tr>
+<tr>
+<td>present bit</td>
+<td>存在位</td>
+<td>§43</td>
+<td>为 0 时原来的帧号字段改存 swap 槽号</td>
+</tr>
+<tr>
+<td>priority boost</td>
+<td>优先级提升</td>
+<td>§15</td>
+<td>全体回最高层并清 used, 否则长任务饿死</td>
+</tr>
+<tr>
+<td>producer and consumer</td>
+<td>生产者消费者</td>
+<td>§22</td>
+<td>两个 CV 或三个信号量, 选一种写完整</td>
+</tr>
+<tr>
+<td>proportional share</td>
+<td>按比例份额</td>
+<td>§16</td>
+<td>FSS 是目标, 彩票与步长才是手段</td>
+</tr>
+<tr>
+<td>PTE</td>
+<td>页表项</td>
+<td>§37</td>
+<td>帧号 + valid/present/dirty/保护位</td>
+</tr>
+<tr>
+<td>pthread_create and join</td>
+<td>建线程与等线程</td>
+<td>§18</td>
+<td>先全部 create 再全部 join, 否则两段化执行, 是假并行</td>
+</tr>
+<tr>
+<td>race condition</td>
+<td>竞态条件</td>
+<td>§19</td>
+<td>结果依赖交错, 与数据竞争分开判</td>
+</tr>
+<tr>
+<td>reference bit</td>
+<td>引用位</td>
+<td>§47</td>
+<td>替换算法的输入; 脏位只决定写回</td>
+</tr>
+<tr>
+<td>reference string</td>
+<td>参考串</td>
+<td>§45</td>
+<td>页号串; 先写帧数、初态、平局三条口径</td>
+</tr>
+<tr>
+<td>resident set</td>
+<td>驻留集</td>
+<td>§47</td>
+<td>当前在内存的页集合; 栈算法的 S_N 指它</td>
+</tr>
+<tr>
+<td>rollback</td>
+<td>回滚</td>
+<td>§26</td>
+<td>不安全就恢复 Available/Loan/Need 并让请求者等待</td>
+</tr>
+<tr>
+<td>round robin</td>
+<td>轮转</td>
+<td>§15</td>
+<td>片到期先入队; 片长 ≥ burst 时退化为 FIFO</td>
+</tr>
+<tr>
+<td>safe sequence</td>
+<td>安全序列</td>
+<td>§26</td>
+<td>Need ≤ Work 者依次完成, Work 加上它的 Allocation</td>
+</tr>
+<tr>
+<td>sector</td>
+<td>扇区</td>
+<td>§48</td>
+<td>512 B; inode 号换算扇区号要乘 B/512</td>
+</tr>
+<tr>
+<td>segmentation</td>
+<td>分段</td>
+<td>§33</td>
+<td>一段一对 base/bounds, 按语义切</td>
+</tr>
+<tr>
+<td>semaphore</td>
+<td>信号量</td>
+<td>§21</td>
+<td>记计数、无 owner, wait 与 post 可跨线程</td>
+</tr>
+<tr>
+<td>signal (SIGINT)</td>
+<td>信号</td>
+<td>§6</td>
+<td>处置方式 (默认/忽略/捕获) 在 fork 后继承; 处理函数里只能用 async-signal-safe 调用</td>
+</tr>
+<tr>
+<td>SJF</td>
+<td>最短作业优先</td>
+<td>§14</td>
+<td>只在同时到达 + 非抢占 + burst 已知时最优</td>
+</tr>
+<tr>
+<td>stack algorithm</td>
+<td>栈算法</td>
+<td>§46</td>
+<td>S_N 包含于 S_{N+1}, 因此没有 Belady 异常</td>
+</tr>
+<tr>
+<td>stack and heap</td>
+<td>栈与堆</td>
+<td>§31</td>
+<td>局部变量随栈帧消失, 要跨函数存活就必须放堆; malloc 返回的指针只在堆上有效</td>
+</tr>
+<tr>
+<td>starvation</td>
+<td>饥饿</td>
+<td>§24</td>
+<td>个别长期等待但系统仍前进</td>
+</tr>
+<tr>
+<td>STCF</td>
+<td>最短剩余优先</td>
+<td>§15</td>
+<td>抢占版 SJF, 每时每刻比剩余时间</td>
+</tr>
+<tr>
+<td>stride scheduling</td>
+<td>步长调度</td>
+<td>§16</td>
+<td>stride=K/票数, 每次选 pass 最小者</td>
+</tr>
+<tr>
+<td>superblock</td>
+<td>超级块</td>
+<td>§51</td>
+<td>挂载时一读就知道卷的全貌</td>
+</tr>
+<tr>
+<td>swap space</td>
+<td>交换空间</td>
+<td>§42</td>
+<td>F 个帧 + S 个槽 ⇒ 有效页至多 F+S</td>
+</tr>
+<tr>
+<td>symbolic link</td>
+<td>符号链接</td>
+<td>§50</td>
+<td>存路径名; 可跨分区; 会悬空</td>
+</tr>
+<tr>
+<td>system call number</td>
+<td>系统调用号</td>
+<td>§8</td>
+<td>用户只能给号, 永不给内核地址</td>
+</tr>
+<tr>
+<td>thrashing</td>
+<td>抖动</td>
+<td>§47</td>
+<td>判据是工作集之和大于可用帧数</td>
+</tr>
+<tr>
+<td>TLB</td>
+<td>快表</td>
+<td>§38</td>
+<td>缓存 tag + PFN + 控制位, 命中不碰页表</td>
+</tr>
+<tr>
+<td>TLB reach</td>
+<td>TLB 覆盖范围</td>
+<td>§41</td>
+<td>项数乘页大小, 与相联度无关</td>
+</tr>
+<tr>
+<td>trap</td>
+<td>陷入</td>
+<td>§9</td>
+<td>指令已完成 ⇒ 返回下一条</td>
+</tr>
+<tr>
+<td>trap table</td>
+<td>陷阱表</td>
+<td>§8</td>
+<td>启动时用特权指令装, 用户程序改不了</td>
+</tr>
+<tr>
+<td>turnaround time</td>
+<td>周转时间</td>
+<td>§13</td>
+<td>完成时刻减到达时刻, 含 I/O 等待</td>
+</tr>
+<tr>
+<td>two-level save</td>
+<td>两级保存</td>
+<td>§11</td>
+<td>硬件存用户寄存器, 软件存内核寄存器与页表基址</td>
+</tr>
+<tr>
+<td>use bit</td>
+<td>使用位</td>
+<td>§47</td>
+<td>硬件置 1, OS 定期清 0</td>
+</tr>
+<tr>
+<td>user mode</td>
+<td>用户态</td>
+<td>§8</td>
+<td>特权指令一律 trap, 这是保护的边界</td>
+</tr>
+<tr>
+<td>victim page</td>
+<td>牺牲页</td>
+<td>§44</td>
+<td>谁走由策略定, 走前写不写只由脏位定</td>
+</tr>
+<tr>
+<td>virtual page number</td>
+<td>虚拟页号</td>
+<td>§36</td>
+<td>物理地址 = 帧号左移 d 位再接偏移</td>
+</tr>
+<tr>
+<td>wait-for graph</td>
+<td>等待图</td>
+<td>§27</td>
+<td>单实例有环即死锁; 多实例有环只是必要</td>
+</tr>
+<tr>
+<td>watermark</td>
+<td>水位</td>
+<td>§44</td>
+<td>低水位唤醒换出线程, 高水位才睡, 要求 LW &lt; HW</td>
+</tr>
+<tr>
+<td>working set</td>
+<td>工作集</td>
+<td>§47</td>
+<td>最近窗口内涉及的不同页, 记 w_i</td>
+</tr>
+<tr>
+<td>write-ahead logging</td>
+<td>预写日志</td>
+<td>§53</td>
+<td>日志写全并提交之后才写最终位置</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. 题族 F01–F17 速查</h2>
+<blockquote>
+<p>家族编号与名称严格沿用 <code>Final/02 题型模板与真题映射</code> §1。每题 6 行: 识别信号 / 3–4 步 / 口径或坑 / 主要 § / Final/02 落点。</p>
+</blockquote>
+<h3>F01 选择题 (单选/多选)</h3>
+<ul>
+<li><strong>识别</strong>: <code>Which of the following …</code>、<code>哪项正确/不正确</code>; 2021 明说「可能有多个正确项, 全对才满分」。</li>
+<li><strong>步骤</strong>: ①逐项标 T/F; ②每个错项写一句「错在哪」; ③圈出绝对词 <code>always/only/must/impossible</code>; ④合并成集合, 不靠猜。</li>
+<li><strong>口径/坑</strong>: 「某条件下成立」不等于「总是成立」; mechanism 与 policy 混; 忽略「单核/多核」「抢占/非抢占」前提。</li>
+<li><strong>主要 §</strong>: §9 (fault/trap/中断)、§21 (CV 与信号量)、§32–§33 (base/bounds 与分段)、§50 (链接与 fd)。</li>
+<li><strong>Final/02 落点</strong>: <code>Final/02 §1</code> 的 F01 条 + <code>Final/02 §2</code> 的 20 句总表第 3、16、17 条。</li>
+</ul>
+<h3>F02 T/F + 理由</h3>
+<ul>
+<li><strong>识别</strong>: 2023 Q2 型, 2026 Q1 占 15 分; 题面写 <code>must explain</code> 或 <code>没有解释不给分</code>。</li>
+<li><strong>步骤</strong>: ①写 True 或 False (只写这个已有部分分); ②一句机制, 理由里必须出现机制名; ③必要时补一个反例。</li>
+<li><strong>口径/坑</strong>: 理由只写「因为不对」; 把「不一定」写成「一定」; 忽略「同线程/跨线程」「单核/多核」。</li>
+<li><strong>主要 §</strong>: §12 (mode vs context)、§21 (CV 无记忆 / 信号量记计数)、§29 (data race)。</li>
+<li><strong>Final/02 落点</strong>: <code>Final/02 §1</code> 的 F02 条; 句式 <em>False. A condition variable does not remember past signals, so …</em></li>
+</ul>
+<h3>F03 调度甘特图 (FIFO / SJF / STCF / RR)</h3>
+<ul>
+<li><strong>识别</strong>: 给到达时间与 burst, 求完成/周转/等待/响应, 或「写执行序列」。</li>
+<li><strong>步骤</strong>: ①画时间轴, 标每次调度决策; ②RR 维护就绪队列, 新到达者在当前片用完时入队; ③算完成时刻 → 三指标; ④列表求平均。</li>
+<li><strong>口径/坑</strong>: 到达时刻与 tick 对齐; 抢占点; CPU 空闲段; RR 首片是否被中断; 第 10 轮是否还有 I/O。</li>
+<li><strong>主要 §</strong>: §14 (FCFS/SJF/HRRN)、§15 (STCF/RR/MLFQ)、§13 (三指标定义)。</li>
+<li><strong>Final/02 落点</strong>: <code>Final/02 §1</code> 的 F03 条 + <code>Final/02 §3</code> 时间表第 8 行 (调度 18 min)。</li>
+</ul>
+<h3>F04 MLFQ 逐 tick</h3>
+<ul>
+<li><strong>识别</strong>: 多级队列 + 片长 + allotment + boost 开关; 片长常见 1/2/4/8。</li>
+<li><strong>步骤</strong>: ①画每级队列; ②片内跑完与被抢占分开处理; ③用尽 allotment 才降级; ④boost 时全体回最高级并清 used; ⑤记录每次 I/O 完成回哪一级。</li>
+<li><strong>口径/坑</strong>: 把「主动让出」当降级; allotment 跨多次运行累计; 静默假设题面给了 allotment (没给要写口径)。</li>
+<li><strong>主要 §</strong>: §15 (五条规则与 1/2/4/8 算例)、§13 (指标口径)。</li>
+<li><strong>Final/02 落点</strong>: <code>Final/02 §1</code> 的 F04 条; 句式 <em>Because the allotment is exhausted, the task is demoted …</em></li>
+</ul>
+<h3>F05 三指标计算</h3>
+<ul>
+<li><strong>识别</strong>: <code>average turnaround / waiting / response</code>。</li>
+<li><strong>步骤</strong>: ①列每进程 (到达, burst, 完成, 首次运行); ②套三个公式; ③算术平均, 保留两位。</li>
+<li><strong>口径/坑</strong>: 响应看首次运行而非完成; 等待要减 burst 与 I/O; 平均算成总和; 有 I/O 时响应与等待分家。</li>
+<li><strong>主要 §</strong>: §13 (三级三指标两前提)、§15 (比较处收口)。</li>
+<li><strong>Final/02 落点</strong>: <code>Final/02 §1</code> 的 F05 条; 句式 <em>The average turnaround time is (1/n) Σ (c_i − a_i).</em></li>
+</ul>
+<h3>F06 页替换手算 (OPT/FIFO/LRU/LFU/clock)</h3>
+<ul>
+<li><strong>识别</strong>: 参考串 + 帧数 + 初始空 + 平局规则; 要「缺页序列与每次引用后内存中的页」。</li>
+<li><strong>步骤</strong>: ①表头写帧数/平局/计数口径; ②逐列判 F 或 H; ③缺页时选 victim 并写「为什么是它」; ④统 F, 命中率 = 1 − F/R, 自查 H+F=R。</li>
+<li><strong>口径/坑</strong>: LFU 计数按本次驻留; clock 命中不推指针、换入置 use=1; FIFO 命中不改顺序; 平局换最早装入。</li>
+<li><strong>主要 §</strong>: §46 (OPT/FIFO/LRU 与栈算法)、§47 (LFU 与时钟)、§45 (命中率与 AMAT)。</li>
+<li><strong>Final/02 落点</strong>: <code>Final/02 §1</code> 的 F06 条 + <code>Final/02 §3</code> 时间表第 3 行 (先做页替换表)。</li>
+</ul>
+<h3>F07 多级页表位数</h3>
+<ul>
+<li><strong>识别</strong>: 给 VA/PA 宽度、页大小或 PTE 宽度与控制位, 求级数、切分、页表大小。</li>
+<li><strong>步骤</strong>: ①offset d = log2(页大小), 反向 d = m − (w − c); ②PTE 宽 w = (m − d) + c, 取 2 的幂字节 e; ③每级项数 = 2^d / e, 每级 k = d − log2 e; ④L = ceil(VPN/k), 余数 r 放最高级; ⑤单级表 = 2^VPN × e。</li>
+<li><strong>口径/坑</strong>: 控制位漏算; 级数只除不取整; 余数放最低级; 单位 B 与页。</li>
+<li><strong>主要 §</strong>: §37 (项宽与取整)、§40 (多级与切分)、§41 (大页与倒排)。</li>
+<li><strong>Final/02 落点</strong>: <code>Final/02 §1</code> 的 F07 条; 句式 <em>With 16-bit offsets and 14-bit indices the 32-bit VPN splits as 4/14/14, requiring three levels.</em></li>
+</ul>
+<h3>F08 TLB 项宽与计时</h3>
+<ul>
+<li><strong>识别</strong>: <code>TLB entry size</code>、<code>how long does it take</code>。</li>
+<li><strong>步骤</strong>: ①项宽 = VPN + PFN + 控制位 (组相联再减组索引位); ②无 TLB: (L+1) × 访存; ③命中: t_T + t_M; ④未命中: t_T + (L+1) t_M, 再写 AMAT 一般式。</li>
+<li><strong>口径/坑</strong>: 只算 VPN+PFN; 忘最后一次取数据; 命中率未给要写假设; ns 与 µs 混。</li>
+<li><strong>主要 §</strong>: §38 (TLB 项)、§39 (L+1 次访存与 AMAT)、§41 (TLB reach)。</li>
+<li><strong>Final/02 落点</strong>: <code>Final/02 §1</code> 的 F08 条; 句式 <em>A hit costs 5 + 80 = 85 ns, a miss 5 + 4×80 + 80 = 405 ns.</em></li>
+</ul>
+<h3>F09 地址翻译 (base/段/页)</h3>
+<ul>
+<li><strong>识别</strong>: 给 base/bounds 或段表, 判 VA 是否合法并算 PA。</li>
+<li><strong>步骤</strong>: ①判落在哪个段 (取高位); ②offset = VA − 段起点 (负增长段注意方向); ③查 0 ≤ offset &lt; bounds 与保护位; ④PA = base + offset。</li>
+<li><strong>口径/坑</strong>: 正负增长方向; 段起点与 base 的含义; 越界仍硬算 PA; 地址超出 VA 位宽。</li>
+<li><strong>主要 §</strong>: §32 (base/bounds)、§33 (分段与段表)、§36 (分页的翻译)。</li>
+<li><strong>Final/02 落点</strong>: <code>Final/02 §1</code> 的 F09 条; 句式 <em>VA 0x20 falls in segment 0 with offset 32 &gt; 20, so it is invalid and traps.</em></li>
+</ul>
+<h3>F10 银行家算法</h3>
+<ul>
+<li><strong>识别</strong>: Max/Allocation (Loan)/Total/Available, 求安全序列或判请求。</li>
+<li><strong>步骤</strong>: ①Need = Max − Allocation; ②Available = Total − Σ Allocation; ③找 Need ≤ Work 者, 完成并归还 Allocation; ④请求先查 ≤ Need 且 ≤ Available, 再试分配重跑③, 不安全回滚; ⑤新进程先做接纳检查 Max ≤ Total。</li>
+<li><strong>口径/坑</strong>: Available 减的是 Allocation 不是 Max; 归还加 Allocation 不是 Max; 不安全不等于死锁; (c) 问与 (b) 无关要回原状态。</li>
+<li><strong>主要 §</strong>: §26 (避免与银行家)、§27 (检测与恢复)。</li>
+<li><strong>Final/02 落点</strong>: <code>Final/02 §1</code> 的 F10 条; 句式 <em>After the trial allocation, Available becomes [0,3,3] and no process can finish, so the request is denied.</em></li>
+</ul>
+<h3>F11 死锁锁序 / 资源图</h3>
+<ul>
+<li><strong>识别</strong>: 给若干线程的加锁顺序问是否可能死锁; 或给资源分配图找环。</li>
+<li><strong>步骤</strong>: ①写每线程持有的锁与等待的锁; ②找环; ③单实例有环即死锁, 多实例有环只是可能; ④给触发交错或证明无环。</li>
+<li><strong>口径/坑</strong>: 把「有可能」写成「一定」; 同一线程重复加锁; 等待图方向画反; 全局有序的项其实无环。</li>
+<li><strong>主要 §</strong>: §24 (死锁与环)、§25 (四条件与四种预防)、§27 (检测与恢复)。</li>
+<li><strong>Final/02 落点</strong>: <code>Final/02 §1</code> 的 F11 条; 句式 <em>A cycle exists (T1 holds A and waits for B, T2 the reverse), so deadlock is possible.</em></li>
+</ul>
+<h3>F12 并发改代码 (CV / 信号量)</h3>
+<ul>
+<li><strong>识别</strong>: 给错误或半成品代码, 要求改正或补全 (有界缓冲、读者-写者、barrier、事件)。</li>
+<li><strong>步骤</strong>: ①标共享变量与不变式; ②lock → while(!cond) wait → 操作 → 信号 → unlock; ③确认检查与使用在同一临界区; ④说明为何 while 与为何 broadcast。</li>
+<li><strong>口径/坑</strong>: if 代 while; 锁外检查; 先 wait(mutex); 忘记唤醒; 多消费者却用 signal; 解锁后再改共享量。</li>
+<li><strong>主要 §</strong>: §22 (有界缓冲)、§21 (CV 语义)、§23 (读者-写者与屏障)。</li>
+<li><strong>Final/02 落点</strong>: <code>Final/02 §1</code> 的 F12 条; 句式 <em>The condition must be re-checked in a while loop because a woken thread may find it false again.</em></li>
+</ul>
+<h3>F13 信号量初始化 / PV 分析</h3>
+<ul>
+<li><strong>识别</strong>: 给 PV 代码问初值、问是否阻塞、问错在哪。</li>
+<li><strong>步骤</strong>: ①逐个信号量写初值与含义; ②写不变式 (如 empty+full=N); ③模拟一个交错看是否死锁或越界; ④判 post 会不会阻塞 (不会, 只加计数)。</li>
+<li><strong>口径/坑</strong>: full 初值 0、mutex 初值 1、empty 初值容量; 把 post 说成会阻塞; P/V 顺序颠倒。</li>
+<li><strong>主要 §</strong>: §21 (CV 与信号量对照)、§22 (三个信号量版)。</li>
+<li><strong>Final/02 落点</strong>: <code>Final/02 §1</code> 的 F13 条; 句式 <em>empty must be initialised to N and full to 0, so that empty + full = N holds.</em></li>
+</ul>
+<h3>F14 FAT / bitmap / inode 算术</h3>
+<ul>
+<li><strong>识别</strong>: 给卷容量、块大小、表项宽度, 求表占多少块; 或求 inode 上限。</li>
+<li><strong>步骤</strong>: ①N = S/B (不扣元数据); ②FAT = ceil(N e / B); ③bitmap = ceil(N / (8B)); ④用 FAT:bitmap = 8e:1 互查; ⑤inode 上限 = D + P + P² + P³。</li>
+<li><strong>口径/坑</strong>: KiB 与 KB; 1 GiB = 2^30; 上取整; inode 位图与数据位图混; 扣不扣元数据。</li>
+<li><strong>主要 §</strong>: §51 (五块地、两张位图)、§52 (五种记法、多级索引上限)。</li>
+<li><strong>Final/02 落点</strong>: <code>Final/02 §1</code> 的 F14 条; 句式 <em>For a 64 GiB volume with 4 KiB blocks, N = 2^24 and the FAT occupies 16384 blocks.</em></li>
+</ul>
+<h3>F15 I/O 次数 / 链接路径</h3>
+<ul>
+<li><strong>识别</strong>: <code>how many disk block accesses</code>; 比较硬链接与符号链接、tabular 与多级索引。</li>
+<li><strong>步骤</strong>: ①列路径每一层要读的结构 (目录 inode + 目录数据); ②标出已缓存的部分; ③符号链接多读链接 inode 与目标串; ④累加, 同块合并。</li>
+<li><strong>口径/坑</strong>: 忘读根 inode; 缓存假设; 硬链接不额外读; 第 3 块走直接指针不加间接块; 按字段数而不是按盘上块数计。</li>
+<li><strong>主要 §</strong>: §50 (路径解析与链接)、§53 (一次操作碰几个块)、§52 (记法比较)。</li>
+<li><strong>Final/02 落点</strong>: <code>Final/02 §1</code> 的 F15 条; 句式 <em>Resolving the symbolic link requires reading the link's inode and data block in addition to the target path.</em></li>
+</ul>
+<h3>F16 局部性 / 工作集情景</h3>
+<ul>
+<li><strong>识别</strong>: 解释实验表、问 clock 平均扫几步、问 TLB 命中率、矩阵遍历。</li>
+<li><strong>步骤</strong>: ①指出工作集与帧数的关系; ②页大小对缺失率与单次代价的双向影响; ③clock 扫步数看引用位密度; ④给结论并写上前提。</li>
+<li><strong>口径/坑</strong>: 只说「更大更好」; 忽略冷启动的强制缺页; 缺页率与命中率混; 忘了跨步是几页。</li>
+<li><strong>主要 §</strong>: §45 (参考串与命中率)、§47 (工作集与抖动)、§39 (TLB 与局部性)。</li>
+<li><strong>Final/02 落点</strong>: <code>Final/02 §1</code> 的 F16 条; 句式 <em>A larger page reduces the number of pages touched and improves TLB coverage, but increases the transfer cost per fault.</em></li>
+</ul>
+<h3>F17 概念解释 / 情景评论</h3>
+<ul>
+<li><strong>识别</strong>: <code>Explain why …</code>、<code>Comment on …</code>; 没有唯一数字。</li>
+<li><strong>步骤</strong>: ①一句结论; ②机制原因两条; ③代价或前提一条; ④一句限定 (什么条件下结论反过来)。</li>
+<li><strong>口径/坑</strong>: 只列名词不解释因果; 写成散文; 忽略反例 (例如「TLB miss 计数当定时器」就靠反例判死)。</li>
+<li><strong>主要 §</strong>: §1 (机制与策略)、§2 (内核 vs 用户态)、§41 (页大小取舍)、§47 (近似与抖动)、§54 (十三环: 判断这题属于哪一环)。</li>
+<li><strong>Final/02 落点</strong>: <code>Final/02 §1</code> 的 F17 条; 句式 <em>This works because …, but it comes at the cost of …; if …, the opposite may hold.</em></li>
+</ul>
+<hr />
+<h2>4. 公式速查 (~30 行)</h2>
+<blockquote>
+<p>全部取自 <code>Part09 §1–§4</code> 的公式墙与各卷的「算一遍」; 完整版见 <a href="%E5%8D%B74%20%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E8%B7%A8%E7%AB%A0%E4%B8%B2%E8%81%94.md">卷4 §55</a> 的公式墙。成立条件是判分点, 抄公式时必须连条件一起抄。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>公式</th>
+<th>成立条件</th>
+<th>§</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-inline">\(T^{\text{turn}}_i=c_i-a_i\)</span></td>
+<td>完成时刻含 I/O 等待</td>
+<td>§13</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(T^{\text{wait}}_i=T^{\text{turn}}_i-b_i\)</span></td>
+<td><span class="math-inline">\(b_i\)</span> 是该进程的 CPU 需求, 不含 I/O</td>
+<td>§13</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(T^{\text{resp}}_i=f_i-a_i\)</span></td>
+<td><span class="math-inline">\(f_i\)</span> 是首次被调度的时刻</td>
+<td>§13</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(\bar T=\frac1n\sum_i T_i\)</span></td>
+<td>算术平均, 结果保留两位</td>
+<td>§13</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(U=q/(q+c)\)</span></td>
+<td>恒有就绪任务; <span class="math-inline">\(q\to0\)</span> 则 <span class="math-inline">\(U\to0\)</span></td>
+<td>§12</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(T^{\text{resp}}\le(n-1)(q+c)+c\)</span></td>
+<td><span class="math-inline">\(n\)</span> 个就绪, 期间无新到达</td>
+<td>§15</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(\sum_{i=1}^{k}q_i=q_{\min}(2^{k}-1)\)</span></td>
+<td>MLFQ 逐层翻倍; 4 层 1/2/4/8 得 15 ms</td>
+<td>§15</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(\mathrm{prio}=(w+s)/s\)</span></td>
+<td>HRRN, 非抢占; 分子分母不可反</td>
+<td>§14</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(\mathrm{stride}_i=K/t_i\)</span>, <span class="math-inline">\(\mathrm{pass}\mathrel{+}=\mathrm{stride}_i\)</span></td>
+<td>步长调度; 每次选 pass 最小者</td>
+<td>§16</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(N_{\text{proc}}=2^{n}\)</span></td>
+<td><span class="math-inline">\(n\)</span> 次无条件 fork; 有 if 过滤就不能套</td>
+<td>§4</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(N=S/B\)</span></td>
+<td>二进制量级; 块数不扣元数据</td>
+<td>§51</td>
+</tr>
+<tr>
+<td>FAT 块数 <span class="math-inline">\(=\left\lceil \frac{Ne}{B}\right\rceil\)</span></td>
+<td>每块一项, 项宽 <span class="math-inline">\(e\)</span> 字节</td>
+<td>§51</td>
+</tr>
+<tr>
+<td>bitmap 块数 <span class="math-inline">\(=\left\lceil \frac{N}{8B}\right\rceil\)</span></td>
+<td>每块 1 位</td>
+<td>§51</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(\text{FAT}:\text{bitmap}=8e:1\)</span></td>
+<td><span class="math-inline">\(e=4\)</span> B 时才是 32:1</td>
+<td>§51</td>
+</tr>
+<tr>
+<td>一块位图覆盖 <span class="math-inline">\(8B\)</span> 个块</td>
+<td>4 KiB 块 ⇒ 32 768 块</td>
+<td>§51</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(N_{\max}=D+P+P^{2}+P^{3}\)</span></td>
+<td><span class="math-inline">\(P=B/e\)</span>, <span class="math-inline">\(D=12\)</span> 个直接指针</td>
+<td>§52</td>
+</tr>
+<tr>
+<td>读第 <span class="math-inline">\(n\)</span> 块需 1/2/3/4 次</td>
+<td>inode 已在内存; 不在内存各 +1</td>
+<td>§52</td>
+</tr>
+<tr>
+<td>冷 open <span class="math-inline">\(=2L+1\)</span> 次读</td>
+<td><span class="math-inline">\(L\)</span> 不含根、含目标文件</td>
+<td>§50</td>
+</tr>
+<tr>
+<td>write 5 次; create 6 次; 删中间块 3 写 0 读</td>
+<td>元数据在内存, 同块合并, 跨 FAT 块则 4 写</td>
+<td>§53</td>
+</tr>
+<tr>
+<td>平均旋转延迟 <span class="math-inline">\(=30/R\)</span> s</td>
+<td><span class="math-inline">\(R\)</span> 为 RPM; 写成 <span class="math-inline">\(60/R\)</span> 会翻倍</td>
+<td>§48</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(d=\log_2(\text{page size})\)</span>; 反向 <span class="math-inline">\(d=m-(w-c)\)</span></td>
+<td><span class="math-inline">\(w\)</span> 是 PTE 总宽, <span class="math-inline">\(c\)</span> 是控制位数</td>
+<td>§37</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(\mathrm{VPN}=n-d\)</span>, <span class="math-inline">\(\mathrm{PFN}=m-d\)</span></td>
+<td>单级与多级通用</td>
+<td>§36</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(e=2^{\left\lceil\log_2(w/8)\right\rceil}\)</span> B</td>
+<td>项宽必须是 2 的幂字节且不小于 <span class="math-inline">\(w/8\)</span></td>
+<td>§37</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(k=d-\log_2 e\)</span>, <span class="math-inline">\(L=\left\lceil \mathrm{VPN}/k\right\rceil\)</span>, <span class="math-inline">\(r=\mathrm{VPN}-(L-1)k\)</span></td>
+<td>每级恰占一页, 余数放最高级</td>
+<td>§40</td>
+</tr>
+<tr>
+<td>单级表 <span class="math-inline">\(=2^{\mathrm{VPN}}\times e\)</span></td>
+<td>线性表; 与物理内存、进程数无关</td>
+<td>§37</td>
+</tr>
+<tr>
+<td>多级占用 <span class="math-inline">\(=\)</span> 已分配页数 <span class="math-inline">\(\times 2^{d}\)</span></td>
+<td>含各级目录页</td>
+<td>§40</td>
+</tr>
+<tr>
+<td>TLB 项宽 <span class="math-inline">\(=\mathrm{VPN}+\mathrm{PFN}+c\)</span></td>
+<td>全相联; 组相联减 <span class="math-inline">\(\log_2\)</span> 组数, 可加 ASID</td>
+<td>§38</td>
+</tr>
+<tr>
+<td>未命中 <span class="math-inline">\(=t_T+(L+1)t_M\)</span>; 命中 <span class="math-inline">\(=t_T+t_M\)</span></td>
+<td>每级页表各 1 次访存</td>
+<td>§39</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(\mathrm{AMAT}=t_T+t_M+(1-h)L\,t_M\)</span></td>
+<td>TLB; <span class="math-inline">\(h\)</span> 用小数</td>
+<td>§39</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(\mathrm{AMAT}=T_M+(1-h)T_D\)</span></td>
+<td>页替换; <span class="math-inline">\(T_D\)</span> 只含额外磁盘代价</td>
+<td>§45</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(h=H/R=1-F/R\)</span></td>
+<td><span class="math-inline">\(H+F=R\)</span> 恒成立, 用来收尾自查</td>
+<td>§45</td>
+</tr>
+<tr>
+<td>缺页 I/O 次数 <span class="math-inline">\(\in\{1,2\}\)</span></td>
+<td>脏牺牲页 <span class="math-inline">\(+1\)</span> 次写</td>
+<td>§44</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(\sum_i w_i&gt;M\)</span></td>
+<td>抖动判据: 工作集之和超可用帧</td>
+<td>§47</td>
+</tr>
+<tr>
+<td>clock 扫描 <span class="math-inline">\(\le 2k\)</span> 步</td>
+<td><span class="math-inline">\(k\)</span> 帧全为 1 时绕一圈</td>
+<td>§47</td>
+</tr>
+<tr>
+<td>TLB reach <span class="math-inline">\(=E\cdot 2^{d}\)</span></td>
+<td>项数乘页大小, 与相联度无关</td>
+<td>§41</td>
+</tr>
+<tr>
+<td>预取划算 <span class="math-inline">\(q&gt;c_p/c_f\)</span></td>
+<td>且有富余空闲帧; 10 ms 与 0.1 ms ⇒ 1%</td>
+<td>§45</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. 口径 8 条</h2>
+<p>开卷考试最贵的失分不是算错, 是「两组答案都自洽而你没写用哪组」(十五对易混与三处口径分歧见 <a href="%E5%8D%B74%20%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E8%B7%A8%E7%AB%A0%E4%B8%B2%E8%81%94.md">卷4 §56</a>)。下面 8 条都写在卷面第一行, 第二行再动笔。</p>
+<ol>
+<li><strong>RR 1 ms 的入队次序</strong>: 同一毫秒里「片到期」与「I/O 完成」撞车时 —— 片到期先入队得 <span class="math-inline">\(B=122\)</span> / <span class="math-inline">\(C=126\)</span>; I/O 完成先入队得 <span class="math-inline">\(B=113\)</span> / <span class="math-inline">\(C=117\)</span>。只差队列次序却差 9–10 ms, 两组都自洽; 总 CPU 需求 140 ms 与 FIFO 对比不受影响 (§15)。</li>
+<li><strong>MLFQ allotment</strong>: 题面通常不给。早期规则「片内主动让出既不重置也不降级」⇒ <span class="math-inline">\(B=104\)</span> / <span class="math-inline">\(C=106\)</span>; 改成「累计 allotment」则 B、C 每轮回层多攒 2 ms、迟早降级, 完成时刻上移到 <strong>120–160 ms 量级</strong>。两种都写, 并说明按哪种继续 (§15)。</li>
+<li><strong>LFU 的平局与计数</strong>: 平局换<strong>最早装入</strong>的页; 计数<strong>按本次驻留</strong>从 1 起, 换出即清零 (跨驻留累计会得 15 次而不是 17 次)。2021 Q5(c) 与 2023 Q3(a) 用的是同一口径 (§47)。</li>
+<li><strong>Clock 指针</strong>: 命中只置 use=1, <strong>不推进指针</strong>; 缺页时 use=1 则清 0 前进, use=0 则换入并置 use=1, 换入后指针前移一格; 一圈全 1 会被全部清 0, 第二圈必中, 单次至多 2k 步 (§47)。</li>
+<li><strong>块数不扣元数据</strong>: <span class="math-inline">\(N=S/B\)</span> 是题面口径, 不要先减 FAT 自身或 inode 表; 扣了会与「每块一项」自相矛盾 (2023 Q7 的 <span class="math-inline">\(N=2^{24}\)</span>) (§51)。</li>
+<li><strong>bit 与 Byte</strong>: 位图是<strong>每块 1 位</strong>, 块数 <span class="math-inline">\(=\lceil N/(8B)\rceil\)</span>, 不是每块 1 字节 (差 8 倍); 位宽换字节必须向上取 2 的幂 (38 位 → 8 B, 20 位 → 4 B) (§37, §51)。</li>
+<li><strong><span class="math-inline">\(1\text{ GiB}=2^{30}\)</span> B</strong>: 容量一律走二进制量级, 64 GiB <span class="math-inline">\(=2^{36}\)</span> B、1 KiB <span class="math-inline">\(=2^{10}\)</span> B; 用 <span class="math-inline">\(10^9\)</span> 会得到非 2 的幂块数, 后续全乱 (§48, §51)。</li>
+<li><strong>脏页 <span class="math-inline">\(+1\)</span> 次 I/O, AMAT 用 <span class="math-inline">\(T_M+(1-h)T_D\)</span></strong>: 一次缺页的 I/O 只能是 1 或 2 (牺牲页脏则多一次写, 干净则丢); AMAT 里 <span class="math-inline">\(T_D\)</span> 只含额外磁盘代价, 那一次访存已含在 <span class="math-inline">\(T_M\)</span> 里, 别重复加 (§44, §45)。</li>
+</ol>
+<hr />
+<h2>6. 英文答题句式 12 条</h2>
+<blockquote>
+<p>直接抄, 只替换名词与数字。前 4 条给 T/F, 5–8 条给机制与计算, 9–10 条给比较, 11–12 条给改代码与收口。</p>
+</blockquote>
+<ol>
+<li><strong>T/F 判假</strong>: <em>False. A condition variable does not remember past signals (Mesa semantics), so a signal issued with no waiter is lost, and the later waiter blocks again.</em></li>
+<li><strong>T/F 判真 + 反例</strong>: <em>True. A solution that is correct on a multicore machine must exclude all interleavings, of which a single-core execution is only a subset; the converse fails because disabling interrupts protects only one core.</em></li>
+<li><strong>T/F 判「部分成立」</strong>: <em>The first half holds, but the second does not: a context switch implies at least two mode switches, whereas a mode switch such as a non-blocking system call implies no context switch.</em></li>
+<li><strong>T/F 判定义错位</strong>: <em>False. The descriptor is a small integer index into the per-process table; the metadata lives in the inode and the open file description, not inside the descriptor.</em></li>
+<li><strong>机制 (谁检测、谁处理)</strong>: <em>The MMU detects the illegal access in hardware while the CPU is in user mode, and the kernel's fault handler decides that the access is illegal and terminates the process; both halves are required.</em></li>
+<li><strong>机制 (重试语义)</strong>: <em>A page fault and a TLB miss are faults: the instruction has not completed, so the saved PC points at it and it is restarted once the condition is removed; a system call and a timer interrupt resume at the next instruction.</em></li>
+<li><strong>计算 (带口径与单位)</strong>: <em>Assumption: frames start empty and ties evict the earliest-loaded page. With 4 frames and R = 20 references, LFU incurs 17 faults, so the hit rate is 3/20 = 15%.</em></li>
+<li><strong>计算 (位数链)</strong>: <em>With d = m − (w − c) = 16 bits of offset, the 32-bit VPN is split into 4, 14 and 14 bits, each table occupies exactly one page, so with <span class="math-inline">\(L=3\)</span> a miss costs <span class="math-inline">\(L+1=4\)</span> memory accesses, i.e. 320 ns at 80 ns per access (2021 Q4's four-level chain is the 5-access/400 ns case).</em></li>
+<li><strong>比较 (先维度后结论)</strong>: <em>On random access the multi-level index wins because the address of block k is computed directly and at most four dependent reads are needed, whereas a cold FAT must follow k links; on sequential access the FAT wins because 1024 successors share one contiguous table block and can be prefetched.</em></li>
+<li><strong>比较 (页大小)</strong>: <em>A larger page shrinks the page table in inverse proportion and widens TLB coverage in direct proportion, but increases the transfer cost per fault and the internal fragmentation, which is why the measured instruction rate peaks at 2048 bytes.</em></li>
+<li><strong>改代码 (定位 + 最小改动 + 不变式)</strong>: <em>The predicate is checked and used in one atomic step inside the critical section, the wait is a while rather than an if because of Mesa semantics, and the notification is a broadcast because several waiters with different k may become satisfiable at once; the invariant 0 ≤ count ≤ SIZEBUF still holds.</em></li>
+<li><strong>收口 (结论句单独占分)</strong>: <em>Since after the trial allocation no process can satisfy its remaining need, the state is unsafe, so the request is refused and Available, Loan and Need are rolled back. In blocks the answer is 3 writes and 0 reads.</em></li>
+</ol>
+<hr />
+<h2>7. 打印装订与页码栏</h2>
+<p><strong>带进考场的 8 份</strong> (按翻检顺序装订):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>文件</th>
+<th>作用</th>
+<th>翻它的时机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="%E5%8D%B71%20%E8%BF%9B%E7%A8%8B%E3%80%81%E7%B3%BB%E7%BB%9F%E8%B0%83%E7%94%A8%E4%B8%8E%E8%B0%83%E5%BA%A6.md">卷1 进程、系统调用与调度</a></td>
+<td>§1–§16</td>
+<td>上下文切换 / 调度 / MLFQ</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="%E5%8D%B72%20%E7%BA%BF%E7%A8%8B%E3%80%81%E5%8E%9F%E5%AD%90%E6%80%A7%E4%B8%8E%E6%AD%BB%E9%94%81.md">卷2 线程、原子性与死锁</a></td>
+<td>§17–§29</td>
+<td>T/F 并发 / 改代码 / 银行家</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="%E5%8D%B73%20%E5%9C%B0%E5%9D%80%E7%A9%BA%E9%97%B4%E3%80%81%E5%88%86%E9%A1%B5%E4%B8%8E%E8%99%9A%E6%8B%9F%E5%86%85%E5%AD%98.md">卷3 地址空间、分页与虚拟内存</a></td>
+<td>§30–§47</td>
+<td>位数链 / TLB / 页替换</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="%E5%8D%B74%20%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E8%B7%A8%E7%AB%A0%E4%B8%B2%E8%81%94.md">卷4 文件系统与跨章串联</a></td>
+<td>§48–§57</td>
+<td>I/O 计数 / 链接 / 公式墙</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="02%20%E8%80%83%E5%9C%BA%E5%8F%8D%E6%9F%A5%E6%80%BB%E8%A1%A8.md">02 考场反查总表</a> (本文)</td>
+<td>61 小问 + 关键词 + F01–F17</td>
+<td>每题开头 30 秒</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="00%20%E8%80%83%E5%89%8D%2030%20%E5%88%86%E9%92%9F%E5%86%B2%E5%88%BA.md">00 考前 30 分钟冲刺</a></td>
+<td>进场前 30 分钟</td>
+<td>只在考场外</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="../Final/03%20T-F%20%E5%88%A4%E6%96%AD%E9%A2%98%E5%BA%93.md">Final/03 T-F 判断题库</a></td>
+<td>T/F 句式与正确说法</td>
+<td>Q1 之前 2 分钟</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="../Final/04%20%E5%85%A8%E8%AF%BE%E8%BE%A8%E6%9E%90.md">Final/04 全课辨析</a></td>
+<td>易混成对判据</td>
+<td>概念题卡住时</td>
+</tr>
+</tbody>
+</table>
+<p><strong>6 个标签</strong> (8 份文件装成 6 册, 标签只贴 6 个):</p>
+<table>
+<thead>
+<tr>
+<th>标签</th>
+<th>含哪些文件</th>
+<th>贴在</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>卷1</td>
+<td>上述 #1</td>
+<td>第 1 册首页右边缘</td>
+</tr>
+<tr>
+<td>卷2</td>
+<td>上述 #2</td>
+<td>第 2 册首页右边缘</td>
+</tr>
+<tr>
+<td>卷3</td>
+<td>上述 #3</td>
+<td>第 3 册首页右边缘</td>
+</tr>
+<tr>
+<td>卷4</td>
+<td>上述 #4</td>
+<td>第 4 册首页右边缘</td>
+</tr>
+<tr>
+<td>反查</td>
+<td>上述 #5 + #7 (T-F 题库订在反查之后)</td>
+<td>第 5 册首页右边缘</td>
+</tr>
+<tr>
+<td>冲刺</td>
+<td>上述 #6 + #8 (辨析订在冲刺之后)</td>
+<td>第 6 册首页右边缘</td>
+</tr>
+</tbody>
+</table>
+<p><strong>页码手写栏</strong> (打印后先数页, 再填这张表; 每卷内 §n 按序排, 顺序推算比查目录快):</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>起始页</th>
+<th>标签</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>卷1</td>
+<td>p. 1</td>
+<td>卷1</td>
+</tr>
+<tr>
+<td>卷2</td>
+<td>p. ____</td>
+<td>卷2</td>
+</tr>
+<tr>
+<td>卷3</td>
+<td>p. ____</td>
+<td>卷3</td>
+</tr>
+<tr>
+<td>卷4</td>
+<td>p. ____</td>
+<td>卷4</td>
+</tr>
+<tr>
+<td>02 反查</td>
+<td>p. ____</td>
+<td>反查</td>
+</tr>
+<tr>
+<td>Final/03 T-F</td>
+<td>p. ____</td>
+<td>反查</td>
+</tr>
+<tr>
+<td>00 冲刺</td>
+<td>p. ____</td>
+<td>冲刺</td>
+</tr>
+<tr>
+<td>Final/04 辨析</td>
+<td>p. ____</td>
+<td>冲刺</td>
+</tr>
+</tbody>
+</table>
+<p><strong>装订三条</strong>: ①双面打印, 单页留 1 cm 白边写页码; ②标签写下册号与首节 § 号 (如「卷3 · §30 起」); ③本文 §1 与 §2 贴在封面内侧, 不装订, 因为它是唯一要反复翻的两页。</p>
+<hr />
+<h2>8. 25 题检索彩排 + 答案键</h2>
+<blockquote>
+<p>用法: 遮住答案键, 只看题面, 60 秒内说出「卷N §n + 第一步」。25 题覆盖 F01–F17 全部 17 个家族 (第 2、20 题走 F17/F02 的说明型, 其余按 §1 的题族列), 并覆盖 61 小问的题型; 彩排两遍比读一遍正文有用。</p>
+</blockquote>
+<h3>8.1 题面 (每题一行)</h3>
+<ol>
+<li><em>Which of the following always causes a context switch, under any scheduling policy?</em></li>
+<li><em>Instead of a hardware timer, interrupt the CPU after a fixed number of TLB misses. Does this work?</em></li>
+<li><em>We implement a virtual memory with two segments; which of these virtual addresses are valid?</em></li>
+<li><em>Threads acquire lock 1 and lock 2 in the orders shown; in which cases is deadlock possible?</em></li>
+<li><em>In the semaphore solution, what are the initial values, and can sem_post block?</em></li>
+<li><em>FIFO: at what time does each of A, B and C finish?</em></li>
+<li><em>Round robin with a 1 ms slice: write the execution sequence and the finish times.</em></li>
+<li><em>Four-level MLFQ with slices 1, 2, 4 and 8 ms and no priority boost: finish times?</em></li>
+<li><em>Two staff members leave a note before buying coffee; write the solution and argue both goals.</em></li>
+<li><em>Implement WaitThenDrink and BuyCoffee with a lock and a condition variable.</em></li>
+<li><em>52-bit VA, 40-bit PA, 10 control bits: how many pages does a single-level table take with 4 KiB pages?</em></li>
+<li><em>With 256 KiB pages, how many levels are needed and how are the bits split?</em></li>
+<li><em>Four-level paging, 80 ns per memory access, no TLB; and with a 5 ns TLB, how long does an access take?</em></li>
+<li><em>Explain the page-size experiment: fault rate falls then rises while the instruction rate peaks at 2048.</em></li>
+<li><em>Working set is M pages and the process has exactly M frames: is the fault rate high or low?</em></li>
+<li><em>On a fault, how many steps does the clock hand advance on average?</em></li>
+<li><em>Simulate LFU and then clock on the 20-reference string with 4 frames.</em></li>
+<li><em>Through a symbolic link, how many disk block accesses to read the third data block; and through a hard link?</em></li>
+<li><em>Tabular versus multi-level indexing for a large file: which is faster on random access, which on sequential?</em></li>
+<li><em>True or False: a TLB miss restarts the faulting instruction, whereas a system call resumes at the next instruction. Explain why.</em></li>
+<li><em>A user program makes an illegal access: who detects it and who handles it?</em></li>
+<li><em>After fork(), the child adds 5 and the parent subtracts 5: what do the printed values and addresses look like?</em></li>
+<li><em>Modify the producer/consumer code so that each thread produces or consumes k items, where k differs per thread.</em></li>
+<li><em>Is the state safe; is the request for 6 units of R1 granted; and does a new process P4 get its 3 units of R3?</em></li>
+<li><em>A 64 GiB volume with 4 KiB blocks: blocks for the FAT, blocks for the data bitmap, and the I/O for deleting the 99th block?</em></li>
+</ol>
+<h3>8.2 答案键 (§n + 第一步)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>§</th>
+<th>第一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>卷1 §9</td>
+<td>只留下「阻塞的系统调用」与「exit」, 其余都是「可能」或只是换特权级</td>
+</tr>
+<tr>
+<td>2</td>
+<td>卷1 §10</td>
+<td>先问「这个事件在时间上有没有上界」, 再举「工作集一页的死循环」反例</td>
+</tr>
+<tr>
+<td>3</td>
+<td>卷3 §33</td>
+<td>先按 VA 位宽取高位段号, 再算 offset 并比 bounds (负增长段从高端算)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>卷2 §24</td>
+<td>画「谁持谁等」的等待图, 单实例有环即死锁, 全局有序者无环</td>
+</tr>
+<tr>
+<td>5</td>
+<td>卷2 §21</td>
+<td>按语义定初值 (full=0, empty=容量, mutex=1), 再答 post 只加计数不阻塞</td>
+</tr>
+<tr>
+<td>6</td>
+<td>卷1 §14</td>
+<td>先算总 CPU 需求 140 ms, 再画 A 独占 0–100 与随后 10 ms 周期</td>
+</tr>
+<tr>
+<td>7</td>
+<td>卷1 §15</td>
+<td>先写前 20 ms 的切片表, 并声明片到期先入队 (122/126) 或 I/O 先入队 (113/117)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>卷1 §15</td>
+<td>先判谁用尽 allotment (A 用 1+2+4=7 ms 沉底), 谁在片内阻塞 (B、C 留在第二层)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>卷2 §20</td>
+<td>制造不对称: 一方退让 (清自己的便条), 一方等待, 再分别证互斥与前进</td>
+</tr>
+<tr>
+<td>10</td>
+<td>卷2 §21</td>
+<td>加锁 → while(coffee==0) wait → Drink → 判 1→0 → 解锁; 买后 broadcast</td>
+</tr>
+<tr>
+<td>11</td>
+<td>卷3 §37</td>
+<td>先算 PTE 位宽 38 位 → 项宽 8 B, 再 2^40 项 × 8 B 折成页</td>
+</tr>
+<tr>
+<td>12</td>
+<td>卷3 §40</td>
+<td>先 4 B 项宽 ⇒ 每级 16 位, 再 ceil(34/16)=3, 余数 2 位放最高级</td>
+</tr>
+<tr>
+<td>13</td>
+<td>卷3 §39</td>
+<td>数访存次数: 无 TLB 是 5 次 (400 ns), 命中是 5+80=85 ns</td>
+</tr>
+<tr>
+<td>14</td>
+<td>卷3 §45</td>
+<td>分两段: 512→2048 讲规模效应, 2048→8192 讲每次代价与内部碎片</td>
+</tr>
+<tr>
+<td>15</td>
+<td>卷3 §47</td>
+<td>结论「低」, 理由是工作集恰好装下 ⇒ 只剩强制缺页</td>
+</tr>
+<tr>
+<td>16</td>
+<td>卷3 §47</td>
+<td>先说工作集内 R 位几乎全 1, 所以指针要清一圈, 平均约 M 步</td>
+</tr>
+<tr>
+<td>17</td>
+<td>卷3 §47</td>
+<td>表头先写三条口径 (4 帧/初空/平局换最早装入/LFU 计数按本次驻留)</td>
+</tr>
+<tr>
+<td>18</td>
+<td>卷4 §50</td>
+<td>每层目录算 inode 块加数据块, 符号链接再加链接 inode 与目标串</td>
+</tr>
+<tr>
+<td>19</td>
+<td>卷4 §52</td>
+<td>先给维度: 随机看依赖链长度, 顺序看后继是否连续可预读</td>
+</tr>
+<tr>
+<td>20</td>
+<td>卷1 §9</td>
+<td>先写 True, 再用一条判据支撑: 该指令的预定效果完成了没有 (TLB miss 未完成 ⇒ 重做)</td>
+</tr>
+<tr>
+<td>21</td>
+<td>卷1 §9</td>
+<td>拆两句: MMU 硬件检测, 内核异常处理程序处理</td>
+</tr>
+<tr>
+<td>22</td>
+<td>卷1 §4</td>
+<td>值独立 (差 10)、地址相同 (打印的是虚拟地址)</td>
+</tr>
+<tr>
+<td>23</td>
+<td>卷2 §22</td>
+<td>谓词改批量 (count+k 与 count), 保留 while, 通知改 broadcast</td>
+</tr>
+<tr>
+<td>24</td>
+<td>卷2 §26</td>
+<td>Need=Max−Loan, Available=Total−ΣLoan, 再试分配重跑安全算法</td>
+</tr>
+<tr>
+<td>25</td>
+<td>卷4 §51, §52, §53</td>
+<td>N=S/B 不扣元数据; (a)(b) 在 §51–§52, (c) 删块在 §53</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<blockquote>
+<p><strong>自检 5 条</strong> (合上文件前过一遍): ①§1 三张表共 61 行, 与「2021 30 + 2023 21 + PS 10」对得上; ②§2 每条 § 都在 §1–§57 内; ③§3 的家族编号与 <code>Final/02</code> 的 F01–F17 一致 (名称有简写, 编号无自造); ④§5 的 8 条口径里的数字 (122/126、113/117、104/106、120–160、17 与 15、3 写 0 读) 与卷内一致; ⑤§8 的 25 题每题都能在 60 秒内说出 §n 与第一步。</p>
+</blockquote>
+
+</body></html>

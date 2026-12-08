@@ -1,0 +1,122 @@
+zqy邮件:
+Subject: CCST5037 — Revised project focus on infinity and religion
+Dear Professor Kane,
+Thank you for your feedback on our project plan. We understand that we need to focus more clearly on the relationship between mathematics and human culture. We would like to examine Cantor’s exchanges with Catholic thinkers, and we are considering two possible central arguments:
+
+1. Religious beliefs helped make mathematical infinity acceptable within a religious framework.
+
+Gutberlet used divine omniscience to defend a completed infinity, while Franzelin’s concerns about divine freedom limited the conclusions he would accept. We would argue that faith could provide reasons for accepting a new concept while setting boundaries on its interpretation.
+
+2. Mathematical infinity became a tool for explaining religious beliefs.
+
+Cantor’s distinction between mathematical and divine infinity, Gutberlet’s example of the digits of pi, and Franzelin’s discussion of creation made abstract beliefs about God more concrete and open to discussion. We would examine both the value and the limits of these mathematical interpretations.
+Both approaches would use Dauben’s Georg Cantor: His Mathematics and Philosophy of the Infinite, especially Chapter 6, as our main work, alongside Cantor’s writings, the Franzelin correspondence and Gutberlet’s 1886 article. We would keep the mathematical explanation brief and focus on these documented religious interpretations.
+We are particularly interested in the first argument. Would this address your feedback and fit CLO 3? Do you think it offers a clearer focus than the second?
+Thank you for your guidance.
+
+Best regards,
+Ryan Zhao
+UID 3036297398
+
+主题：CCST5037 — 关于无穷与宗教的修订项目重点
+
+尊敬的凯恩教授：
+
+感谢您对我们项目计划提出的反馈。我们理解，需要更清晰地聚焦于数学与人类文化之间的关系。我们希望探讨康托尔与天主教思想家之间的交流，并正在考虑以下两个可能的核心论点：
+1. 宗教信仰有助于在宗教框架内使数学上的无限性被接受。古特贝莱特借助神的全知来为完成的无限性辩护，而弗朗泽林对神之自由的担忧则限制了他所接受的结论。我们或许会认为，信仰可以在接受新概念的同时，为其解释提供界限。
+2. 数学上的无限成为解释宗教信仰的工具。康托尔对数学无限与神圣无限的区分、古特贝莱特关于π数字的例子，以及弗朗泽林对创世的探讨，使关于上帝的抽象信念变得更加具体，并更易于讨论。我们将考察这些数学解释的价值及其局限性。
+
+这两种方法都将以道本所著《格奥尔格·康托尔：其数学与无限哲学》（特别是第六章）为主要参考文献，同时结合康托尔本人的著作、弗朗泽林的书信往来以及古特贝莱特1886年的文章。我们将保持数学解释的简洁性，重点聚焦于这些有文献记录的宗教诠释。
+
+我们尤其关注第一种论证方式。它是否能回应您的反馈，并符合CLO 3的要求？您认为它比第二种更具明确的焦点吗？
+感谢您的指导。
+
+
+第二版
+Subject: CCST5037 group project: revised focus
+
+Dear Professor Kane,
+
+Thank you for your feedback on our project plan. We have set aside a technical history of infinity. We would like to focus on how two Catholic writers responded to Cantor's idea, and on what their responses did and did not accept.
+
+Our main work would be Dauben's Georg Cantor, chapter 6, read with Cantor's correspondence with Franzelin and Gutberlet's 1886 article. The mathematics would stay brief.
+
+Gutberlet used God's knowledge of every digit of pi to argue that a completed infinity can be an object of knowledge. Franzelin, in his letter of 26 January 1886, said that he saw no immediate danger to religious truth in Cantor's distinction between the transfinite and the Absolute. He rejected the further claim that God must already have created every such infinity, and he did not judge whether the mathematics was true. We would ask where a religious reason could support the new concept, and where it stopped short of accepting it as mathematics.
+
+Does this give the project a clear enough focus on CLO 3, the interplay between mathematics and religious thought?
+
+Thank you for your time.
+
+Best regards,
+Ryan Zhao
+UID 3036297398
+
+尊敬的凯恩教授：
+
+感谢您对我们项目计划提出的反馈。我们已将技术性无限史作为研究方向之一，希望聚焦于两位天主教作家对康托尔思想的回应，以及他们回应中所接受与不接受的内容。
+
+我们的主要工作内容是阅读道本的《格奥尔格·康托尔》第六章，并结合康托尔与弗朗泽兰的通信往来，以及古特贝莱特1886年的文章。数学部分将保持简明扼要。
+
+古特贝莱特利用上帝对π中每个数字的知晓，论证一个完备的无限可以成为知识的对象。弗朗泽兰在1886年1月26日的信中表示，他认为康托尔区分“超限”与“绝对”的做法并未对宗教真理构成直接威胁。他拒绝了进一步主张即上帝必须早已创造所有此类无限的论点，也未判断该数学结论是否真实。我们将探讨宗教理由如何支持这一新概念，又在何处止步，未能将其视为真正的数学。
+
+这是否足以使本项目在CLO 3（数学与宗教思想的互动）方面具备清晰明确的聚焦点？
+
+感谢您的时间。
+
+
+最新版 (换题: CLO 1, 数学直觉与美)
+Subject: CCST5037 group project: proposed change of focus
+
+Dear Professor Kane,
+
+Thank you again for your earlier feedback on our project plan. After further discussion, our group would like to ask whether we may change the focus of the project.
+
+We are considering a theme under CLO 1 (the beauty, utility, and "Way"), centred on a question such as: Is mathematical intuition always reliable? or Must mathematics be "beautiful"?
+
+Our working hypothesis would be that what often counts as "good mathematical taste" — geometric intuition, symmetry, elegant simplification — may reflect limits of human cognition and cultural preference, rather than a necessary feature of mathematics itself. Cases that violate familiar intuition or aesthetic ideals can still be coherent, useful, and mathematically successful.
+
+We would develop this idea through a few related examples:
+
+Non-Euclidean geometry. Systems built on assumptions that seem false in ordinary experience (for example, that more than one parallel can pass through a point not on a given line) nonetheless form consistent geometries with important applications. This suggests that departing from mathematical intuition need not mean being wrong.
+
+Recent AI work in mathematics (e.g. OpenAI-related results this year). Many advances appear to rely on large-scale algebraic search and brute-force computation, rather than the symmetry arguments and elegant reductions that human mathematicians often prize. We would use this as a contemporary case for asking whether "beautiful" methods are essential to mathematics, or mainly suited to human working memory and style.
+
+Machine learning / LLMs, especially Transformers. Briefly, the field has moved away from building models around elegant mathematical priors, and toward large-scale, "brute-force" training on big data.
+
+We would keep technical detail light and organise the essay around the hypothesis above, using historical and contemporary sources as evidence.
+
+Would this direction be acceptable for the group project, and does it fit CLO 1 clearly enough? We would be grateful for any guidance on focus or pitfalls before we revise the plan.
+
+Thank you for your time.
+
+Best regards,
+Dai Yuxuan, Tim (3036292116)
+Ryan Zhao (3036297398)
+
+主题: CCST5037 小组项目: 拟更换选题重点
+
+尊敬的 Kane 教授:
+
+再次感谢您此前对我们项目计划的反馈. 经过进一步讨论, 我们小组想请问是否可以更换项目重点.
+
+我们正在考虑一个对准 CLO 1 (美, 功用与「道」) 的主题, 中心问题类似: 数学直觉是否总是可靠? 或者, 数学是否必须「美」?
+
+我们的工作假设是: 通常被当作「好的数学品味」的东西 — 几何直觉, 对称性, 优美化简 — 或许反映的是人类认知限度与文化偏好, 而不是数学本身的必然特征. 违背熟悉直觉或审美理想的情形, 仍可以是自洽的, 有用的, 并且在数学上是成功的.
+
+我们会用几个相关例子展开:
+
+非欧几何. 建立在日常经验里显得不真的假设之上的体系 (例如: 过直线外一点可以有不止一条平行线), 仍然构成自洽几何, 并有重要应用. 这说明偏离数学直觉不一定意味着错误.
+
+近年人工智能在数学上的工作 (例如今年与 OpenAI 相关的结果). 许多进展看起来依赖大规模代数搜索与暴力计算, 而不是人类数学家常看重的对称性论证与优美化简. 我们会把这当作当代案例, 追问「美」的方法对数学是否必不可少, 还是主要适合人类的工作记忆与风格.
+
+机器学习 / 大语言模型, 尤其是 Transformer. 简要地说, 这一领域已从围绕优美数学先验来建造模型, 转向在大数据上大规模, 「暴力」式训练.
+
+我们会把技术细节压轻, 围绕上述假设组织论文, 用历史与当代材料作证据.
+
+这个方向是否适合小组项目, 对 CLO 1 是否足够清楚? 在我们修订计划之前, 若您能就焦点或易踩的坑给些指导, 我们将非常感激.
+
+感谢您的时间.
+
+此致
+Dai Yuxuan, Tim (3036292116)
+Ryan Zhao (3036297398)

@@ -1,0 +1,93 @@
+# MATH3603
+- [ ] HW3 Homework 3 [scope: Ch1 / Ch2 §2.5 / Ch3 §3.2 / Ch5] @id(52fddfbb-03f4-4145-b007-0a31528d5995) @section(Assignments) @ddl(2026-11-03) @plan(2026-11-09) @priority(med) @est(120)
+  - [ ] HW3-Q1 Geom sum [scope: Ch1]
+  - [ ] HW3-Q2 joint X+Y [scope: Ch2 §2.5]
+  - [ ] HW3-Q3 triangle density [scope: Ch2 §2.5]
+  - [ ] HW3-Q4 Poisson identity [scope: Ch5]
+  - [ ] HW3-Q5 CE identity [scope: Ch3 §3.2]
+  - [ ] HW3-Submit 提交 HW3
+- [ ] HW4 Homework 4 @id(191e2ab6-673d-477f-9445-5e6567d7e452) @section(Assignments) @ddl(2026-11-20) @plan(ddl) @priority(med)
+- [ ] Final 备考 期末考试 (2026-12-08 Tue 18:30–21:00 @ Rm 8 / Rm 9 Library Ext.; 闭卷; 可计算器; 无 cheat sheet → 无 Final-CS; scope 待公布) [scope: 待公布] @id(2708680a-e94f-485b-b311-f6519ccb6d3f) @section(Exams) @ddl(2026-12-08) @plan(ddl) @priority(high)
+- [ ] Final-KP 复习知识点 (按 Ch 拆, 范围公布后收窄) @id(7dd94abb-5d37-4e79-bb3b-e045d567e415) @section(Exams) @plan(none) @priority(high)
+- [ ] Final-HW 整理已交 HW 错题 @id(70e09a80-d070-413e-9cf3-fc94f272b6e6) @section(Exams) @plan(none) @priority(med)
+- [ ] Final-PS 整理题集 + Tut + 往年卷 (有则做) @id(1ffc8263-022c-4cfd-811f-4f3904a011d3) @section(Exams) @plan(none) @priority(med)
+- [ ] Quiz2 @ CYPP4 (范围待公布; 备考等点名再拆) @id(95b3879d-fb60-48b9-b223-2f0d6252fa79) @section(Exams) @ddl(2026-11-11) @plan(2026-11-09) @priority(med)
+  - [ ] 选择论文
+- [ ] Read:Ch04 阅读 Discrete-Time Markov Chains 讲义 [scope: Ch4] @id(c6707f5b-2e22-49a5-ad79-13ea676550ce) @section(Lec) @plan(none)
+  - [ ] Read:4.1
+  - [ ] Read:4.2
+  - [ ] Read:4.3
+  - [ ] Read:4.4
+  - [ ] Read:4.5
+  - [ ] Read:4.6
+  - [ ] Read:4.7
+  - [ ] Read:4.8
+  - [ ] Read:4.9 高尔顿–沃森 / PGF / 灭绝概率 (讲义 §4.9-4.11 合并)
+  - [ ] Read:4.12 返回时间生成函数与零常返
+- [ ] Read:Ch05 阅读 Poisson Processes 讲义 [scope: Ch5] @id(5089ce6e-fdc5-4612-9e4e-c227dc8af87e) @section(Lec) @plan(none)
+  - [ ] Read:5.1
+  - [ ] Read:5.2
+  - [ ] Read:5.3
+  - [ ] Read:5.4
+  - [ ] Read:5.5
+  - [ ] Read:5.6
+  - [ ] Read:5.7
+- [ ] 整理:Ch02 整理 Ch.2 Random Variables / 极限定理 笔记 [scope: Ch2] @id(01ea19ac-247f-4c57-b01a-bf4115ea2960) @section(Lec) @plan(2026-11-09) @priority(med)
+  - [x] 整理:2.1 随机变量与分布函数 [scope: Ch2 §2.1] @section(Lec) @priority(med)
+  - [x] 整理:2.2 离散型与连续型分布 [scope: Ch2 §2.2] @section(Lec) @priority(med)
+  - [x] 整理:2.3 期望与方差 [scope: Ch2 §2.3] @section(Lec) @priority(med)
+  - [ ] 整理:2.4 母函数与矩母函数 [scope: Ch2 §2.4] @section(Lec) @priority(med)
+  - [ ] 整理:2.5 大数定律 [scope: Ch2 §2.5] @section(Lec) @priority(med)
+  - [ ] 整理:2.6 中心极限定理 [scope: Ch2 §2.6] @section(Lec) @priority(med)
+- [ ] 整理:Ch03 整理 Ch.3 Conditional Distributions / Expectation / Transforms 笔记 [scope: Ch3] @id(6eee4edc-751b-44b1-9fdd-b39a64f569a6) @section(Lec) @plan(2026-11-09) @priority(med)
+  - [ ] 整理:3.1 条件分布 [scope: Ch3 §3.1] @section(Lec) @priority(med)
+  - [ ] 整理:3.2 条件期望与全期望公式 [scope: Ch3 §3.2] @section(Lec) @priority(med)
+  - [ ] 整理:3.3 条件方差 [scope: Ch3 §3.3] @section(Lec) @priority(med)
+  - [ ] 整理:3.4 母函数与矩母函数 [scope: Ch3 §3.4] @section(Lec) @priority(med)
+  - [ ] 整理:3.5 分布变换与卷积 [scope: Ch3 §3.5] @section(Lec) @priority(med)
+- [ ] 整理:Ch04 整理 Ch.4 Discrete-Time Markov Chains 笔记 [scope: Ch4] @id(11218d81-2133-4d98-9d4b-0ba9977d4d6d) @section(Lec) @plan(none) @priority(med)
+  - [ ] 整理:4.1 马氏链定义与转移矩阵 [scope: Ch4 §4.1] @section(Lec) @priority(med)
+  - [ ] 整理:4.2 Chapman-Kolmogorov 方程 [scope: Ch4 §4.2] @section(Lec) @priority(med)
+  - [ ] 整理:4.3 状态分类与常返性 [scope: Ch4 §4.3] @section(Lec) @priority(med)
+  - [ ] 整理:4.4 平稳分布 [scope: Ch4 §4.4] @section(Lec) @priority(med)
+  - [ ] 整理:4.5 极限行为与吸收态 [scope: Ch4 §4.5] @section(Lec) @priority(med)
+- [ ] 整理:Ch05 整理 Ch.5 Poisson Processes 笔记 [scope: Ch5] @id(52794851-1016-4fb5-8005-6f1d171f33db) @section(Lec) @plan(none) @priority(med)
+  - [ ] 整理:5.1 泊松过程定义与性质 [scope: Ch5 §5.1] @section(Lec) @priority(med)
+  - [ ] 整理:5.2 到达间隔与等待时间 [scope: Ch5 §5.2] @section(Lec) @priority(med)
+  - [ ] 整理:5.3 泊松过程的分解与叠加 [scope: Ch5 §5.3] @section(Lec) @priority(med)
+  - [ ] 整理:5.4 条件分布与非齐次推广 [scope: Ch5 §5.4] @section(Lec) @priority(med)
+- [x] Read:Ch01 阅读 Foundations of Probability 讲义 [scope: Ch1] @id(557118bd-f048-404b-b1af-91f4aee7393f) @section(Lec) @plan(none)
+  - [ ] Read:1.1 样本空间与事件
+  - [ ] Read:1.2 概率公理
+  - [ ] Read:1.3 条件概率
+  - [ ] Read:1.4 独立性
+- [x] Read:Ch02 阅读 Random Variables / 极限定理 讲义 [scope: Ch2] @id(c7985099-c6e7-439a-b291-0308db384f06) @section(Lec) @plan(2026-11-03)
+  - [x] Read:2.1
+  - [x] Read:2.2
+  - [x] Read:2.3
+  - [x] Read:2.4
+  - [x] Read:2.5
+  - [x] Read:2.6
+  - [x] Read:2.7
+  - [ ] Read:2.8
+- [x] Read:Ch03 阅读 Conditional Distributions / Expectation / Transforms 讲义 [scope: Ch3] @id(7a02ad62-5f6a-4427-aa3e-1321affe3e21) @section(Lec) @plan(2026-11-04)
+  - [x] Read:3.1
+  - [x] Read:3.2
+  - [x] Read:3.3
+  - [x] Read:3.4
+  - [x] Read:3.5
+- [x] 整理:Ch01 整理 Ch.1 Foundations of Probability 笔记 [scope: Ch1] @id(2ceba88f-0ba4-4c33-bb5a-4c1b2ebda0f0) @section(Lec) @plan(2026-11-05) @priority(med)
+  - [x] 整理:1.1 概率空间与事件 [scope: Ch1 §1.1] @section(Lec) @priority(med)
+  - [x] 整理:1.2 概率公理与基本性质 [scope: Ch1 §1.2] @section(Lec) @priority(med)
+  - [x] 整理:1.3 等可能模型与计数 [scope: Ch1 §1.3] @section(Lec) @priority(med)
+  - [x] 整理:1.4 独立性与常用公式小结 [scope: Ch1 §1.4] @section(Lec) @priority(med)
+- [ ] Tut5 对照 Tutorial 5 (联合/max·min/变换; tut/Tut05 sol.pdf 已入库) [scope: Ch2 §2.5-2.6] @id(87149fda-5260-4244-b55e-56e6dafc1670) @section(Tutorials) @plan(2026-11-09) @priority(med)
+- [ ] Tut6 对照 Tutorial 6 (期望方差 / 分布可加) [scope: Ch2 期望方差 / 分布可加] @id(fd1a45ea-bc68-4527-83a5-ceab79bd7fc1) @section(Tutorials) @plan(2026-11-09) @priority(med)
+  - [ ] Tut6-Q1
+  - [ ] Tut6-Q2
+  - [ ] Tut6-Q3
+- [ ] Tut7 Tutorial 7 [scope: Ch3 §3.2 / Ch5] @id(6121c7db-f761-4368-891f-f1202c645be2) @section(Tutorials) @plan(2026-11-09) @priority(low) @est(60)
+  - [ ] Tut7-Q1 Cov CE [scope: Ch3 §3.2]
+  - [ ] Tut7-Q2 CE linearity [scope: Ch3 §3.2]
+  - [ ] Tut7-Q3 Poisson sum [scope: Ch5]
+  - [ ] Tut7-Q4 coin stop [scope: Ch1]

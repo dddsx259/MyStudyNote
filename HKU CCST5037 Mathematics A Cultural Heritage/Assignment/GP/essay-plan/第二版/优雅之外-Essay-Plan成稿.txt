@@ -1,0 +1,56 @@
+CCST5037 GROUP PROJECT PLAN
+Submit only English text to Moodle. Chinese follows each paragraph for group reference.
+
+============================================================
+
+TENTATIVE TITLE
+Beyond Elegance: Rota on Mathematical Beauty and Understanding
+
+Explanation of title chosen
+The essay asks not whether mathematics must be beautiful, but whether elegant presentation can substitute for mathematical understanding. Rota's 1997 essay is the primary work.
+
+中文: 这个标题问的不是数学是否必须优美, 而是呈现上的优雅能否代替数学理解. Rota 1997 年的论文是主要文献.
+
+------------------------------------------------------------
+
+GROUP MEMBERS AND TUTORIAL
+Ryan Zhao (UID 3036297398); Dai Yuxuan, Tim (UID 3036292116).
+Tutorial: Toby Lai, Group 01, Wednesday 10:00-10:50 a.m.
+
+------------------------------------------------------------
+
+MAIN WORK AND REFERENCES
+Primary: Gian-Carlo Rota, "The Phenomenology of Mathematical Beauty," Synthese 111 (1997): 171-182.
+Secondary: Henri Poincare, "Mathematical Creation" (Science Press, 1913).
+Four colour: Appel and Haken, Illinois Journal of Mathematics 21 (1977); Tymoczko, Journal of Philosophy 76 (1979): 57-83.
+Contemporary: "Planar Point Sets with Many Unit Distances," OpenAI, May 2026; Alon et al., "Remarks on the Disproof of the Unit Distance Conjecture," May 2026.
+
+------------------------------------------------------------
+
+PROPOSED CENTRAL THEME AND ESSAY CONTENT
+
+Our thesis: elegant presentation and mathematical understanding can reinforce each other, but neither substitutes for the other. We keep three questions separate: what a result contributes, how a proof is written, and what understanding it gives.
+
+中文: 我们的论点: 呈现上的优雅和数学理解可以相互加强, 但两者不能互相替代. 全文始终区分三件事: 成果贡献了什么, 证明是怎么写的, 以及它带来了什么理解.
+
+Rota distinguishes elegance from enlightenment. Elegance can be worked on; an enlightening proof means more than following its steps - one can finish and still miss why the result matters or its connections.
+
+中文: Rota 区分了优雅和启发. 优雅可以刻意打磨; 有启发的证明意味着不止能跟完步骤 - 读完证明仍可能不知道这个结果为何重要, 或和其他数学有何联系.
+
+The four colour theorem, a side case, separates accepting a conclusion from the understanding one hopes a proof gives. Tymoczko asks whether a person can verify computer-checked cases - a question of verification, not explanation. A shorter proof reorganises; it does not automatically add understanding.
+
+中文: 四色定理只是旁例, 它区分了接受结论的理由和人们希望从证明中得到的理解. Tymoczko 问的是人能不能核验计算机查过的情形 - 这是核验问题, 不是解释问题. 更短的证明改变组织方式, 不等于自动增加理解.
+
+Poincare's "Mathematical Creation" notes that elegance guides research direction, and that a false idea can still feel elegant. Guiding direction is not the same as ranking results.
+
+中文: Poincare 的《数学创造》指出, 优雅感可以引导研究方向, 而错误的想法也可能显得优雅. 引导方向和评判成果高下是不同力度的判断.
+
+The May 2026 paper refutes the upper bound n^{1+o(1)} on unit distances, showing n^{1+delta} pairs at infinitely many n (fixed delta > 0). A model produced the argument; researchers checked and rewrote it. Remarks by Alon, Bloom, Gowers, and Litt address distinct things: the result's importance, whether the argument holds, writing length, and what makes the method clever. A shorter rewrite adds a connection but not understanding.
+
+中文: 2026 年 5 月的论文否定了单位距离点对增长至多为 n^{1+o(1)} 的猜想, 在无穷多规模上给出了至少 n^{1+delta} 的例子 (delta 为固定正数). 论证先由模型给出, 再经研究者核查和改写. Alon, Bloom, Gowers, Litt 的评论各指向不同的事: 成果的重要性, 论证是否成立, 写法能否更短, 方法为何巧妙. 更短的改写增加了联系, 但本身不等于更深的理解.
+
+This addresses CLO 1: how mathematical beauty relates to understanding and the value of a result. CLO 2 is secondary; where the essay discusses checking or commentary, it names only people mentioned in the sources.
+
+中文: 本文对应 CLO 1: 数学美与理解及成果价值之间的关系. CLO 2 是次要联系; 凡讨论核查或评论的地方, 我们只提及文献中点名的人物.
+
+============================================================

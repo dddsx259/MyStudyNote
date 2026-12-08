@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>卷1 进程、系统调用与调度</title>
+<style>
+@page { size: A4; }
+html { -webkit-print-color-adjust: exact; }
+body { font-family: "PingFang SC","Songti SC","Times New Roman",serif; font-size: 10.4pt; line-height: 1.55; color:#111; margin:0; }
+h1 { font-size: 17pt; line-height:1.3; margin: 0 0 12pt; padding-bottom: 6pt; border-bottom: 1.2pt solid #333; }
+h2 { font-size: 13.5pt; line-height:1.35; margin: 15pt 0 7pt; padding: 3pt 0 3pt 6pt; border-left: 4pt solid #444; background:#f3f3f3; break-after: avoid; }
+h3 { font-size: 11.4pt; margin: 11pt 0 4pt; color:#111; break-after: avoid; }
+h4 { font-size: 10.6pt; margin: 8pt 0 3pt; break-after: avoid; }
+p { margin: 2.6pt 0; text-align: left; orphans: 2; widows: 2; }
+ul, ol { margin: 2.6pt 0 2.6pt 0; padding-left: 1.35em; }
+li { margin: 1.2pt 0; }
+li > ul, li > ol { margin: 1pt 0; }
+table { width: 100%; border-collapse: collapse; margin: 5pt 0; font-size: 8.5pt; line-height: 1.34; }
+th, td { border: 0.5pt solid #8a8a8a; padding: 2.2pt 2.8pt; vertical-align: top; text-align: left; }
+th { background: #e9e9e9; font-weight: 600; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+td, th { word-break: break-word; overflow-wrap: anywhere; }
+pre { background:#f6f6f6; border:0.5pt solid #d0d0d0; padding: 4pt 5pt; font-size: 8.1pt; line-height:1.34; white-space: pre-wrap; word-break: break-word; break-inside: avoid; margin: 4pt 0; }
+code { font-family: "SF Mono","Menlo",monospace; font-size: 8.7pt; background:#f2f2f2; padding: 0 1.2pt; border-radius: 1pt; }
+pre code { background: none; padding: 0; font-size: 8.1pt; }
+blockquote { margin: 4pt 0; padding: 2.5pt 7pt; border-left: 2.5pt solid #b5b5b5; background:#fafafa; color:#2b2b2b; }
+blockquote p { margin: 1.2pt 0; }
+hr { border: none; border-top: 0.5pt solid #c8c8c8; margin: 7pt 0; }
+a { color: #143d7a; text-decoration: none; }
+.math-display { text-align: center; margin: 4pt 0; }
+.math-inline { white-space: nowrap; }
+strong { font-weight: 600; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']], processEscapes: true },
+  svg: { fontCache: 'local' },
+  options: { enableMenu: false },
+  startup: { pageReady: () => MathJax.startup.defaultPageReady().then(() => { window.__MATH_READY__ = true; }) }
+};
+</script>
+<script src="tex-svg.js"></script>
+</head><body>
+<h1>卷1 进程、系统调用与调度</h1>
+<blockquote>
+<p>生成: final-review 叙事版 | 课程: COMP3230 | 单元: 卷1 (§1–§16) | 源: 旧 Part01+Part02 知识点 (备份于 cache/) + PP01 §1–§2 + PP02 §1 + Final/Lec05–Lec06 手册
+最后更新: 2026-12-07
+读法: 顺读, 不要跳; 每节末尾「考场落点」一行是考场抄写位; 完整例题见同主题「题解」的 A{k}.
+考试: 2026-12-09 (三) 09:30–12:30, 3 h, open-book, 7 题 100 分.</p>
+</blockquote>
+<h2>这一卷在主线上的位置</h2>
+<p>全书只讲三件事: 把 CPU 分成很多份、把内存伪装成独占、把磁盘变成文件. 这一卷只做第一件的前半段 —
+在「分」之前先得能「管」: 内核凭什么让一个用户程序既跑得飞快, 又一步不越界.
+它从 OS 的三个身份出发, 把磁盘上的静态程序变成进程, 再让进程能生、能换程序、能死、能出错.
+接着回答主线的第一个环: 内核靠双模式、陷阱表与定时器把 CPU 从任何进程手里抢回来.
+最后一章把「抢回来给谁」变成一套可手算的算法, 连同两个必须写进答卷的口径一起交给卷2 的线程.</p>
+<h2>本卷地图</h2>
+<p><pre><code class="language-text">章1 抽象 (§1–3)          章2 API (§4–7)              章3 受限直接执行 (§8–12)      章4 调度 (§13–16)
+──────────────           ──────────────              ──────────────────────        ──────────────
+§1 OS 三身份              §4 fork + COW               §8 双模式 + syscall           §13 语言与代价
+   │                        │                            │                            │
+   ▼                        ▼                            ▼                            ▼
+§2 四种架构 + VMM         §5 exec / wait / 僵尸       §9 三类进门 + 返回哪条        §14 非抢占一族
+   │                        │                            │                            │
+   ▼                        ▼                            ▼                            ▼
+§3 程序 → 进程             §6 信号 + C 最小集           §10 timer 与抢占             §15 抢占 + MLFQ
+  五状态 / 七状态 / PCB     │                            │                            │
+                            ▼                            ▼                            ▼
+                          §7 错误路径                 §11 两级保存 + 切换          §16 按比例份额
+                                                         │
+                                                         ▼
+                                                      §12 一整条路的账 ──▶ 交给章4
+</code></pre></p>
+<h2>时间预算 (精读值; 8 小时略读版见 <code>01</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>节</th>
+<th>主题</th>
+<th>分钟</th>
+<th>读完自检</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§1</td>
+<td>OS 三身份、两种共享、机制与策略</td>
+<td>6</td>
+<td>能说 OS ≠ kernel, 机制/策略各举一例</td>
+</tr>
+<tr>
+<td>§2</td>
+<td>四种架构、微内核 4 次切换、VMM</td>
+<td>6</td>
+<td>能算单体 2 次 vs 微内核 4 次</td>
+</tr>
+<tr>
+<td>§3</td>
+<td>程序→进程、四类信息、五态七态、PCB</td>
+<td>9</td>
+<td>能画状态机并说出两条硬约束</td>
+</tr>
+<tr>
+<td>§4</td>
+<td><code>fork</code>、COW、<span class="math-inline">\(2^n\)</span>、值独立地址相同</td>
+<td>10</td>
+<td>能数出两次 <code>fork</code> 的 4 个进程</td>
+</tr>
+<tr>
+<td>§5</td>
+<td><code>exec</code> 不返回、<code>wait</code>、僵尸必然性</td>
+<td>9</td>
+<td>能说清 1X1Y 与 1X2Y 的分水岭</td>
+</tr>
+<tr>
+<td>§6</td>
+<td>信号四种处置、<code>EINTR</code>、C 最小集</td>
+<td>10</td>
+<td>能默写 <code>EINTR</code> 重试循环</td>
+</tr>
+<tr>
+<td>§7</td>
+<td>三职责、<code>goto</code> 链、三作用域、静默失败</td>
+<td>12</td>
+<td>能列出第 4 步失败的半完成状态</td>
+</tr>
+<tr>
+<td>§8</td>
+<td>LDE、特权指令、陷阱表、syscall 六步</td>
+<td>9</td>
+<td>能背 <code>RAX</code>/<code>RDI</code>/<code>R10</code> 约定</td>
+</tr>
+<tr>
+<td>§9</td>
+<td>fault/trap/abort、七类事件的返回位置</td>
+<td>9</td>
+<td>能对任意事件答「回哪一条」</td>
+</tr>
+<tr>
+<td>§10</td>
+<td>timer、协作 vs 抢占、<span class="math-inline">\(T+D\)</span></td>
+<td>8</td>
+<td>能说清 TLB miss 为何替代不了 timer</td>
+</tr>
+<tr>
+<td>§11</td>
+<td>两级保存、七步切换、直接与间接开销</td>
+<td>9</td>
+<td>能说出少存 PC / SP 各坏在哪</td>
+</tr>
+<tr>
+<td>§12</td>
+<td>mode vs context、13 空时间线、<span class="math-inline">\(U\)</span></td>
+<td>8</td>
+<td>能数出 4 mode + 2 context</td>
+</tr>
+<tr>
+<td>§13</td>
+<td>三级调度、三指标、A–E 基准 8.6</td>
+<td>8</td>
+<td>能默写三指标并算出 8.6</td>
+</tr>
+<tr>
+<td>§14</td>
+<td>FIFO/SJF/HRRN/优先级、SJF 最优</td>
+<td>10</td>
+<td>能写交换论证的两行式子</td>
+</tr>
+<tr>
+<td>§15</td>
+<td>STCF/RR/MLFQ、2021 Q2 的两套口径</td>
+<td>14</td>
+<td>能背 122/126 与 113/117</td>
+</tr>
+<tr>
+<td>§16</td>
+<td>FSS/lottery/stride/CFS、两指标权衡</td>
+<td>10</td>
+<td>能算 75:25 的期望与 1.94</td>
+</tr>
+<tr>
+<td>合计</td>
+<td>16 节</td>
+<td>147</td>
+<td>8 小时里给卷1 约 2.5 h</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>章1 抽象: OS 与进程 (卷1)</h2>
+<p>读完这章你会知道: 一个 <code>./a.out</code> 被点开之后, 从「磁盘上的一堆字节」变成「就绪队列里的一个 PCB」,
+中间经过了哪三个身份、四种架构与五个状态; 以及为什么「进程」这个抽象必须连带一整套数据结构一起存在.</p>
+<h3>§1 OS 是那个既管资源又开接口的程序</h3>
+<p><strong>承接</strong>: 你敲下 <code>./a.out</code>, 它张口就要 CPU、要内存、要读文件, 而这三样各自只有一份. 本节先不解释机制,
+只把「谁在管、凭什么管」摆清; 后面每一节问的「凭什么」都从这里出发.</p>
+<p><strong>矛盾</strong>: 若让每个程序自己抢 CPU、自己跟磁盘说话, 两个程序同时要打印机就会把纸卡在一起; 若每条指令都先让
+OS 查一遍, 一个 <span class="math-inline">\(10^9\)</span> 次迭代的循环慢到没法用. 管与不管之间没有中间态, 只能划一条线: 什么时候 OS 说话.</p>
+<p><strong>机制</strong>: OS 是程序, 有三个身份 — 资源管理器 (在冲突请求间做高效且公平的裁决)、应用与硬件之间的接口
+(用 API 把两者隔开)、虚拟机 (让每个进程以为自己独占一份资源). 虚拟化有两种: 时间共享 (CPU 轮流用一小会儿)
+与空间共享 (磁盘块、内存帧切开各占一块长期用). 四条核心服务: 让应用能跑 / 让应用用并共享内存 /
+让应用彼此交互 / 让应用访问持久存储. 每条服务都要回答两问: 机制 (怎么做) 与策略 (在选项里选哪个);
+机制依赖的硬件支持是第三层 (模式位、trap、MMU、TLB、定时器、原子指令). 把内核想成餐厅经理, 进程是
+客人点的单, CPU 是唯一那位厨师: 经理不炒菜, 他只决定谁的单先下锅、一锅炒多久. 一条常考边界: <strong>OS ≠ kernel</strong> — kernel 只是 OS 里跑在特权态的那一段, shell、<code>ls</code>、<code>gcc</code> 都是用户态程序; 把「OS 做什么」答成「内核做什么」会漏掉库与服务.</p>
+<p><strong>算一遍</strong>: 4 个同规模 CPU 密集型进程共用 1 核, 每个单独跑要 <span class="math-inline">\(T\)</span>. 时间共享下每个完成时间约 <span class="math-inline">\(4T\)</span>
+(口径: 忽略切换开销), 而每 <span class="math-inline">\(T\)</span> 时间仍是完成 1 个, 吞吐不变. 所以「OS 让程序更快」是假命题 —
+它买到的是好用、隔离与公平, 不是速度; 虚拟化只改「谁在何时跑」, 不改「总共要跑多少条指令」.
+推论: 单核上输出交错只能证明 OS 会切换, 证明不了有四颗核; 两个程序打印同一个虚拟地址也不等于共享变量,
+地址翻译是 <span class="math-inline">\((\text{进程},\text{VA})\to\text{PA}\)</span> 的函数.</p>
+<p><strong>取舍</strong>: 机制与策略分开写, 换策略时不必重想机制, 这就是模块化; 代价是多一层间接, 而且机制要负责收集
+策略需要的历史数据 (调度器得记账才排得出优先级). 「多进程共享一颗 CPU」一句里三层各是什么: 机制 =
+上下文切换加定时器中断; 策略 = 调度算法; 硬件 = 定时器、特权级、保存恢复寄存器的指令. 三种常见错位:
+把「谁先跑」当机制 (那是策略); 把「用锁还是关中断」当策略 (那是机制的选择); 把「是否必然换进程」当策略
+(那问的是机制允许的合法转换集合).</p>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>role of OS / resource manager / mechanism vs policy / time vs space sharing</code> → 题族见 <code>02 §3</code>; 骨架 &quot;The OS acts as a resource manager that arbitrates conflicting requests and as an interface that hides the hardware behind system calls; a mechanism answers how a service is implemented, whereas a policy chooses among the options the mechanism offers.&quot;; 例题 见 <code>Part01 题解 附录 A</code> (Tut01 同型); 手查 <code>Final/Lec03 §2.1</code>, <code>Final/Lec03 §2.6</code>.
+源: <code>Lec03 p.5–7; OSTEP §1.2, §2.1</code> | 覆盖: P01 D1–D4</p>
+</blockquote>
+<p><strong>下一节</strong>: 三个身份说起来轻松, 可这些身份的代码到底放在内核态还是用户态? 放里面快但风险集中, 放外面安全但通信慢.</p>
+<h3>§2 组件放在内核还是用户态: 四种架构与虚拟机</h3>
+<p><strong>承接</strong>: 上一节说 OS 有三个身份, 却没问这些身份的代码写在哪. 同一个「读文件」的模块, 放内核态还是用户态,
+性能与可靠性完全不同, 这就是架构问题.</p>
+<p><strong>矛盾</strong>: 放内核态可以走普通函数调用, 快; 但一个 bug 就能带走整台机器. 放用户态隔离开, 崩了只死一个
+server; 但每次服务都要过两次特权边界. 四种架构就是在「快」与「隔离」这条轴上选位置, 没有全能选项.</p>
+<p><strong>机制</strong>: 单体 (全在内核, 直接函数调用) / 分层 (只与紧邻上下层通信, 特权级不固定) / 微内核 (只留地址空间、
+调度、IPC 在内核, 其余用户态 server 靠消息传递) / 模块化 (全在内核, 但有受保护接口, 任意模块可互调,
+可动态加载). 虚拟机监控器 (VMM, hypervisor) 是「OS for OSs」: Type 1 直接跑在硬件 (Xen、ESXi);
+Type 2 跑在 host OS 之上、处于<strong>用户态</strong> (VirtualBox); 混合型并入 host 内核 (KVM). 机制是
+trap-and-emulate: guest 的特权指令 trap 到 VMM 模拟, 不能 trap 的靠硬件虚拟化 (VT-x/AMD-V).</p>
+<p><strong>算一遍</strong>: 一次文件读的模式切换次数: 单体 <strong>2</strong> 次, 微内核 <strong>4</strong> 次 (应用→内核→server→内核→应用),
+比值 <span class="math-inline">\(4/2=2\)</span>. 取单次 <span class="math-inline">\(t=1\,\mu\text{s}\)</span> 则 2 μs vs 4 μs, 多付 <span class="math-inline">\(2t\)</span>. 这个翻倍是结构性的:
+应用与 server 都在用户态且处于不同地址空间, 不能直接互调, 必须由内核转发并拷贝消息.
+另一个常考判断也一起记住: 现代 OS 不能被简单归类, Linux/Windows/macOS 是「单体的地址空间 + 模块化的组织 +
+分层的子系统」, macOS 是混合内核而不是纯微内核.</p>
+<p><strong>取舍</strong>: 微内核的可靠性优势在另一条轴上 — server 崩了可重启而不拖垮内核; 实际系统用共享内存、批量 IPC
+摊薄开销, 但那两次额外边界消不掉. 三条易错: 微内核仍有最小内核, 不是「没有内核」; 模块化 ≠ 微内核
+(判据是「是否同一特权域」, 模块化全在内核); 分层不一定更好, 它换的是可调试性, 付的是跨层延迟.</p>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>monolithic / layered / microkernel / modular / type-1 vs type-2 hypervisor</code> → 题族见 <code>02 §3</code>; 骨架 &quot;A microkernel keeps only address-space management, scheduling and IPC in the kernel, so one file read crosses the user/kernel boundary four times instead of twice; modularity differs from a microkernel because every module still runs in the same privileged address space.&quot;; 例题 见 <code>Part01 题解 附录 A</code> (Tut02 同型); 手查 <code>Final/Lec03 §2.5</code>.
+源: <code>Lec03 p.18–30, §16–17</code> | 覆盖: P01 D9, P01 D10, P01 T9, P01 T10</p>
+</blockquote>
+<p><strong>下一节</strong>: 架构决定了「谁被信任」, 但真正在跑的单元不是 OS, 而是进程. 同一份 <code>a.out</code> 跑两次, 凭什么各有各的变量?</p>
+<h3>§3 程序怎么变成进程: 四类信息、五个状态、一张 PCB</h3>
+<p><strong>承接</strong>: 上一节把 OS 的组件摆好了, 现在要摆被管理的对象. 程序是磁盘上静态的指令加数据; 要让它动起来,
+就得给 CPU 一个可执行、可暂停、可恢复的东西.</p>
+<p><strong>矛盾</strong>: 同一份 <code>a.out</code> 可以同时跑两次, 两次的变量必须互不影响、进度必须各记各的; 可 CPU 只有一组寄存器、
+一个 PC. 要同时成立「看起来在跑」与「互不干扰」, 只能让 OS 替每个执行体保存一份完整现场, 并且规定
+它能处在哪几个状态.</p>
+<p><strong>机制</strong>: 进程 = program in execution, 四种等价说法 (a program in execution / an instance running in a
+computer / an entity assignable to a CPU / a unit of activity). OS 要替它保存四类信息: 内存 (地址空间)、
+占用资源 (fd、持有的锁)、执行状态 (寄存器 + 状态)、代码/数据; 缺任一类, 恢复后就会读到别人的寄存器、
+变量回旧值、fd 丢失. 地址空间从 0 到 max 分四段: text 最低且通常只读, data 放全局/静态 (未初始化的
+归 BSS), heap 向<strong>高</strong>地址长, stack 在高地址端向<strong>低</strong>地址长, 段与段之间可以有大片未映射空洞.
+五状态六边: new→ready (分配完毕), ready→running (<strong>dispatched</strong>), running→ready (被切走),
+running→blocked (等事件), blocked→ready (事件发生), running→terminated; terminated 先挂着,
+是为了让父进程后来能读返回码. 挂起再叠两层, 七状态新增 suspended-ready 与 suspended-blocked,
+只能由另一个进程 resume 解除.</p>
+<p><strong>算一遍</strong>: 一条状态序列: 进程读磁盘 running→blocked; 磁盘中断后 blocked→<strong>ready</strong> (不是 running);
+调度器再 ready→running. 若中途被换出: running→suspended-blocked→(事件完成) suspended-ready→
+(resume) ready→running. 两条硬约束: ① blocked 到 running 的任何路径必经过 ready, 因为到 running 的
+唯一入边是 ready→running; ② suspended-blocked 的事件完成后只能到 suspended-ready, 因为挂起只能由
+resume 解除. 双核任一时刻最多 2 个 running, 所以必须有两个 <code>Current</code> 指针.</p>
+<p><strong>取舍</strong>: 数据结构要为两种查询各配一套: 给定 PID 找 PCB (进程表按 ID 索引), 给定状态取下一个
+(ready/blocked 链表按状态链接). 完全终止 = 从进程表删 + 从链表删, 两个独立动作: 只删表 → 调度器取到
+已释放的 PCB; 只删链 → <code>kill(pid)</code> 找得到却永不调度. 僵尸仍在进程表里 (父可能还要读退出状态),
+所以 terminated 不等于「已删除」. 家族关系上, 父死子不死: Linux 里孤儿被 PID 1 收养 (reparent),
+之后正常退出并被回收; <code>pstree</code> 画的是父子关系, 不是调度顺序, 也不能用 PID 大小推断年龄.</p>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>program vs process / five states / suspended / PCB / ready list</code> → 题族见 <code>02 §3</code>; 骨架 &quot;A process is a program in execution; it must remember its address space, its resources, its execution state and its code and data, which is why a blocked process can only become runnable, never running.&quot;; 例题 <code>Part01 题解 A2</code>; 手查 <code>Final/Lec04 §2.2</code>, <code>Final/Lec04 §2.8</code>.
+源: <code>Lec04 p.5–13, p.25–27; OSTEP §4.1, §4.4</code> | 覆盖: P01 D11–D18, P01 T6</p>
+</blockquote>
+<p><strong>下一节</strong>: 状态机解释了「进程能被暂停」, 却没说谁去造它、谁去换它. 造进程的第一条命令是 <code>fork</code>.</p>
+<hr />
+<h2>章2 进程 API 与错误处理 (卷1)</h2>
+<p>读完这章你会知道: 一个进程的完整一生由哪五个调用串起来 (<code>fork</code> / <code>exec</code> / <code>exit</code> / <code>wait</code> / 信号),
+每一步「什么被复制、什么被替换、什么必须留下」; 以及内核的错误路径为什么比正常路径更难写对.</p>
+<h3>§4 <code>fork</code>: 一次调用, 两次返回</h3>
+<p><strong>承接</strong>: 上一节说进程有独立的地址空间与 PCB, 可它从哪来? 最省事的办法不是从零搭一个, 而是把当前进程
+完整复制一份, 再让副本改做别的事.</p>
+<p><strong>矛盾</strong>: 真复制一整份地址空间很贵, 而 <code>fork</code> 之后常常立刻 <code>exec</code> — 复制的页大多既不会被读也不会被写.
+于是「复制得完整」与「复制得省」直接对立; 而若为了省而共享, 父子就会互相踩变量.</p>
+<p><strong>机制</strong>: <code>fork()</code> 复制调用进程: 复制 PCB、分配新 PID、子进程 PPID = 父 PID、复制地址空间、复制 fd 表
+(数组是副本, 但表项指向同一个 open file description, 文件偏移共享)、继承信号处置与凭证; 父子<strong>都从
+<code>fork</code> 的返回处</strong>继续, 子进程不从 <code>main</code> 重来. 返回值三分: 子得 <span class="math-inline">\(0\)</span>, 父得子 PID (<span class="math-inline">\(&gt;0\)</span>), 失败 <span class="math-inline">\(-1\)</span>.
+写时复制 (COW) 四步: ① <code>fork</code> 时两进程页表指向同一帧并标只读; ② 任一方写 → MMU 拒绝 →
+protection fault; ③ 内核分配新帧、复制内容、改页表为可写; ④ 重执行那条写指令.</p>
+<p><strong>算一遍</strong>: 连续两次无条件 <code>fork</code> 得 4 个进程: 第 1 次 1→2, 第 2 次由「走到它的每个进程」各分裂一次
+2→4, 通式 <span class="math-inline">\(N_n=2N_{n-1}=2^n\)</span>. 若 <code>fork</code> 写在 <code>if (rc == 0)</code> 里, 只有该次得 0 的进程才继续分裂: 2 次 <code>fork</code> 且第 2 次在 <code>if</code> 内 ⇒ <span class="math-inline">\(1\to2\to3\)</span> (共 <strong>3</strong> 个); 3 次 <code>fork</code> 且第 3 次在 <code>if</code> 内 ⇒ 前两次已 4 个, 其中 2 个再各分一次 ⇒ <span class="math-inline">\(4+2=6\)</span>. 值的关系: 设 <code>fork</code> 前 <code>a = 100</code>, 子走 <code>a+5</code> 打 105, 父走 <code>a-5</code> 打 95, 故 <span class="math-inline">\(u=x-10\)</span>;
+两者打印的 <code>&amp;a</code> 相同 (打的是虚拟地址), 因为 <code>fork</code> 不改虚拟地址布局, 物理页在写后才分离.</p>
+<p><strong>取舍</strong>: 套 <span class="math-inline">\(2^{\#\text{fork}}\)</span> 是最常见的错; 通法不是套公式, 而是画进程树 → 每条 <code>fork</code> 让走到的进程
+分裂 → 标 <code>if</code> 条件 → 对每个 <code>printf</code> 数走到的进程 → 顺序一律写「不确定」. 另一个取舍是 COW 的地位:
+它既不是「永不复制」也不是「共享变量」, 只是把复制推迟到第一次写, 写后必然分离; 它也不改变 <code>&amp;a</code> 的值.
+<code>fork</code> 要复制 PCB, 所以比 <code>pthread_create</code> 贵得多 (后者共享地址空间, 只多一个栈与少量寄存器).</p>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>fork returns twice / copy-on-write / fork counting / same virtual address</code> → 题型 A1 与 A6; 骨架 &quot;<code>fork()</code> returns twice: zero in the child and the child's PID in the parent; the two address spaces have identical contents but private copies, so the values diverge while the virtual addresses stay the same.&quot;; 例题 <code>Part01 题解 A1</code>, <code>Part01 题解 A6</code>; 手查 <code>Final/Lec04 §2.4</code>.
+源: <code>Lec04 p.19–22, §12.2–12.3; OSTEP §5.1–5.2</code> | 覆盖: P01 D19, P01 D20, P01 T4, P01 T5</p>
+</blockquote>
+<p><strong>下一节</strong>: 有了副本, 副本里跑的还是同一段代码; 要跑另一个程序, 得把副本的「内容」整个换掉.</p>
+<h3>§5 <code>exec</code> 换映像, <code>wait</code> 收尸, 僵尸是被设计出来的</h3>
+<p><strong>承接</strong>: 上一节造出的是「自己的副本」. shell 要跑 <code>ls</code>, 需要的却是「同一个身份、另一套程序」.</p>
+<p><strong>矛盾</strong>: 新程序要有新的代码、数据、栈, 可进程的 PID 与打开的文件必须留住 (重定向全靠它); 更麻烦的是
+「换掉自己」一旦成功, 调用点之后的指令就已经不存在了 — 那还怎么「返回」?</p>
+<p><strong>机制</strong>: <code>exec</code> 六步: 查并校验新 ELF → 释放旧地址空间 → 建新映射, <code>argv</code>/<code>env</code> 复制到新栈 →
+PC = 新入口, SP = 新栈顶 → 自定义信号 handler 重置为 default → 回用户态从新入口执行. 保留 PID、PPID、
+打开的 fd (除非 <code>FD_CLOEXEC</code>)、凭证、信号 mask 与 ignore. <code>exit</code> 结束进程; <code>wait</code> 等任意一个子进程,
+<code>waitpid</code> 等指定子进程, <code>WNOHANG</code> 非阻塞; <code>status</code> 不是退出码, 要用 <code>WIFEXITED</code> / <code>WEXITSTATUS</code> /
+<code>WIFSIGNALED</code> / <code>WTERMSIG</code> 解.</p>
+<p><strong>算一遍</strong>: 标准 shell 路径: 父 <code>fork</code> → 子 <code>execvp(&quot;ls&quot;)</code> → 父 <code>wait</code>; <code>exec</code> 成功后子进程里那句
+<code>printf</code> 永不执行. 计数分水岭: 成功 = 1X + 1Y (子只打 X), 失败 = 1X + 2Y (子收到 <span class="math-inline">\(-1\)</span> 后继续走到 Y).
+退出码解码: 子 <code>exit(3)</code> ⇒ <code>WIFEXITED</code> 真、<code>WEXITSTATUS</code> 为 3; 直接打印 <code>status</code> 常见到 768,
+因为 <span class="math-inline">\(3\)</span> 落在<strong>高 8 位</strong>. 被信号杀死则报 <span class="math-inline">\(128+n\)</span>: <code>SIGSEGV</code> 的 <span class="math-inline">\(n=11\)</span> ⇒ 139.</p>
+<p><strong>取舍</strong>: 僵尸是设计不是 bug: 子退出后用户态资源已释放, 但 PCB (状态 + 退出码 + 记账) 必须留到父调用
+<code>wait*()</code>, 否则父取不到退出状态; OS 又无法预知父何时 <code>wait</code>, 所以这段必然存在, 长度
+<span class="math-inline">\(T_{\text{zombie}}=T_{\text{wait}}-T_{\text{exit}}\)</span>, 父永不 <code>wait</code> 则 <span class="math-inline">\(\to\infty\)</span>. 僵尸不被调度、
+不占 CPU、<code>kill -9</code> 杀不掉, 也不是 blocked; 对策是 <code>SIGCHLD</code> 处理加 <code>waitpid(-1, ..., WNOHANG)</code> 轮收.
+反证记法: 若退出时立刻销毁 PCB, 父的 <code>wait</code> 就取不到状态, 与「要向父报告」矛盾.</p>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>exec replaces the image / never returns / zombie / WEXITSTATUS</code> → 题型 A2; 骨架 &quot;<code>exec()</code> replaces the current program image with a new one; it does not create a new process, the PID is unchanged, and on success it never returns, so the statements after the call are never executed.&quot;; 例题 <code>Part01 题解 A2</code>; 手查 <code>Final/Lec04 §2.5</code>, <code>Final/Lec04 §2.6</code>.
+源: <code>Lec04 p.19, p.23–24, §14–16; OSTEP §5.3–5.4</code> | 覆盖: P01 D21, P01 D22, P01 D23, P01 T7, P01 T8</p>
+</blockquote>
+<p><strong>下一节</strong>: <code>wait</code> 是被动的 — 父得先知道子结束了. 要让进程在任意时刻被告知一件事, 得用信号.</p>
+<h3>§6 信号、被打断的系统调用, 与读代码需要的 C 最小集</h3>
+<p><strong>承接</strong>: 上一节的父进程一直睡在 <code>wait</code> 里, 等一个它无法预知何时到来的事件. 与其轮询, 不如让内核在事件
+发生时递一张便条; 可这张便条会插进它正在做的系统调用中间.</p>
+<p><strong>矛盾</strong>: 进程需要被打断, 又不许它直接跳进内核, 于是只能有一套受控通知: 内核决定何时递, 进程事先声明
+怎么处置. 而「被打断」立刻带出一个新问题: 那个被插队打断的 <code>read</code> 到底算成功、算失败、还是算没做完?</p>
+<p><strong>机制</strong>: 信号是内核通知进程「某事件发生了」的软件中断; 同步信号由当前指令触发 (<code>SIGSEGV</code>、除零),
+异步由外部事件产生 (<code>kill</code>、<code>Ctrl-C</code>、<code>SIGCHLD</code>). 四种处置: default / ignore / catch (执行 handler
+后继续) / mask (暂不递送, 解除后补送). <code>SIGKILL</code>(9) 与 <code>SIGSTOP</code>(19) 不能捕获、阻塞或忽略.
+<code>fork</code> 继承 handler/ignore/mask 并清空 pending; <code>exec</code> 重置自定义 handler, 保留 ignore/mask 与 pending.
+递送时机是「进程从内核态返回用户态时」, 不是「立刻打断当前指令」.</p>
+<p><strong>算一遍</strong>: 阻塞的 <code>read</code> 被捕获信号打断: 内核让 handler 先跑, 该系统调用提前返回 <span class="math-inline">\(-1\)</span> 且
+<code>errno = EINTR</code> — 语义是「未完成」而非「失败」, 必须重试:
+<code>n = read(fd, buf, nbytes); while (n &lt; 0 &amp;&amp; errno == EINTR) n = read(fd, buf, nbytes);</code>. 三个返回值别混: <span class="math-inline">\(&gt;0\)</span> 是字节数,
+<span class="math-inline">\(0\)</span> 才是 EOF, <span class="math-inline">\(-1\)</span> 看 <code>errno</code>. 而若被捕获的是<strong>同步</strong>信号 (如 <code>SIGSEGV</code>), handler 返回后内核会
+重执行那条故障指令, 形成无限重试 — 要真跳出必须修好映射或用 <code>siglongjmp</code>.</p>
+<p><strong>取舍</strong>: 读 <code>fork</code>/<code>exec</code> 代码只用到 C 的最小集: 栈放局部变量/参数/返回地址、编译器管、向低地址长,
+堆放 <code>malloc</code> 出来的、程序员管、向高地址长; 函数里 <code>int a[1&lt;&lt;30]</code> 立刻崩, <code>malloc(1&lt;&lt;30)</code> 却可能成功
+(只保留了地址范围, 未映射); 指针 <code>&amp;x</code> 取地址、<code>*p</code> 解引用; 数组作参数退化成指针 (<code>void f(char s[])</code>
+里 <code>sizeof(s)</code> 是 8 不是长度); 结构体用 <code>.</code> 取成员, 指向结构体的指针用 <code>-&gt;</code>; <code>malloc</code> 失败返回 <code>NULL</code> 且不初始化, <code>free(NULL)</code> 合法, 泄漏是失去所有
+引用、悬垂是指向已释放内存、双释放是 UB; <code>argc</code> 含程序名, <code>argv[argc] == NULL</code>. 两个概念别混:
+mask 是延迟不是丢弃; <code>kill()</code> 只是发信号, 不等于杀进程.</p>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>signal disposition / EINTR / async-signal-safe / argc argv</code> → 题型 A4; 骨架 &quot;A slow system call interrupted by a caught signal returns -1 with errno set to EINTR; the caller must retry, because the semantics is 'not completed', not 'failed'.&quot;; 例题 <code>Part01 题解 A4</code>; 手查 <code>Final/Lec04 §2.7</code>, <code>Final/Lec02 §2.3</code>.
+源: <code>Lec04 p.28–32, §18; Lec02 §7–10, §12.3, §14</code> | 覆盖: P01 D24, P01 D25, P01 D26, P01 D27, P01 D28, P01 T11</p>
+</blockquote>
+<p><strong>下一节</strong>: 到这里, 出错都被当成「一件要处理的事」. 但在内核里出错往往发生在做了一半的时候 — 那才是真正难写的地方.</p>
+<h3>§7 错误路径: 检查、逆序清理、上报</h3>
+<p><strong>承接</strong>: 上一节的 <code>EINTR</code> 只是「调用没做完」; 内核里更常见的是「做了三步、第四步失败」. 这类代码不在
+正常路径上, 却是最容易留下垃圾、也最难被测到的地方.</p>
+<p><strong>矛盾</strong>: bug 是程序本身写错, error 是外部条件不遂 (磁盘满 <code>ENOSPC</code>、页未映射 <code>EFAULT</code>、设备消失、
+内存不足) — error 不可预防, 只能处理. 可失败常落在做了一半的位置, 一句 <code>return</code> 就把锁、块、
+半拷贝的数据全留在原地; 而重跑一遍也不对, 因为前面的步骤已经生效.</p>
+<p><strong>机制</strong>: 每条错误路径三职责: check (判断失败) / clean up (按相反顺序撤销) / report (返回错误码或记日志).
+以简化 <code>write()</code> 七步为例: 查 fd 与权限 → 加锁 → 分配磁盘块 → 拷用户数据 → 标脏写日志 → 解锁 → 返回;
+失败常落在中间, 所以清理必须与已完成步骤一一对应. <code>goto</code> 清理链把撤销写成一串标签加顺序贯穿, 不变式是
+「失败于第 <span class="math-inline">\(k\)</span> 步 ⇒ 跳到第 <span class="math-inline">\(k-1\)</span> 步的标签」, 标签名按「它首先释放什么」, 贯穿顺序与获取严格相反 —
+C 没有 RAII, 这套「人工弹栈」是唯一替代品. 错误本身分三层, 越往外越严重: ① check 判错 (典型:
+<code>devm_ioremap_resource()</code> 失败返回伪装成指针的 ERR_PTR, 写 <code>if (!base)</code> 永不触发, 要用 <code>IS_ERR</code>/<code>PTR_ERR</code>);
+② 函数内 cleanup 与步骤不匹配 (标签交换、新增一步忘给标签); ③ 函数外共享状态已被别人使用.</p>
+<p><strong>算一遍</strong>: 第 4 步 <code>EFAULT</code> 时半完成状态是「锁被持有 + 块已分配 + 数据半拷贝」, 清理要撤三样: 先
+<code>free_blocks</code> 再 <code>inode_unlock</code>, 最后 <code>return -EFAULT</code>. 换成第 3 步 <code>ENOSPC</code>, 半完成只剩「锁被持有」,
+清理只解锁; 若照抄第 4 步的链, 会 <code>free_blocks</code> 一个从未分配的块, 直接破坏 allocator —
+这就是「没有单一错误路径」的具体意思. 十步初始化就要十个标签, 全靠人工保序, 编译器一条都不检查;
+<code>n</code> 个可失败调用有 <span class="math-inline">\(2^n\)</span> 种组合, 平时只有「全成功」那条被测, 所以这类 bug 特别难测.</p>
+<p><strong>取舍</strong>: 第三层的代价最高, 因为对象<strong>一旦发布</strong>, 释放前必须确知没人会再碰它; 三种做法对应三类「别人」:
+引用计数 (<code>kref_get</code>/<code>kref_put</code>, 框架与持有者)、宽限期 RCU (<code>list_del_rcu</code> + 等读者退出 + <code>kfree_rcu</code>,
+其他 CPU 的无锁读者)、取消后释放 (<code>cancel_dma</code> + <code>wait_for_completion</code>, 硬件/DMA); 超时只说明驱动
+不再等了, 设备可能仍在写 <code>buf</code>, 所以超时 ≠ 取消. 另一种更隐蔽的形状是静默失败: 错误路径没做错什么,
+只是不说 — 把失败返回成成功 (<code>hw_init</code> 失败只 <code>dev_warn</code> 然后 <code>return 0</code>), 或后台错误无人可报
+(<code>write</code> 把数据放进内存就返回, 后台失败时没有调用者在等 <code>-EIO</code>). 三种检测手段各占一格: 静态分析
+(只给候选)、fuzz 加故障注入、LLM (列 handler → 过滤 → 问谁看得见 → 判漏洞 → 构造输入).</p>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>error vs bug / cleanup in reverse order / published object / silent failure</code> → 题型 A5; 骨架 &quot;The error path must check the failure, undo the steps already performed in reverse order, and report the error; an object that has already been published must not be freed until every other user can no longer reach it.&quot;; 例题 <code>Part01 题解 A5</code>; 手查 <code>Final/Guest01 §2.2</code>, <code>Final/Guest01 §2.4</code>.
+源: <code>Guest01 p.4–14, p.15–44</code> | 覆盖: P01 D29–D35, P01 T12–T15</p>
+</blockquote>
+<p><strong>下一节</strong>: 到这里「进程能被造、能换程序、能收尸、能出错」都齐了; 但还有一件最根本的事没答: 内核凭什么管住它?</p>
+<hr />
+<h2>章3 受限直接执行 (卷1)</h2>
+<p>读完这章你会知道: 内核凭什么既让程序几乎全速跑、又一步不越界; 一条指令从用户态出门、到内核里办完事、
+再回到用户态, 中间到底发生了哪两次「换特权级」, 以及什么时候会顺带换掉整个进程.</p>
+<h3>§8 让程序直接在真 CPU 上跑: 双模式、陷阱表与系统调用号</h3>
+<p><strong>承接</strong>: 上一章把进程的一生讲完, 但全程假定「OS 说话算数」. 用户程序凭什么听? 一条改页表基址的指令
+就能读到别人的内存, 一条关中断的指令就能让定时器再也夺不回 CPU.</p>
+<p><strong>矛盾</strong>: 每条指令都先让 OS 查一遍 (解释执行) 慢到没法用; 完全放手又等于没有 OS. 要同时拿到「接近原生的
+速度」与「不可越界的边界」, 唯一的出路是把检查从「每条指令」降到「关键指令」: 只在少数动作上设卡.</p>
+<p><strong>机制</strong>: 受限直接执行 (LDE) = 让你编译出的机器码直接在真 CPU 上跑, OS 只在开机时把硬件防护装好.
+三个机制各管一件事: 受限操作靠系统调用, 「很多颗 CPU」的幻觉靠上下文切换, 夺回 CPU 靠自愿 syscall
+加非自愿定时器中断. 硬件门是双模式: 内核态能执行任意指令, 用户态只能执行指令子集; 只许在内核态执行的
+叫特权指令 (关/开中断、改页表基址 CR3、直接 I/O 的 <code>in</code>/<code>out</code>、<code>hlt</code>、装载定时器), 用户态执行它们
+会触发<strong>异常</strong>, 不是静默忽略. 陷阱表 (x86 叫中断描述符表 IDT) 是「事件类型 → 处理程序地址」的表,
+开机五步: 固件装内核 → 内核在特权态初始化 → <strong>装表</strong> (syscall / timer / 各类异常地址) → <strong>启动定时器</strong>
+→ 自陷入返回降到用户态跑第一个进程; 全程用户代码还没跑过, 所以表可信. 标准 IDT 有 256 项 — 若用户能把
+timer 那一项改成自己函数的地址, 下次定时器一到 CPU 就以<strong>内核态</strong>跳到他的代码, 整台机器归他.
+两张表要分清: 陷阱表按<strong>事件类型</strong>索引 (硬件查), 系统调用表按 <strong>syscall 编号</strong>索引 (内核处理程序再查).</p>
+<p><strong>算一遍</strong>: 一次 <code>open(&quot;a.txt&quot;)</code> 六步: ① 库把编号 257 放进 <code>RAX</code>、参数放 <code>RDI</code>/<code>RSI</code>/<code>RDX</code>/<code>R10</code>/<code>R8</code>/<code>R9</code>
+→ ② <code>syscall</code> 陷入, 硬件存 PC/PSW、切内核栈、按编号查陷阱表跳固定入口 → ③ 内核入口存剩余寄存器、
+校验编号 → ④ 复查参数 → ⑤ 查系统调用表调 <code>sys_xxx()</code> → ⑥ <code>sysret</code> 回用户态下一条. 成功返回描述符 3
+(<code>RAX=3</code>); 文件不存在时内核返回 <span class="math-inline">\(-2\)</span>, glibc 翻成 <span class="math-inline">\(-1\)</span> 且 <code>errno=2</code>. 对比量级: 一个跑 <span class="math-inline">\(10^9\)</span> 次迭代
+的循环, 全程只有 1 次 <code>printf</code> 陷入 — OS 的检查次数从 <span class="math-inline">\(10^9\)</span> 降到 1, 这就是它能快的原因.</p>
+<p><strong>取舍</strong>: 双模式是保护的<strong>必要</strong>条件而不是充分条件, 还需要地址空间隔离; 满分三件套 = 模式位 + 特权指令 + trap.
+边界是硬的: 内核页对用户态不可读、不可执行, PC 不可能停在一条内核指令上, 所以用户程序要拿内核服务,
+执行轨迹里必有一条被硬件识别的陷入指令 — 这就是「只能报编号、不能报地址」的根. 与普通函数调用还有
+四点差别: 特权级切换、内核栈、固定 ABI、内核校验返回值. 第 4 个参数用 <code>R10</code> 不是 <code>RCX</code> (<code>syscall</code>
+自己要用 <code>RCX</code> 存返回地址); 看不到 syscall 多半是 <code>-O2</code> 优化掉了, 要 <code>-O0</code>; 内核返回 <span class="math-inline">\([-4095,-1]\)</span>
+内的负值就是 <code>-errno</code>, 由 glibc 翻成 <span class="math-inline">\(-1\)</span> 加 <code>errno</code>.</p>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>limited direct execution / privileged instruction / trap table / system-call number</code> → 题型 A6 背景; 骨架 &quot;Limited direct execution runs the user program directly on the real CPU while the OS sets up the hardware at boot time; the trap table is installed with a privileged instruction, so a user program can specify only a system-call number, never the kernel address to jump to.&quot;; 例题 <code>Part02 题解 A6</code>; 手查 <code>Final/Lec05 §2.1</code>, <code>Final/Lec05 §4.3</code>.
+源: <code>Lec05 p.3–12; OSTEP §6.1–6.2</code> | 覆盖: P01 D5, P01 D6, P01 T1, P02 D1–D6, P02 T1</p>
+</blockquote>
+<p><strong>下一节</strong>: 表装好了, 入口也有了, 但「什么时候进去」还没定. 有的入口是程序自己按的, 有的是它踩到的东西按的.</p>
+<h3>§9 三类进门方式, 与「回来时从哪一条继续」</h3>
+<p><strong>承接</strong>: 上一节把入口与表都装好了, 但进门的原因有三类, 而三类对「回来从哪继续」的答案不同 — 答错一次,
+效果就丢一次, 或者做两次.</p>
+<p><strong>矛盾</strong>: 缺页处理完必须重做那条 <code>mov</code>, 而 <code>write</code> 系统调用完成则必须回到下一条; 除零的返回地址指向
+<code>div</code> 本身, 可重做还是除以 0. 同一个「进内核」的动作有三套返回语义, 若靠背表来记, 七类事件记不完,
+所以判据只能有一条.</p>
+<p><strong>机制</strong>: 中断来自外部设备, <strong>异步</strong>, 硬件只在<strong>当前指令执行完之后</strong>才响应, 于是被中断的那条指令已经完成.
+异常由当前指令自己惹出, <strong>同步</strong>, 按「这条指令的预定效果完成没有」分三类: fault (未完成, 返回本条,
+能修好就重做)、trap (已完成, 返回下一条)、abort (不可恢复, 不返回). 中断处理八步: 跑完当前指令 →
+读中断控制器给的向量号 → 压部分寄存器到内核栈 → 用向量号查中断向量表 → 跳处理程序 → 处理 →
+调度器决策 → 换人则上下文切换, 否则 <code>IRET</code>. 向量号常是 32 对应 timer、33 对应键盘; 中断嵌套必须有界
+(靠优先级加关中断窗口), 否则某类高速中断能让用户进程永远饿死.</p>
+<p><strong>算一遍</strong>: 七类事件过一次判据: <code>syscall</code> 已完成 → 下一条 (重做会把 <code>write</code> 写两遍); 缺页 (present=0)
+未完成 → 重做本条; TLB miss 未完成 → 重做本条; 除零无法完成 → 不返回, 投 <code>SIGFPE</code>;
+非法访存无法完成 → 不返回, 投 <code>SIGSEGV</code>; timer 在指令边界到达 → 下一条; I/O 完成 → 下一条.
+量级对照: 同一条 <code>mov</code>, 页在内存但 TLB 没缓存时 x86 上多花约 20 ns (走 4 级页表), 指令照常完成;
+页真不在内存则花 10 ms 读盘再重做 — 两者差约 <span class="math-inline">\(5\times10^5\)</span> 倍 (10 ms / 20 ns).</p>
+<p><strong>取舍</strong>: 「返回地址指向本条」与「软件要不要重做」是两件事: 硬件压哪条是事实, 要不要重做是软件决定;
+CPU 不会自己杀进程, 它只会 trap. 可重启 fault 的必要条件是「处理程序返回前让同一条指令的同一访存
+不再 fault」, 做不到就是无限重做 (活锁) — 这一条同时解释三件事: 为什么缺页能恢复 (装页能消除条件)、
+为什么除零不能、为什么「处理程序只记录一下然后返回」是 bug. 另一个常见错位: TLB miss 在硬件管理
+(x86) 时<strong>根本不是异常</strong>, MMU 自己走页表把表项填进 TLB 后继续完成访存, 无 trap、无 OS、无需重做;
+只有软件管理 (MIPS) 才 trap 并重做.</p>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>fault / trap / interrupt / restart the same instruction / who detects</code> → 题型 A5; 骨架 &quot;A fault is raised by the instruction itself and the saved PC points to that instruction, so it is restarted once the condition is removed; a trap and an asynchronous interrupt both resume at the next instruction. The MMU detects an illegal access and traps to the kernel, which handles it with hardware support.&quot;; 例题 <code>Part02 题解 A5</code>; 手查 <code>Final/Lec05 §2.6</code>, <code>Final/Lec05 §2.7</code>.
+源: <code>Lec05 p.20–23; OSTEP §6.2</code> | 覆盖: P01 D7, P01 T3, P02 D9–D14, P02 T5, P02 T6</p>
+</blockquote>
+<p><strong>下一节</strong>: 但 timer 这一类进门有个特殊之处: 它不是程序要求的, 而是硬把程序从 CPU 上拽下来 — 这是 OS 唯一不依赖合作的权力.</p>
+<h3>§10 定时器: OS 唯一不依赖合作的权力</h3>
+<p><strong>承接</strong>: 上一节把 timer 归成异步中断, 返回下一条. 但它存在的理由不是「通知」, 而是「剥夺」 —
+在所有进门方式里, 只有它不需要对方同意.</p>
+<p><strong>矛盾</strong>: 让出 CPU 的办法很多: 发系统调用、等 I/O、退出. 可一个 <code>while(1);</code> 三件都不做, 它的 PC 永远
+停在用户页里; 而用户态又取不到内核页, 于是 OS 的代码一次也没被取指. 没有外部强制, 系统只能重启.</p>
+<p><strong>机制</strong>: 定时器是可编程设备, 每隔 <span class="math-inline">\(T\)</span> 毫秒硬抬一次中断; 启动与关闭定时器本身都是特权指令, 用户改不了.
+开机时装周期并启动, 之后硬件自己数; 到期 → 硬件跑完当前指令 → 查中断向量表 → 进内核 → 调度器决定
+换不换人. 协作式 = 等进程自己让 (syscall / <code>yield</code> / 非法操作陷入); 抢占式 = 进程不让也硬抢, 靠
+timer 周期中断在中断处理程序里重新掌权. 调度点共五类: 新进程被创建、进程退出、因 I/O 阻塞、
+发起系统调用、中断 (I/O 完成与时钟); 前四类由当前进程自己触发 = <strong>自愿</strong>, 只有第五类能产生<strong>非自愿</strong>切换.</p>
+<p><strong>算一遍</strong>: 取 <span class="math-inline">\(T=4\)</span> ms、中断响应加处理加调度决策 <span class="math-inline">\(D=0.1\)</span> ms: 一个死循环从被分派起连续占用 CPU
+不超过 <span class="math-inline">\(T+D=4.1\)</span> ms; 换成 <span class="math-inline">\(T=100\)</span> ms, 同一个人最长能赖 100.1 ms — 两者都<strong>有界</strong>, 只是界不同.
+另一个数: 硬盘 10 ms 后读完数据抬中断, 这 10 ms 里按 1 GHz CPU 跑了 <span class="math-inline">\(10^7\)</span> 条指令, 中断正好落在
+第 <span class="math-inline">\(k\)</span> 与第 <span class="math-inline">\(k+1\)</span> 条之间, 落在哪纯看时序, 不可预测. 反例数: 5 个进程里 4 个每秒 syscall 上千次、
+1 个是死循环, 协作式下时间线在那个死循环之后再无切换, 另外 4 个永远等.</p>
+<p><strong>取舍</strong>: 抢占是<strong>机制</strong> (能不能强制收回), RR 是<strong>策略</strong> (收回后交给谁、多久收一次), 两者不能互换说法.
+timer 给出的是<strong>有界</strong>, 不是<strong>公平</strong> (公平靠策略); 若允许用户关中断, 这个界立刻失效. 「大多数程序频繁
+syscall, 所以不需要 timer」只是工程观察, 不是正确性保证. 也不能拿 TLB miss 计数替代 timer: 局部性好的
+程序可以长期零 miss, <strong>没有时间上界</strong>, 而 miss 率还能被程序自己调大或调小, 于是「中断周期」既无界
+又受攻击者控制. 四个「不一定」一起记: 中断不一定换人; syscall 返回不一定回原进程; 唤醒者只是变 Ready;
+模式的保存省不掉上下文的保存.</p>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>preemptive vs cooperative / timer bounds the runaway / T+D / no preemption without a timer</code> → 题型 A6 变体; 骨架 &quot;The timer interrupt is the only entry that does not depend on the process's cooperation, so it bounds the time for which the OS is out of control at T+D; without it a pure user-level loop can never be preempted.&quot;; 例题 <code>Part02 题解 A6</code>; 手查 <code>Final/Lec05 §2.3</code>, <code>Final/Lec05 §0.2</code> 第 7 条.
+源: <code>Lec05 p.19, p.22–23; Lec06 p.9</code> | 覆盖: P02 D7, P02 D8, P02 D18, P02 T7, P02 T8</p>
+</blockquote>
+<p><strong>下一节</strong>: 抢回来之后, 「谁在跑」这件事就得换人; 可换人不是改一个变量, 得把一整套现场搬走.</p>
+<h3>§11 换人: 两级保存与上下文切换</h3>
+<p><strong>承接</strong>: 上一节说 timer 到期后调度器当场掌权. 「当场掌权」意味着内核此刻握着 A 的全部现场; 换到 B 之前,
+这些现场必须存到一个只属于 A 的地方.</p>
+<p><strong>矛盾</strong>: 停下一个进程不是给 CPU 发停机命令, 而是把现场存好、状态改掉、挂到另一条队列上. 存得太早浪费
+(绝大多数陷入根本不换人), 存得太晚就丢了; 而「存」这个动作本身需要栈 — 用谁的栈?</p>
+<p><strong>机制</strong>: 执行上下文 = 恢复执行所需的全部机器状态, 最小五项: PC、栈指针 SP、通用寄存器、条件码、页表基址.
+保存分两级: 陷入时<strong>硬件</strong>把用户寄存器压<strong>本进程的内核栈</strong>; 决定换人时<strong>软件</strong>把内核寄存器与页表基址
+存进 PCB. 上下文切换七步: ① 存 A 的上下文 ② 改 A 的状态 ③ 把 A 挪到相应队列 ④ 按策略选 B
+⑤ 装入 B 的上下文 ⑥ 置 B 为即将运行 ⑦ 交控制权. 从内核栈看: 压 A 的用户寄存器 → 处理 → 决策 →
+存 A 的内核寄存器到 PCB → 从 B 的 PCB 恢复 → 换到 B 的内核栈 → 恢复 B 的用户寄存器 → <code>IRET</code>.</p>
+<p><strong>算一遍</strong>: 少存一样坏一样: 少存 PC → 恢复后从切换代码里取指; 少存 SP → 之后每次 <code>push</code> 都踩坏别人的
+栈帧; 少存条件码 → <code>cmp</code> 与 <code>jl</code> 之间被破坏, 分支走反; 少存页表基址 → 访问到另一个进程的地址空间.
+开销两侧: 直接 = 切换代码几 μs 加换 <code>CR3</code> 导致 TLB 全失效; 间接 = B 的代码与数据不在 cache, 一上来
+甚至就缺页 (10 ms) — 后者常比前者大一个量级. 实测口径: 1996 年 Linux 1.3.37 / 200 MHz P6,
+syscall 约 <span class="math-inline">\(4\,\mu\text{s}\)</span>、context switch 约 <span class="math-inline">\(6\,\mu\text{s}\)</span>; 现代 2–3 GHz 机器亚微秒.</p>
+<p><strong>取舍</strong>: 两级不是重复劳动: 一层存用户态现场, 一层存内核态现场. 顺序不能换 — 压栈是「写到 SP 指向的
+地址」, 换栈之后 SP 已指向新进程的栈, 这时再压旧现场, 写进的就是别人的栈; 换栈那句一旦执行, 旧栈
+就再也回不去了. 两个方向的蕴含要分开记: 上下文切换<strong>必然</strong>含两次模式切换 (改 <code>current</code>、换 <code>CR3</code>、
+换内核栈全是特权操作, 只能在核内做), 反过来<strong>不成立</strong> — 只换特权级不换进程的执行每天都发生.
+另一个取舍: 上下文切换不一定换地址空间 — 同进程的两个线程共享页表, 只换栈与寄存器, 便宜得多 (卷2 再展开).</p>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>execution context / kernel stack / two-level save / switch cost</code> → 题型 A6; 骨架 &quot;The hardware saves the user registers on the per-process kernel stack when the trap occurs, and the software later saves the kernel registers and the page-table base in the PCB; the order cannot be swapped, because after the stack pointer is changed a push would write into the new process's stack.&quot;; 例题 <code>Part02 题解 A6</code>; 手查 <code>Final/Lec05 §2.4</code>.
+源: <code>Lec05 p.13, p.15–17; OSTEP §6.3</code> | 覆盖: P02 D15, P02 D16, P02 D17, P02 T2, P02 T3, P02 T4</p>
+</blockquote>
+<p><strong>下一节</strong>: 现场存好了, 可「存」与「换」是两回事 — 大多数陷入根本不换人, 这两件事必须分开数.</p>
+<h3>§12 把一整条路走一遍: 模式切换、上下文切换与它们的价</h3>
+<p><strong>承接</strong>: 前四节把「进门、判返回、抢回、换人」拆开讲了. 本节把它们串成一条时间线, 并回答一个纯计数问题:
+一次陷入到底换了几次特权级、几次进程.</p>
+<p><strong>矛盾</strong>: 进内核与换进程在代码上是两件事, 在题目里常被当成一件. 一次 <code>getpid()</code> 进出了内核两趟,
+却从头到尾都是同一个进程; 一次阻塞 <code>read</code> 同样进出两趟, 中间却换过人. 不会分, 计数必错,
+而计数题的错法往往是「连错后面所有空」.</p>
+<p><strong>机制</strong>: 模式切换只改特权级 (用户→内核算一次, 内核→用户算第二次); 上下文切换换 <code>current</code>、内核栈、
+页表基址. 三条推论: ① 上下文切换必然被夹在两次模式切换之间 (换人前先陷入, 换人后 <code>IRET</code>);
+② 一次非阻塞 syscall = 2 次模式切换 + 0 次上下文切换; ③ 每次换人前后各一次模式切换, 所以
+「上下文次数」定住「模式次数的下限」, 且模式总数必为偶数. 判定顺序不能反: 先问 <code>current</code>/内核栈/
+页表基址变了吗 (定上下文), 再问特权级变了吗 (定模式).</p>
+<p><strong>算一遍</strong>: 一条 13 空的阻塞 <code>read</code> 时间线 (下面只列切换点): P user →[mode] P kernel (<code>sys_read</code> 无数据 ⇒ blocked)
+→[context] Q kernel →[mode] Q user →[mode, 设备中断] Q kernel (handler 唤醒 P, 调度器改选 P)
+→[context] P kernel (继续 <code>sys_read</code>) →[mode] P user (回到库里的 <code>read</code> 包装). 计数:
+mode = 4 次 (第 1 次陷入、出 Q、中断进 Q、出 P), context = 2 次 (P→Q、Q→P).
+校验: 2 次换人前后各夹一次模式 ⇒ 至少 <span class="math-inline">\(2\times2=4\)</span> ✓. 变体: 数据已就绪 ⇒ 2 mode、0 context;
+唤醒 P 但继续跑 Q ⇒ 无 context, P 停在 Ready.</p>
+<p><strong>取舍</strong>: 模式的价: 一次约 <span class="math-inline">\(0.1\)</span>–<span class="math-inline">\(1\,\mu\text{s}\)</span>, 但它也有 cache 开销 — 地址空间没变, 工作集却从用户代码
+变成内核代码, 互相挤占, 回用户态后头几次访存会 miss. 量子的价: 取切换开销 <span class="math-inline">\(c=0.1\)</span> ms, 利用率
+<span class="math-inline">\(U=\dfrac{q}{q+c}\)</span>: <span class="math-inline">\(q=0.1\)</span> → 0.500, <span class="math-inline">\(q=1\)</span> → 0.909, <span class="math-inline">\(q=10\)</span> → 0.990, <span class="math-inline">\(q=100\)</span> → 0.999; 而 <span class="math-inline">\(q\)</span> 越小
+响应越好, 所以 <span class="math-inline">\(q\)</span> 是「响应换吞吐」的唯一旋钮, 不是「越小越好」. 指标的价交给下一章:
+无 I/O 时 <span class="math-inline">\(T^{\text{turn}}_i=T^{\text{wait}}_i+b_i\)</span> 且 <span class="math-inline">\(T^{\text{resp}}_i\le T^{\text{turn}}_i\)</span>,
+非抢占且不让出时还有 <span class="math-inline">\(T^{\text{resp}}_i=T^{\text{wait}}_i\)</span> — 手算表能省一列就靠这一条.</p>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>mode switch vs context switch / switch counting / U = q/(q+c)</code> → 题型 A6; 骨架 &quot;A mode switch changes only the privilege level, whereas a context switch changes the running process; therefore a context switch implies at least two mode switches, but a non-blocking system call such as getpid performs two mode switches and no context switch.&quot;; 例题 <code>Part02 题解 A6</code>; 手查 <code>Final/Lec05 §2.5</code>, <code>Final/Lec05 §4.2 (b)(c)</code>.
+源: <code>Lec05 p.14, p.18; Lec06 p.7–8; OSTEP §6.3</code> | 覆盖: P01 D8, P01 T2, P02 T9, P02 T10</p>
+</blockquote>
+<p><strong>下一节</strong>: 现在「谁能用 CPU」已经答完; 剩下的问题是: 抢回来之后交给谁、让它跑多久.</p>
+<hr />
+<h2>章4 调度 (卷1)</h2>
+<p>读完这章你会知道: 为什么「哪个调度算法最好」这个问题必须先问「按哪个指标」; 五个算法在同一组数上
+各差多少; 以及 2021 Q2 那道 15 分大题里, 为什么同一份计算会因为一个入队口径差出 9 ms.</p>
+<h3>§13 调度的语言: 三级、三指标、两个前提</h3>
+<p><strong>承接</strong>: 上一章把 CPU 抢回来了, 但抢回只解决控制权; 手上有一堆就绪进程, 必须在每个决策点选一个上去.</p>
+<p><strong>矛盾</strong>: 「谁该跑」有三个不同的正确答案: 批处理想让平均完成早, 交互想让每人快点轮到, 系统想让 CPU
+不空转. 三个目标对同一组决策施加相反压力, 所以在讨论算法之前得先有一套共同语言, 否则连「哪个更好」
+都说不清, 更没法比.</p>
+<p><strong>机制</strong>: 三级调度按时间尺度分: 长程 (作业级, 控多道程度, 秒级) / 中程 (谁被换出换入, 百毫秒级) /
+短程 (下一个上 CPU 的, 毫秒级); 本卷只讲短程. 三指标: 周转 <span class="math-inline">\(T^{\text{turn}}_i=c_i-a_i\)</span>、
+等待 <span class="math-inline">\(T^{\text{wait}}_i=T^{\text{turn}}_i-b_i\)</span>、响应 <span class="math-inline">\(T^{\text{resp}}_i=f_i-a_i\)</span> (<span class="math-inline">\(f_i\)</span> 为首次被调度
+时刻); 平均一律算术平均、保留两位小数. 量子是一次分派允许进程连续跑多久: 太大 → 抢占事件不发生,
+退化成 FIFO; 太小 → 切换占比爆炸; 真实取值 1–100 ms. 多核再叠一层队列结构: 单队列天然均衡、
+实现简单, 但要加锁且进程在核间弹跳、破坏缓存亲和; 每核队列亲和好, 但负载不均、靠工作窃取补.</p>
+<p><strong>算一遍</strong>: 统一 workload A–E: 到达 <span class="math-inline">\(0/2/4/6/8\)</span>, burst <span class="math-inline">\(3/6/4/5/2\)</span>, 总工作量 20 (所以最后完成时刻
+不早于 20). FIFO 完成 <span class="math-inline">\(3/9/13/18/20\)</span> ⇒ 周转 <span class="math-inline">\(3+7+9+12+12=43\)</span> ⇒ 平均 <span class="math-inline">\(43/5=8.6\)</span>;
+等待 <span class="math-inline">\(0+1+5+7+10=23\)</span> ⇒ 平均 4.6. 这个 8.6 是后面所有算法的比较基准. 多核的数: 4 核、每核每秒
+<span class="math-inline">\(10^5\)</span> 次调度请求、临界区 <span class="math-inline">\(1\,\mu\text{s}\)</span> ⇒ 锁利用率 <span class="math-inline">\(\rho=k\lambda s=4\times10^5\times10^{-6}=0.4\)</span>,
+还能用; 临界区换 <span class="math-inline">\(3\,\mu\text{s}\)</span> ⇒ <span class="math-inline">\(\rho=1.2&gt;1\)</span>, 队列成瓶颈.</p>
+<p><strong>取舍</strong>: 两条「上帝视角」假设: 只用 CPU (忽略 I/O)、burst 已知 — 真实系统一条都不满足, 这正是后面
+多层反馈队列要绕开的. 有 I/O 时必须把每个 CPU burst 当一个<strong>独立作业</strong>, 段间 I/O 算作下一段的
+「到达延迟」: 把「10 轮 × 2 ms CPU + 8 ms I/O」当成一个 20 ms 的作业, 整题数字全错; 分解的代价是丢失
+段间依赖, 只能用来估指标, 不能用来证明「某算法对含 I/O 的作业最优」. 边界约定也要写死: 恰在 <span class="math-inline">\(t\)</span> 到达
+的进程<strong>参与</strong> <span class="math-inline">\(t\)</span> 时刻的决策, 区间写左闭右开 <span class="math-inline">\([t_1,t_2)\)</span>, 长度即 CPU 毫秒数; 平局未指定时按
+「到达早者优先, 再按编号」.</p>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>long/medium/short-term scheduling / turnaround waiting response / deterministic modelling / single vs per-core queue</code> → 题型 A1 与 A2; 骨架 &quot;Turnaround time is the completion time minus the arrival time, waiting time is turnaround minus the CPU burst, and response time is the time of the first dispatch minus the arrival time; all averages are arithmetic means.&quot;; 例题 <code>Part02 题解 A1</code>, <code>Part02 题解 A2</code>; 手查 <code>Final/Lec06 §2.1</code>, <code>Final/Lec06 §2.12</code>.
+源: <code>Lec06 p.5–11, p.23–25, p.38–41</code> | 覆盖: P02 D19–D24</p>
+</blockquote>
+<p><strong>下一节</strong>: 语言齐了, 先看最朴素的一族: 谁先到谁先跑, 以及「让短的先跑」到底能省多少.</p>
+<h3>§14 非抢占一族: 先到、最短、响应比、优先级</h3>
+<p><strong>承接</strong>: 上一节给出 8.6 这个基准, 却没解释它为什么可能是差的. 只要有一个先到的长作业, 后面所有短作业
+就被一起堵在后面 — 这就是要换判据的动机.</p>
+<p><strong>矛盾</strong>: 「按到达顺序」最容易实现, 却把等待全压在后到者身上; 只看长度能救这一点, 可长度从哪来? 而且一旦
+让短的永远优先, 长的就被饿死. 平均指标与最坏情况在这里第一次对撞.</p>
+<p><strong>机制</strong>: 先来先服务 (FIFO) 按到达顺序跑到底, 非抢占. 最短作业优先 (SJF) 每次挑 burst 最短的跑到底,
+非抢占. 最高响应比优先 (HRRN) 每次挑 <span class="math-inline">\(\dfrac{w+s}{s}=1+\dfrac{w}{s}\)</span> 最大者跑到底, 非抢占
+(<span class="math-inline">\(w\)</span> 已等待, <span class="math-inline">\(s\)</span> 预计服务) — 分子带等待时间所以等越久越优先 (老化), 分母带 <span class="math-inline">\(s\)</span> 所以短的仍被偏爱.
+优先级调度每次选优先级最高者: 静态优先级可能饿死低优先级进程, 动态优先级 (aging) 可以避免.</p>
+<p><strong>算一遍</strong>: 在 A–E 上: SJF 完成 <span class="math-inline">\(3/9/15/20/11\)</span> ⇒ 周转 <span class="math-inline">\(3+7+11+14+3=38\)</span> ⇒ 平均 7.6,
+平均等待 = 平均响应 = 3.6; HRRN 完成 <span class="math-inline">\(3/9/13/20/15\)</span> ⇒ 平均 8.0; FIFO 8.6. 注意这 1.0 的改善是
+<strong>重新分配</strong>而不是人人变好: E 的周转从 12 降到 3, C 从 9 涨到 11, D 从 12 涨到 14.
+护航效应的数: <span class="math-inline">\(S=100\)</span> 的长作业先跑, 十个 1 ms 短作业同时到达 ⇒ 等待 <span class="math-inline">\(100,101,\dots,109\)</span>, 平均 104.5;
+让短的先跑只要 4.5.</p>
+<p><strong>取舍</strong>: SJF 最优性有三个前提, 缺一不可: <span class="math-inline">\(n\)</span> 个作业 0 时刻同时到达、非抢占、忽略切换开销时, 按 <span class="math-inline">\(b\)</span>
+升序使平均周转 (等价地平均等待) 最小. 证明用交换论证: 平均周转 <span class="math-inline">\(=\frac1n\sum_j(n-j+1)b_{\pi(j)}\)</span>,
+权重随位置严格递减, 相邻逆序交换后目标严格下降, 消尽逆序即升序. 三条前提各缺一个会怎样: 有到达时间时
+非抢占 SJF 不一定最优 (在跑的长作业挡不住后到的短作业); 可抢占时最优变 STCF; burst 现实中只能预测.
+最优性对<strong>平均响应</strong>不成立 (A–E 里 D 的响应是 9). HRRN 是「平均指标换最坏情况保证」: 平均周转比 SJF
+略差 (8.0 &gt; 7.6), 但长作业不会被饿死; 分子分母写反成 <span class="math-inline">\(s/(w+s)\)</span> 会随等待<strong>下降</strong>, 方向完全反了.
+优先级的两套方向约定也要分清: 实时优先级 1–99 数字越大越高, nice <span class="math-inline">\(-20\dots+19\)</span> 数字越小越高.</p>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>FCFS / SJF optimality / convoy effect / HRRN aging / static vs dynamic priority</code> → 题型 A2 与证明 P1; 骨架 &quot;SJF minimises the average turnaround time only when all jobs arrive at the same time and preemption is not allowed; its optimality follows from an exchange argument on the weighted sum of bursts.&quot;; 例题 <code>Part02 题解 A2</code>, 证明 <code>Part02 题解 P1</code>; 手查 <code>Final/Lec06 §2.4</code>, <code>Final/Lec06 §2.5</code>.
+源: <code>Lec06 p.12–19, p.27; OSTEP §7.3–7.4</code> | 覆盖: P02 T11–T14, P02 T19</p>
+</blockquote>
+<p><strong>下一节</strong>: 四个算法都是「跑了就不换」. 一旦允许换, 新到的短作业能不能把 CPU 抢过来?</p>
+<h3>§15 抢占与多层: 剩余最短、轮转、多级反馈队列</h3>
+<p><strong>承接</strong>: 上一节所有规则都假定「一旦分派就跑到底」; 可 timer 已让抢占成为可能 (见 §10), 判据可以由「只在完成时算」变成「每时每刻重算」.</p>
+<p><strong>矛盾</strong>: 允许抢占能救短作业, 却把长作业的等待拉成碎片; 而「让短作业先」需要知道它有多短 — 真实系统
+不知道, 只能靠观察历史去猜. 猜错了, 短作业被耽误, 长作业被饿死, 两头都输.</p>
+<p><strong>机制</strong>: 最短完成时间优先 (STCF) 就是允许抢占的 SJF: 每时每刻都跑剩余时间最短的那个. 时间片轮转 (RR)
+每人跑一个量子就回队尾; 口径是「新到达者不打断当前片, 当前片用完才入队, 且排在片到期者<strong>之前</strong>」.
+多级反馈队列 (MLFQ) 用多层队列加五条规则: ① 高优先层非空就跑高优先; ② 同层 RR; ③ 新作业进最高层;
+④ 用满整片 allotment 才降级 (片内主动让出既不重置也不降级); ⑤ 每 <span class="math-inline">\(S\)</span> 把<strong>全体</strong>搬回最高层并清零 <code>used</code>; 第 <span class="math-inline">\(i\)</span> 层 (最高层 <span class="math-inline">\(i=0\)</span>)
+的量子 <span class="math-inline">\(q_i=q_{\min}2^{i}\)</span>, 4 级即 1/2/4/8 ms — 短作业在高层小片里跑完不降级 (≈ SJF), 长作业自己往下沉,
+沉到底再和同层用 RR 公平分: 用历史行为代替先知, 这是它不需要「burst 已知」的原因.</p>
+<p><strong>算一遍</strong>: 2021 Q2 三个任务 (A 要 100 ms 纯 CPU; B、C 各 10 轮「2 ms CPU + 8 ms I/O」, 含第 10 轮,
+切换开销 0, 总 CPU <span class="math-inline">\(100+20+20=140\)</span> ms). FIFO: A 独占 <span class="math-inline">\([0,100)\)</span>, 之后 B、C 以 10 ms 为周期交替, 每周期
+CPU 空转 6 ms ⇒ <span class="math-inline">\(A=100\)</span>, <span class="math-inline">\(B=200\)</span>, <span class="math-inline">\(C=202\)</span>. RR 1 ms: 每个 2 ms burst 被切成两片, 两片之间插进 A 与另一个
+I/O 任务 ⇒ <span class="math-inline">\(A=140\)</span> (CPU 从 0 到 140 一刻不闲), <span class="math-inline">\(B=122\)</span>, <span class="math-inline">\(C=126\)</span> (片到期先入队); 若 I/O 完成先入队则
+<span class="math-inline">\(B=113\)</span>, <span class="math-inline">\(C=117\)</span>. RR 100 ms: 所有 burst 都 <span class="math-inline">\(\le 100\)</span> (A 恰好 100), 片到期事件永不发生 ⇒ 与 FIFO
+逐时刻相同 <span class="math-inline">\(100/200/202\)</span>. MLFQ 1/2/4/8 无 boost: A 在 <span class="math-inline">\(1+2+4=7\)</span> ms 后沉到最低层, B、C 每轮 2 ms 就阻塞
+所以留在第二层 ⇒ <span class="math-inline">\(A=140\)</span>, <span class="math-inline">\(B=104\)</span>, <span class="math-inline">\(C=106\)</span>.</p>
+<p><strong>取舍</strong>: 两个口径必须先写在答卷上, 否则阅卷无法判分. RR 1 ms 在同一毫秒里「片到期」与「I/O 完成」
+撞车时: 片到期先入队 ⇒ 122/126, I/O 完成先入队 ⇒ 113/117, 只差队列次序却差 9 ms, 两者都自洽;
+题面没给 allotment 时: 早期规则「片内主动让出既不重置也不降级」⇒ 104/106, 改成「累计 allotment」则
+B、C 每轮回层多攒 2 ms、迟早降级, 重设口径下完成时刻上移到 <strong>120–160 ms 量级</strong>. 三条界也要背:
+STCF 在「单核 + 可抢占 + 切换开销 0」下使平均周转最小; 非抢占 SJF 才另需「同时到达」(反例见 §14);
+RR 的响应上界 <span class="math-inline">\(T^{\text{resp}}\le(n-1)(q+c)+c\)</span> (<span class="math-inline">\(n=3,q=1,c=0.1\)</span> ⇒ 2.3 ms, 忽略 <span class="math-inline">\(c\)</span> 即 <span class="math-inline">\((n-1)q\)</span>);
+分层量子的总配额 <span class="math-inline">\(\sum_{i=1}^{k}q_i=q_{\min}(2^k-1)\)</span> (4 级 <span class="math-inline">\(q_{\min}=1\)</span> ⇒ 15 ms) 保证长作业必在有限时间内沉到底.
+最后一条边界: 没有 boost 时只要高层源源不断有短作业, 已沉底的长作业可能永远轮不到 — boost 是它每 <span class="math-inline">\(S\)</span> 至少有一次机会的唯一来源; 忘了清 <code>used</code>, 就变成「刚提升又立刻降级」.</p>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>STCF / round robin / multilevel feedback queue / allotment / boost</code> → 题型 A2 与 A3; 骨架 &quot;Under the MLFQ, A is demoted after using 1+2+4 = 7 ms in the upper queues and then stays in the lowest queue, whereas B and C keep their high priority because they block for I/O before their allotment is exhausted; since boosting is disabled, A only runs when the higher queues are empty.&quot;; 例题 <code>Part02 题解 A3</code>; 手查 <code>Final/Lec06 §2.7</code>, <code>Final/Lec06 §2.8</code>, <code>Final/Lec06 §2.13</code>.
+源: <code>Lec06 p.20–25, p.28–34; PP01 §2</code> | 覆盖: P02 T15–T18, P02 T20–T22</p>
+</blockquote>
+<p><strong>下一节</strong>: 到这里所有算法都在「按进程」分时间. 可公平有时要按用户或组算, 而「比例」也不一定非得靠队列实现.</p>
+<h3>§16 按比例份额: 公平份额、彩票、步长与 CFS</h3>
+<p><strong>承接</strong>: 上一节用队列层级近似「谁该多跑一点」; 但有些目标不是「谁先谁后」, 而是「每人长期各拿多少」.</p>
+<p><strong>矛盾</strong>: 只按进程平分时, 两个用户各开 <span class="math-inline">\(n_1,n_2\)</span> 个进程, 用户 1 就拿到 <span class="math-inline">\(n_1/(n_1+n_2)\)</span> — 只有 <span class="math-inline">\(n_1=n_2\)</span>
+才等于一人一半. 而要按票数比例分, 又要在两难之间选: 用随机化换实现极简, 还是用确定性换每周期精确?</p>
+<p><strong>机制</strong>: 公平份额调度 (FSS) 是目标与框架: 先给每个用户或组权重, 按权重分份额, 组内再用某个
+per-process 规则 (RR / 优先级 / 彩票) 选具体进程. 彩票调度每次在 <span class="math-inline">\([0,T-1]\)</span> 里抽一个随机数、累加票数
+找到持票者; 三种票据机制: 票币 (currency)、转让 (transfer)、膨胀 (inflation), 其中膨胀只在互信环境
+可用. 步长调度: <span class="math-inline">\(\mathrm{stride}_i=K/t_i\)</span>, 每次选 <span class="math-inline">\(\mathrm{pass}\)</span> 最小者跑一个量子, 跑完
+<span class="math-inline">\(\mathrm{pass}_i\mathrel{+}=\mathrm{stride}_i\)</span> — 票多者 stride 小、涨得慢, 于是更常被选中.
+Linux 的完全公平调度器 (CFS) 按权重给片长 <span class="math-inline">\(\text{time\_slice}_k=\dfrac{w_k}{\sum_j w_j}\cdot\texttt{sched\_latency}\)</span>
+(再取下限 <code>min_granularity</code>), 用 vruntime 记账 (<span class="math-inline">\(\mathrm{vruntime}_k\mathrel{+}=\frac{w_0}{w_k}\cdot\text{runtime}_k\)</span>),
+每次选 vruntime 最小者 (红黑树最左结点).</p>
+<p><strong>算一遍</strong>: 票 75:25 时长期 A 拿 75%; 20 次抽签得 16:4 也完全正常 — 偏差 <span class="math-inline">\(+1\)</span>, 标准差
+<span class="math-inline">\(\sqrt{20\times0.75\times0.25}\approx1.94\)</span>, 不到 1 个 <span class="math-inline">\(\sigma\)</span>. 步长的数: 票 100:50:250、<span class="math-inline">\(K=10^4\)</span>
+⇒ stride 100:200:40, 前 8 次运行为 C 5 次、A 2 次、B 1 次. FSS 的数: <span class="math-inline">\(n_1=9,n_2=1\)</span> ⇒ 用户 1 独占
+约 90% 的 CPU. CFS 的数: 8 个权重 1 加 1 个权重 2 ⇒ 总权重 10 ⇒ 前者各 <span class="math-inline">\(1/10\)</span>、后者 <span class="math-inline">\(2/10\)</span>;
+nice <span class="math-inline">\(-5\)</span> (权重 3121) 与 nice <span class="math-inline">\(0\)</span> (1024) ⇒ 片长 36.14 / 11.86 ms.</p>
+<p><strong>取舍</strong>: 三个概念不能并列成「同层算法」: FSS 是<strong>目标</strong>, 彩票与步长是它的<strong>实现手段</strong>. 彩票的弱点是
+短期波动 (概率保证, 不是硬保证), 且票数怎么分本身是开放问题; 若票数随中奖动态变化, 独立性假设就破了,
+二项模型失效. 步长的致命弱点在新作业入场: pass 设 0 会让它独占很久, 要「与别人相当」就必须知道全局
+状态 — 这正是「步长更精确却仍用彩票」的答案. CFS 的坑在睡眠进程醒来时 vruntime 落后很多会独占 CPU,
+修法是醒来时把它设成树中最小值 (代价: 短期睡眠者常拿不到应得份额). 最后一条最本质: 在这组 workload 上
+不存在一个只看剩余 burst 的确定性算法同时让平均周转与平均响应取到各自最优 — 前者最优是 STCF 的 7.2,
+后者最优是 RR(<span class="math-inline">\(q{=}1\)</span>) 的 0.8, 所以要按指标分别答, 不给单一冠军.</p>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>proportional share / lottery expected share / stride / CFS vruntime / turnaround vs response</code> → 题型 A4; 骨架 &quot;In lottery scheduling the expected share of a job equals its ticket fraction, but the actual share only converges to that ratio as the number of draws grows; stride scheduling makes the same proportion deterministic by advancing the pass of the selected job by its stride.&quot;; 例题 <code>Part02 题解 A4</code>; 手查 <code>Final/Lec06 §2.9</code>, <code>Final/Lec06 §0.3</code>.
+源: <code>Lec06 p.35–37, p.44–46; OSTEP §9.1–9.7</code> | 覆盖: P02 T23–T28</p>
+</blockquote>
+<p><strong>下一节</strong>: 本卷到此为止 — 但线程还没出场, 而线程会把「进程 = 一个执行流」这个前提直接拆掉.</p>
+<hr />
+<h2>本卷 20 秒复述稿</h2>
+<p>不看书写, 只顺着因果说: 内核有三个身份 (资源管理器、接口、虚拟机), 组件放内核还是用户态决定了四种架构,
+微内核一次文件读要 4 次模式切换而非 2 次.
+程序变成进程, 进程要保存四类信息, 地址空间分四段, 状态机有五态六边 (blocked 只能到 ready),
+挂起再叠两层, 全部记在 PCB 里, 靠进程表与就绪/阻塞链表管理.
+<code>fork</code> 一次调用两次返回 (子 0、父子 PID), 靠 COW 延迟复制, 所以值独立、地址相同, <span class="math-inline">\(n\)</span> 次得 <span class="math-inline">\(2^n\)</span> 个;
+<code>exec</code> 换映像不换 PID, 成功不返回; 子退出后 PCB 必须留到父 <code>wait</code>, 这段就是僵尸.
+内核管住进程靠 LDE: 双模式加特权指令挡住越界, 陷阱表开机装好所以只能报编号不能报地址, timer 是唯一
+不依赖合作的剥夺手段, 上界 <span class="math-inline">\(T+D\)</span>.
+进门的返回位置只有一条判据 — 这条指令的预定效果完成没有: fault 重做本条, trap 与中断回下一条,
+除零与非法访存不返回; 换人要两级保存 (硬件压内核栈、软件存 PCB), 顺序不能反; 进内核 ≠ 换进程,
+<code>getpid</code> 是 2 mode + 0 context, 阻塞 <code>read</code> 的数字是 4 mode + 2 context.
+调度先定指标 (周转看完成、响应看首次运行、等待是就绪队列里的时间), 再选算法: FIFO 8.6 / SJF 7.6 /
+HRRN 8.0 / STCF 7.2 / RR(<span class="math-inline">\(q{=}1\)</span>) 10.8, 响应冠军是 RR 的 0.8 — 没有全能冠军; 2021 Q2 的 RR 1 ms 与
+MLFQ 都要先写口径 (122/126 或 113/117; 104/106 或 120–160 量级).</p>
+<h2>自测 10 题</h2>
+<ol>
+<li>OS 的两大功能是什么, OS 与 kernel 是一回事吗? 机制与策略各举一例. (答案: §1)</li>
+<li>一次文件读, 单体 OS 与微内核各几次模式切换? 为什么是这个比值? (答案: §2)</li>
+<li>一个进程从 running 变成 blocked 再醒来, 中间能直接回 running 吗? 双核最多几个 running? (答案: §3)</li>
+<li>连续三次无条件 <code>fork</code> 后共几个进程? 若第三次写在 <code>if (rc == 0)</code> 里呢? (答案: §4)</li>
+<li><code>exec</code> 成功后 PID 变吗? 调用点后面的 <code>printf</code> 为什么看不到? 父不 <code>wait</code> 会留下什么? (答案: §5)</li>
+<li>阻塞 <code>read</code> 被信号打断返回什么, 正确写法是什么? <code>SIGKILL</code> 能捕获吗? (答案: §6)</li>
+<li>错误路径的三职责是什么, 为什么清理要逆序? 已发布的对象能直接 <code>kfree</code> 吗? (答案: §7)</li>
+<li>用户程序能自己装陷阱表吗? 一次 <code>open()</code> 的六步里哪两步换特权级? (答案: §8)</li>
+<li>缺页、<code>syscall</code>、timer、除零、硬件管理的 TLB miss, 五件事各自返回到哪一条? 判据是哪一句? (答案: §9)</li>
+<li>一次 <code>getpid()</code> 与一次阻塞 <code>read</code> 各有几次模式切换、几次上下文切换? 量子 <span class="math-inline">\(q=1\)</span> ms、<span class="math-inline">\(c=0.1\)</span> ms
+时 <span class="math-inline">\(U\)</span> 是多少? (答案: §12)</li>
+</ol>
+<hr />
+<h2>附录: 本卷覆盖表 (§ ← 旧条目 ← 源)</h2>
+<p>本卷 16 节, 覆盖旧条目 <strong>102</strong> 条 (D 59 + T 43).</p>
+<table>
+<thead>
+<tr>
+<th>§</th>
+<th>标题</th>
+<th>覆盖旧条目</th>
+<th>源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§1</td>
+<td>OS 是那个既管资源又开接口的程序</td>
+<td>P01 D1–D4</td>
+<td><code>Lec03 p.5–7; OSTEP §1.2, §2.1</code></td>
+</tr>
+<tr>
+<td>§2</td>
+<td>组件放在内核还是用户态: 四种架构与虚拟机</td>
+<td>P01 D9, P01 D10, P01 T9, P01 T10</td>
+<td><code>Lec03 p.18–30, §16–17</code></td>
+</tr>
+<tr>
+<td>§3</td>
+<td>程序怎么变成进程: 四类信息、五个状态、一张 PCB</td>
+<td>P01 D11–D18, P01 T6</td>
+<td><code>Lec04 p.5–13, p.25–27; OSTEP §4.1, §4.4</code></td>
+</tr>
+<tr>
+<td>§4</td>
+<td><code>fork</code>: 一次调用, 两次返回</td>
+<td>P01 D19, P01 D20, P01 T4, P01 T5</td>
+<td><code>Lec04 p.19–22, §12.2–12.3; OSTEP §5.1–5.2</code></td>
+</tr>
+<tr>
+<td>§5</td>
+<td><code>exec</code> 换映像, <code>wait</code> 收尸, 僵尸是被设计出来的</td>
+<td>P01 D21, P01 D22, P01 D23, P01 T7, P01 T8</td>
+<td><code>Lec04 p.19, p.23–24, §14–16; OSTEP §5.3–5.4</code></td>
+</tr>
+<tr>
+<td>§6</td>
+<td>信号、被打断的系统调用, 与读代码需要的 C 最小集</td>
+<td>P01 D24, P01 D25, P01 D26, P01 D27, P01 D28, P01 T11</td>
+<td><code>Lec04 p.28–32, §18; Lec02 §7–10, §12.3, §14</code></td>
+</tr>
+<tr>
+<td>§7</td>
+<td>错误路径: 检查、逆序清理、上报</td>
+<td>P01 D29–D35, P01 T12–T15</td>
+<td><code>Guest01 p.4–14, p.15–44</code></td>
+</tr>
+<tr>
+<td>§8</td>
+<td>让程序直接在真 CPU 上跑: 双模式、陷阱表与系统调用号</td>
+<td>P01 D5, P01 D6, P01 T1, P02 D1–D6, P02 T1</td>
+<td><code>Lec05 p.3–12; OSTEP §6.1–6.2</code></td>
+</tr>
+<tr>
+<td>§9</td>
+<td>三类进门方式, 与「回来时从哪一条继续」</td>
+<td>P01 D7, P01 T3, P02 D9–D14, P02 T5, P02 T6</td>
+<td><code>Lec05 p.20–23; OSTEP §6.2</code></td>
+</tr>
+<tr>
+<td>§10</td>
+<td>定时器: OS 唯一不依赖合作的权力</td>
+<td>P02 D7, P02 D8, P02 D18, P02 T7, P02 T8</td>
+<td><code>Lec05 p.19, p.22–23; Lec06 p.9</code></td>
+</tr>
+<tr>
+<td>§11</td>
+<td>换人: 两级保存与上下文切换</td>
+<td>P02 D15, P02 D16, P02 D17, P02 T2, P02 T3, P02 T4</td>
+<td><code>Lec05 p.13, p.15–17; OSTEP §6.3</code></td>
+</tr>
+<tr>
+<td>§12</td>
+<td>把一整条路走一遍: 模式切换、上下文切换与它们的价</td>
+<td>P01 D8, P01 T2, P02 T9, P02 T10</td>
+<td><code>Lec05 p.14, p.18; Lec06 p.7–8; OSTEP §6.3</code></td>
+</tr>
+<tr>
+<td>§13</td>
+<td>调度的语言: 三级、三指标、两个前提</td>
+<td>P02 D19–D24</td>
+<td><code>Lec06 p.5–11, p.23–25, p.38–41</code></td>
+</tr>
+<tr>
+<td>§14</td>
+<td>非抢占一族: 先到、最短、响应比、优先级</td>
+<td>P02 T11–T14, P02 T19</td>
+<td><code>Lec06 p.12–19, p.27; OSTEP §7.3–7.4</code></td>
+</tr>
+<tr>
+<td>§15</td>
+<td>抢占与多层: 剩余最短、轮转、多级反馈队列</td>
+<td>P02 T15–T18, P02 T20–T22</td>
+<td><code>Lec06 p.20–25, p.28–34; PP01 §2</code></td>
+</tr>
+<tr>
+<td>§16</td>
+<td>按比例份额: 公平份额、彩票、步长与 CFS</td>
+<td>P02 T23–T28</td>
+<td><code>Lec06 p.35–37, p.44–46; OSTEP §9.1–9.7</code></td>
+</tr>
+</tbody>
+</table>
+
+</body></html>

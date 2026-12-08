@@ -1,0 +1,142 @@
+acceleration	加速度
+axial deformation	轴向形变
+axial load	轴向载荷，指作用于物体轴线方向上的力，通常与横向载荷相对
+axial strain	轴向应变，指物体在轴向方向上的变形程度，即单位长度的变形量。
+axial stress	轴向应力，被定义为力与杆横截面积的比值
+bar	棒，条
+be subjected to	被...约束/影响
+beam	梁，横梁
+bending	弯曲度
+bolting	螺栓连接
+buckling effect	屈曲效应：指在外力作用下，结构件发生弯曲变形的现象，可能导致结构件失效
+cable structure	缆索结构；悬索结构
+cantilever wall	悬臂墙，是一种建于斜坡上的建筑物，主要用于加固土坡或石坡，防止山崩以及土块和石块的落下，从而保护行人和附近建筑物的安全，同时也可防止水土侵蚀
+centroid	质心
+coefficient of friction	摩擦系数
+common plate	普通板
+concrete wall	混凝土墙
+cross sectional area	横截面积
+deformation	形变
+dimension	大小，尺寸
+dimensionless	无量纲量
+distorted	变形
+distributed loads	分布荷载
+elastic range	弹性限度
+elongate	拉长
+encase	包住；围绕；包装
+end	端点
+equal and opposite	等大反向
+equilateral triangle	等边三角形
+equilibrium equation	平衡方程
+fixed support	固定支撑
+flexural	“弯曲应力，是指材料在纵向压力下发生弯曲变形时，其内部产生的应力
+frame	框架
+gusset plate	钢板连接件
+Hooke's law	胡克定律
+horizontal motion	水平运动
+Hydrostatic	流体静力学的
+internal stress	内力
+Internally Statically Determinate Truss	内部静定桁架
+label	标记
+lateral strain	横向应变
+linear materials	线性材料，遵循胡克定律的材料（）
+material strength	材料强度（the maximum stress that can be resisted by the material），指材料在受到外力作用时抵抗破坏的能力
+mechanics	机械学
+member	构件
+microstrain units	微应变单位，是一种用于测量材料应变的小型单位
+moduli 	模数（modulus的复数）
+modulus	模数
+modulus 	系数
+normal to	正交于（垂直）
+normal to	与......垂直
+pin-jointed trusses	铰接桁架
+pinned support	销钉支撑，通过销钉连接两个部件，使其能够在某个方向上有限度地转动
+plane section	剖面
+Poisson’s ratio	泊松比，材料在受到拉伸或压缩力时，其横向变形量与纵向变形量的比值
+prismatic	棱柱的
+proportional	正比
+proportional constant	比例常数
+ratio	比例
+redundancy	冗余（机器、系统等某部件发生故障后的替代装置）
+restraint	约束
+restraint	约束
+roller support	滚子支撑
+section	截面
+shear	剪切
+shear stresses	剪应力，切变应力；粘性摩擦应力；剪切应力（shear stress 的复数形式），剪应力是由平行于截面的力引起的，这些力导致物体在横截面上发生相对错动
+solvable	可解的
+stable	稳定的
+static system	静态系统
+statically determinate structure	静定结构，指在静力学分析中，可以通过平衡方程求解所有支反力和内力的结构
+statics	静力学
+strain	应变（改变的长度比原长）
+stress and atrain	应力和应变，是描述物体受力和变形的概念。应力是物体内部的力分布，而应变是物体由于受力而发生的形变
+tensile	可拉伸的
+tensile forces	拉力
+translation	平移
+triangularly distributed load	三角形荷载
+under tension	处于张力状态
+uniformly distributed load 	均匀分布荷载
+unit	单位，量纲
+unrestrained 	无约束的
+unrestrained plane	无约束平面
+vertical motion	垂直运动
+vertical stress	垂直应力
+welding	焊接
+Young’s Modulus	杨氏模量，是材料在弹性变形阶段，其应力和应变成正比例关系的比例系数
+cable	悬索
+arch	拱形
+inverted	反转的
+partition	隔板
+magnitude	大小
+scalar	标量
+mass	质量
+vector	向量
+parallelogram law	平行四边形法则
+law of cosine	余弦定理
+commutative law	交换律
+order	数量级
+subtraction	减法
+coplanar	共面的
+trigonometry	三角学
+designate	指定
+component	分（一声）量
+resultant force	合力
+orientation	方向
+projected vector	投影向量
+Position vector	位置向量
+Moment of a couple	力偶力矩，指力偶的力之一与它们之间的垂直距离的乘积。
+couple	力偶
+moment arm	力臂
+lever arm	杠杆壁
+Anticlockwise	逆时针的
+Clockwise	顺时针的
+Positive moment	正力矩/正弯矩
+Negative moment	负力矩
+cross product	向量积
+equivalent system	等效系统：在性能、功能和效果上与另一个系统相当的系统
+Static equilibrium	静态平衡
+rigid body	刚体
+deform	变形
+be sujected to	遭受
+FBD	Free-body diagram，自由体图：一种物理学中常用的图示方法，用于描述物体受到的力以及力的作用方向。
+sketch	草图
+stress	应力，材料所受力与横截面积的比值
+elastic	弹性材料，如果材料所受力被移除后，bar（杆）可以复原到原来的尺寸与形状，那么就是elastic
+structural mechanics	结构力学
+truss	桁架
+cantilever	悬臂
+Bernoulli trial	伯努利试验
+IID	独立相似分布,independent identically distributed
+Statically determinate	静定，在静力学中，当一个静态系统中能写出的所有静力平衡方程的数量少于系统所有的未知变量时，称此系统为超静定的。系统处于静态但未确定的状态，但实际上系统未知变量数与约束条件数相等，可以认为多出的这些条件使得原本静定的系统处于超稳定的状态，故也可称为超静定。
+Statically indeterminate	静不定
+applied load	施加载荷：在物理学和工程学中，指施加在物体上的外部力或重量。
+sectional dimension	截面尺寸
+material property	材料性质
+	tension
+tension	伸长
+compression	压缩
+buckling	失稳
+support reaction	支承反力
+funicular	缆索
+flexible member	弹性构件

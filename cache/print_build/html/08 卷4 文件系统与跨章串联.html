@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>卷4 文件系统与跨章串联</title>
+<style>
+@page { size: A4; }
+html { -webkit-print-color-adjust: exact; }
+body { font-family: "PingFang SC","Songti SC","Times New Roman",serif; font-size: 10.4pt; line-height: 1.55; color:#111; margin:0; }
+h1 { font-size: 17pt; line-height:1.3; margin: 0 0 12pt; padding-bottom: 6pt; border-bottom: 1.2pt solid #333; }
+h2 { font-size: 13.5pt; line-height:1.35; margin: 15pt 0 7pt; padding: 3pt 0 3pt 6pt; border-left: 4pt solid #444; background:#f3f3f3; break-after: avoid; }
+h3 { font-size: 11.4pt; margin: 11pt 0 4pt; color:#111; break-after: avoid; }
+h4 { font-size: 10.6pt; margin: 8pt 0 3pt; break-after: avoid; }
+p { margin: 2.6pt 0; text-align: left; orphans: 2; widows: 2; }
+ul, ol { margin: 2.6pt 0 2.6pt 0; padding-left: 1.35em; }
+li { margin: 1.2pt 0; }
+li > ul, li > ol { margin: 1pt 0; }
+table { width: 100%; border-collapse: collapse; margin: 5pt 0; font-size: 8.5pt; line-height: 1.34; }
+th, td { border: 0.5pt solid #8a8a8a; padding: 2.2pt 2.8pt; vertical-align: top; text-align: left; }
+th { background: #e9e9e9; font-weight: 600; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+td, th { word-break: break-word; overflow-wrap: anywhere; }
+pre { background:#f6f6f6; border:0.5pt solid #d0d0d0; padding: 4pt 5pt; font-size: 8.1pt; line-height:1.34; white-space: pre-wrap; word-break: break-word; break-inside: avoid; margin: 4pt 0; }
+code { font-family: "SF Mono","Menlo",monospace; font-size: 8.7pt; background:#f2f2f2; padding: 0 1.2pt; border-radius: 1pt; }
+pre code { background: none; padding: 0; font-size: 8.1pt; }
+blockquote { margin: 4pt 0; padding: 2.5pt 7pt; border-left: 2.5pt solid #b5b5b5; background:#fafafa; color:#2b2b2b; }
+blockquote p { margin: 1.2pt 0; }
+hr { border: none; border-top: 0.5pt solid #c8c8c8; margin: 7pt 0; }
+a { color: #143d7a; text-decoration: none; }
+.math-display { text-align: center; margin: 4pt 0; }
+.math-inline { white-space: nowrap; }
+strong { font-weight: 600; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']], processEscapes: true },
+  svg: { fontCache: 'local' },
+  options: { enableMenu: false },
+  startup: { pageReady: () => MathJax.startup.defaultPageReady().then(() => { window.__MATH_READY__ = true; }) }
+};
+</script>
+<script src="tex-svg.js"></script>
+</head><body>
+<h1>卷4 文件系统与跨章串联</h1>
+<blockquote>
+<p>生成: final-review 叙事版 | 课程: COMP3230 | 单元: 卷4 (§48–§57) | 源: 旧 <code>Part08</code> 知识点 (备份于 cache/) + 题解思路, 旧 <code>Part09</code> 跨章稿 (备份于 cache/), <code>PP01 §6</code>, <code>PP02 §7</code>, <code>Final/Lec14 files and directories 考场手册</code>
+最后更新: 2026-12-07
+读法: 顺读, 不要跳; 每节末尾「考场落点」一行是考场抄写位; 完整例题见同主题「题解」的 A{k}.
+体量: 10 节 / 3 章 / 41 条旧条目 (26 定义 + 15 定理, 逐节列在末行「覆盖」).
+考试: 2026-12-09 (三) 09:30–12:30, 3 h, open-book, 7 题 100 分.</p>
+</blockquote>
+<h2>这一卷在主线上的位置</h2>
+<ol>
+<li>前 47 节讲完 CPU、内存与地址翻译, 但那些状态全在内存里, 断电即失; 一个程序想把结果留下来, 只能交给盘.</li>
+<li>可盘只会按块号读写, 认不得名字, 也管不了「两个名字是不是同一份」, 于是 OS 要再变一次魔术: 把一维块数组伪装成「有名字、可共享、出错还能自愈」的文件系统.</li>
+<li>这一卷先用三节把名字与元数据分开, 再用三节讲盘上怎么摆、第 <span class="math-inline">\(k\)</span> 块怎么找、一次操作碰几个块, 最后四节把 13 环主线、公式、易混与交付顺序压成一张考场清单.</li>
+<li>它同时是全书唯一「必须自己数 I/O」的一卷: 前 47 节的代价最后都落在「几次访存、多少 ns」上, 这一卷落在「几个盘上块」上.</li>
+<li>数法只有一句: 写 = 改了哪几个盘上块, 读 = 碰了几个不在内存的块 — 这句话在 §53 会展开成一张表与四条口径.</li>
+</ol>
+<h2>本卷地图</h2>
+<p><pre><code class="language-text">章13 名字 (2021 Q6a 15 分)
+  §48 块/文件/元数据 ──&gt; §49 fd/OFT/偏移/缓存 ──&gt; §50 目录/路径/硬软链接
+      N=S/B=262 144        fd → OFT → inode 三层     4 层遍历 8 次
+      10000 → 块 2 + 1808  fork 共享 / open 独立     符号链接 16 · 硬链接 10
+
+章14 实现 (2023 Q7 15 分)
+  §51 布局/superblock/inode/两位图 ──&gt; §52 连续/链式/FAT/多级索引/区段
+      Q7(a)(b) 16 384 / 512 块         P=1024 · 读 1/2/3/4 次 · Q6b 随机 vs 顺序
+                    └──────&gt; §53 I/O 计数 + 日志/fsck
+                              open 2L+1 · write 5 · create 6 · 删块 3 写 0 读
+
+章15 串联 (无新知识, 只加检索)
+  §54 13 环 ──&gt; §55 公式墙 ──&gt; §56 易混 15 对 ──&gt; §57 交付
+   47 行 (51 小问)   11 个量级 + 9 结论   3 处口径    6 模板 / 12 句 / 180 min
+</code></pre></p>
+<p>图例与读法:</p>
+<ul>
+<li><strong>流向</strong>: <code>──&gt;</code> 表示「上一节留下问题」.</li>
+<li><strong>年份题号</strong>: 标了年份的三处是本卷唯一有官方口径的大题 (2021 Q6a 链接、2021 Q6b 比较、2023 Q7 三小问).</li>
+<li><strong>三章分工</strong>: 章13 只加两样新东西 (名字与元数据), 章14 把它们折算成数字, 章15 不再加知识, 只加检索路径与交付格式.</li>
+<li><strong>数字</strong>: 图上每个 § 后面那句数字, 就是这一节唯一必须背下来的量 — 记不住数字就记不住这一节.</li>
+<li><strong>读图顺序</strong>: 先横着读 (同一章三节是同一个问题的三步), 再竖着读 (章与章之间是「结构 → 分配 → 代价」), 最后看括号里的年份题号 — 那是唯一有官方答案的地方.</li>
+</ul>
+<h2>时间预算 (精读值; 8 小时略读版见 <code>01</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>节</th>
+<th>主题</th>
+<th>分钟</th>
+<th>读完自检</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§48</td>
+<td>块、文件、元数据</td>
+<td>15</td>
+<td>能说出 <span class="math-inline">\(N=S/B\)</span> 与「名字不在 inode 里」</td>
+</tr>
+<tr>
+<td>§49</td>
+<td>fd、偏移、缓存</td>
+<td>20</td>
+<td>能画 fd → OFT → inode 三层并判 fork/dup</td>
+</tr>
+<tr>
+<td>§50</td>
+<td>目录、路径、链接</td>
+<td>30</td>
+<td>能数出 16 与 10 并解释差 6</td>
+</tr>
+<tr>
+<td>§51</td>
+<td>布局、inode、位图</td>
+<td>20</td>
+<td>能默写五块地并算位图块数</td>
+</tr>
+<tr>
+<td>§52</td>
+<td>五种分配法</td>
+<td>30</td>
+<td>能写 <span class="math-inline">\(N_{\max}\)</span> 与 1/2/3/4 次读</td>
+</tr>
+<tr>
+<td>§53</td>
+<td>I/O 计数、日志、fsck</td>
+<td>35</td>
+<td>能写 <span class="math-inline">\(2L+1\)</span> / 5 / 6 / 3 写 0 读</td>
+</tr>
+<tr>
+<td>§54</td>
+<td>13 环主线</td>
+<td>15</td>
+<td>每环能说一句「考场怎么问」</td>
+</tr>
+<tr>
+<td>§55</td>
+<td>公式墙与二级结论</td>
+<td>20</td>
+<td>能 90 秒写出 <span class="math-inline">\(4\vert14\vert14\vert16\)</span></td>
+</tr>
+<tr>
+<td>§56</td>
+<td>易混 15 对与口径</td>
+<td>15</td>
+<td>能说清三处口径差在哪</td>
+</tr>
+<tr>
+<td>§57</td>
+<td>考场交付</td>
+<td>10</td>
+<td>能背 6 模板与 180 分钟分配</td>
+</tr>
+<tr>
+<td>合计</td>
+<td>—</td>
+<td>210</td>
+<td>剩 20 min 走卷尾自测</td>
+</tr>
+</tbody>
+</table>
+<p>合计 210 分钟 ≈ 3.5 h, 加上卷尾自测 20 分钟与两轮错题回看 30 分钟, 正好半天.
+十节里 §50 / §52 / §53 三节吃掉 95 分钟, 因为 2021 Q6 与 2023 Q7 的全部算术都在这三节; 其余七节按「考场落点」读到能复述即可.
+若只剩两小时: 读 §50 → §52 → §53 → §56 → §57, 其余按「考场落点」一行速览.
+若只剩 40 分钟: 只读 §53 的那张表加四条口径、§56 的 15 行判据 — 这两处覆盖 51 小问里几乎全部的算术与判据.</p>
+<h2>章13 文件与目录 (卷4)</h2>
+<p><strong>读完这章你会知道</strong>: 盘怎么被抽象成一维块数组, 文件的名字与元数据为什么要分家, 一次 <code>open</code> 到一次 <code>read</code> 中间经过哪三张表, 以及「同一份数据多个名字」为什么只有存号与存名两条路.
+三节的分工: §48 立对象 (块/文件/inode), §49 立句柄 (fd/OFT/偏移/缓存), §50 立名字 (目录/路径/链接); 过关线是能不看书写出 <span class="math-inline">\(N=S/B\)</span> 与 16 vs 10 的六项分解.</p>
+<h3>§48 盘只会数块, 文件却要名字</h3>
+<p><strong>承接</strong>: 上一卷结束时, 内存里的页可以随时换出到盘上再换回来, 但那些页随进程消失就作废.</p>
+<ul>
+<li><strong>要让结果活过断电</strong>: 数据必须落到盘上, 而且要能按名字找回来.</li>
+<li><strong>本节要回答</strong>: 盘上一堆编号的块, 凭什么变成用户能按名字打开的东西.</li>
+</ul>
+<p><strong>矛盾</strong>: 盘只会「读第 <span class="math-inline">\(b\)</span> 块」, 两头都不通.</p>
+<ul>
+<li><strong>没有名字</strong>: 用户说不清要哪份数据, 系统也说不出两个名字是不是同一份, 更没法规定谁能读谁不能写.</li>
+<li><strong>只给名字</strong>: 又无法定位, 因为名字可以改、可以重、可以同时有好几个.</li>
+</ul>
+<p><strong>机制</strong>: 三步: 先抽象盘, 再给文件两个身份, 最后让文件系统担四件事.</p>
+<ul>
+<li><strong>抽象盘</strong>: 盘 = 一维定长块数组, 最小传输单位是逻辑块 (logical block, 常 4 KiB), 物理单位是扇区 (sector, 传统 512 B), 块号还能翻成柱面/磁头/扇区三元组.</li>
+<li><strong>两个身份</strong>: 用户看到「有名字的字节数组」, 系统看到「稳定不变的低级标识 (low-level id, Unix 叫 inode 号)」.</li>
+<li><strong>名字与元数据分家</strong>: 名字留在目录项里; 大小/位置/权限/时间收进一份元数据 (metadata), 书本术语叫文件控制块 (FCB), Unix 直接叫 inode.</li>
+<li><strong>文件系统担四件事</strong>: 用符号名而不是设备名、分配与回收空间、尽量保证已写数据有效、做访问控制.</li>
+</ul>
+<p><strong>算一遍</strong>: 四笔账: 块数、字节偏移、小文件的浪费、SSD 写放大.</p>
+<ul>
+<li><strong>块数</strong>: 1 GiB 盘、4 KiB 块: <span class="math-inline">\(N=2^{30}/2^{12}=2^{18}=262\,144\)</span> 块.</li>
+<li><strong>字节偏移</strong>: 字节偏移 10000 落在 <span class="math-inline">\(10000=2\times4096+1808\)</span>, 即第 2 块第 1808 字节.</li>
+<li><strong>小文件的浪费</strong>: 一个 100 B 的文件照样独占 1 个 4 KiB 数据块与 1 个 inode, 这就是「小文件浪费块」的第一笔账.</li>
+<li><strong>SSD</strong>: 读写按页 (4/8 KiB)、擦除按块 (128 页), 原地改一页要整块回写, 写放大 <span class="math-inline">\(\approx128\)</span>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>量</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逻辑块数 <span class="math-inline">\(N=S/B\)</span></td>
+<td><span class="math-inline">\(2^{18}=262\,144\)</span></td>
+</tr>
+<tr>
+<td>块内字节</td>
+<td><span class="math-inline">\(2^{12}=4096\)</span></td>
+</tr>
+<tr>
+<td>字节偏移 10000</td>
+<td>第 2 块第 1808 字节</td>
+</tr>
+<tr>
+<td>平均旋转延迟 <span class="math-inline">\(30/R\)</span> (7200 RPM)</td>
+<td>4.17 ms</td>
+</tr>
+</tbody>
+</table>
+<p><strong>取舍</strong>: 块大小、inode 大小、元数据位置各有代价, 最后都折算成 <span class="math-inline">\(B\)</span> 这一个旋钮.</p>
+<ul>
+<li><strong>块大小</strong>: 块大则块数少、表小、顺序快, 但每个文件最后一块平均浪费半块; 块小则相反, 元数据与 I/O 次数一起涨.</li>
+<li><strong>inode 大小</strong>: inode 大则指针多、支持的文件大, 同样块数装的文件就少.</li>
+<li><strong>元数据位置</strong>: 元数据必须落在固定位置, 挂载时一读就知道全貌, 而数据块必须能自由分配, 文件才长得大 — 这两条在 §51 变成五块地.</li>
+<li><strong>代价只落在一个数上</strong>: 块大小 <span class="math-inline">\(B\)</span> 一改, 块数、位图块数、最大文件、每次读的 I/O 全部跟着变.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>logical block / sector / metadata / FCB / low-level id</code>; 题族见 <code>02 §3</code>;
+骨架 &quot;A file is a named byte array plus a stable low-level identifier; its metadata lives in the inode, while its name lives only in a directory entry.&quot;; 例题 <code>Part08 题解 A1</code> 的第 0 步; 手查 <code>Final/Lec14 §0.2</code> 第 1–3 条与 <code>§2.3</code>.</p>
+</blockquote>
+<p><strong>下一节</strong>: 名字与档案齐了, 但每次读写都重走路径太贵, 内核需要「打开一次, 之后只递一个小整数」.</p>
+<blockquote>
+<p>源: <code>Lec14 A p.5, p.13, p.16; OSTEP 39 §39.1, §39.9; OSTEP 40 Fig 40.1</code> | 覆盖: P08 D1–D3</p>
+</blockquote>
+<h3>§49 从 open 到 read: 句柄、偏移与缓存</h3>
+<p><strong>承接</strong>: 上一节把文件拆成「名字 + 字节数组 + inode」, 于是每次读写都要先按名字找到 inode.</p>
+<ul>
+<li><strong>新麻烦</strong>: 一个进程同时开几十个文件, 每次重走路径既慢, 又说不清「上次读到哪」.</li>
+</ul>
+<p><strong>矛盾</strong>: 「读到哪」这个整数必须每进程独立 — 同一文件被两个进程打开, 各自读各自的.</p>
+<ul>
+<li><strong>另一面</strong> <code>fork</code> 出来的父子又必须共享同一个偏移, 否则 shell 重定向立刻错位.</li>
+<li><strong>结论</strong>: 一个整数放在哪一层, 都只能对一半.</li>
+</ul>
+<p><strong>机制</strong>: 三层结构, 四个动作, 一句判据.</p>
+<ul>
+<li><strong>第一层 fd 表</strong>: 进程的 fd 表, fd 就是下标.</li>
+<li><strong>第二层 OFT 表项</strong>: 系统级打开文件表 (OFT) 表项, 记指向哪个 inode、当前偏移、打开模式/能力、引用计数.</li>
+<li><strong>第三层 inode</strong>: 表项最终指向的 inode.</li>
+<li><strong><code>open</code></strong>: 路径解析 + 读 inode + 权限检查 + 建表项.</li>
+<li><strong><code>lseek</code></strong>: 只改内存里的整数.</li>
+<li><strong><code>read</code>/<code>write</code></strong>: 从偏移处动手, 写新块还要分配.</li>
+<li><strong><code>close</code></strong>: 释放表项, 通常 0 次 I/O.</li>
+<li><strong>判据</strong>: <code>fork</code> 复制 fd 表但共享表项, <code>dup</code> 两个 fd 指同一表项, 两次独立 <code>open</code> 得两个表项.</li>
+<li><strong><code>dup2</code> 与 shell 重定向</strong>: 两个 fd 指同一表项, 一个 <code>lseek</code> 另一个立刻跟着变.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>动作</th>
+<th>表项</th>
+<th>偏移</th>
+<th>典型 I/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两次独立 <code>open</code></td>
+<td>两个</td>
+<td>各自从 0</td>
+<td>各 <span class="math-inline">\(2L+1\)</span> 读</td>
+</tr>
+<tr>
+<td><code>fork</code></td>
+<td>共享一份 (计数 +1)</td>
+<td>一起走</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>dup</code></td>
+<td>共享一份 (计数 +1)</td>
+<td>一起走</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>lseek</code></td>
+<td>不变</td>
+<td>只改整数</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>算一遍</strong>: 四个场景: 两次 open、越界写、缓存、close.</p>
+<ul>
+<li><strong>两次独立 open</strong>: 同一文件得 fd 3 与 4, 两个表项偏移都是 0; 用 fd 3 读 100 B 后 fd 4 仍从 0 开始, 换成 <code>fork</code> 则父子一起走到 100.</li>
+<li><strong>越界写</strong>: 文件 5000 B 时 <code>lseek</code> 到 8000 再写 100 B, 文件变 8100 B, 中间 3000 B 是补出来的 0.</li>
+<li><strong>缓存</strong>: 1 GiB 文件 262 144 块, 冷缓存顺序读 262 144 次 I/O, 再读一遍 0 次 — 这是缓存的全部意义.</li>
+<li><strong>写总要出去</strong>: 写 262 144 块即使全在缓冲里, 最终仍要写出去.</li>
+<li><strong>close</strong>: 一次盘都不碰, 因为表项与 inode 都在内存; 只有 <code>fsync()</code> 会强制把脏块推下去.</li>
+</ul>
+<p><strong>取舍</strong>: fd 是能力, 缓存与缓冲是两种不同的便宜.</p>
+<ul>
+<li><strong>fd 是能力 (capability) 不是指针</strong>: 权限只在 <code>open</code> 查一次, 之后读写只看表项固化下来的能力, 所以只读打开写不进去, 已打开的文件被 <code>rm</code> 也仍能读写, <code>open</code> 之后 <code>chmod</code> 也改不了这个 fd.</li>
+<li><strong>缓存</strong>: 让读归零.</li>
+<li><strong>缓冲</strong>: 只让写变少变快; 攒 5–30 s 的代价是崩溃丢更新, 要立刻持久只能 <code>fsync()</code>.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>file descriptor / open file table / offset / lseek / write buffering</code>; 题族见 <code>02 §3</code>;
+骨架 &quot;A descriptor indexes a per-process table whose entry holds the offset and the access capability; it is shared after fork and dup, while two independent opens create two entries with independent offsets.&quot;; 例题 <code>Part08 题解 A5</code> (open 的读次数) 与 <code>A3</code>; 手查 <code>Final/Lec14 §2.3</code> 与 <code>§2.9</code>.</p>
+</blockquote>
+<p><strong>下一节</strong>: 可 <code>open</code> 的第一步还没讲: 内核怎么把 <code>/home/a/x.txt</code> 变成一个 inode 号.</p>
+<blockquote>
+<p>源: <code>Lec14 A p.15; Lec14 B p.16–17, p.19; OSTEP 39 §39.3–39.6, §39.10; OSTEP 40 §40.7</code> | 覆盖: P08 D4–D7</p>
+</blockquote>
+<h3>§50 名字怎么走, 名字怎么多重</h3>
+<p><strong>承接</strong>: <code>open</code> 的第一步是路径解析, 而路径是目录串起来的.</p>
+<ul>
+<li><strong>上一节留下的空白</strong>: 三层表只解决「打开之后」, 没解决「怎么找到」.</li>
+</ul>
+<p><strong>矛盾</strong>: 目录的写权限与「第二个名字」各有一处说不通.</p>
+<ul>
+<li><strong>目录若允许应用直接写</strong>: 谁都能伪造一条「名字 → 任意 inode 号」绕过权限.</li>
+<li><strong>可目录又必须能改</strong>: 增、删、改名都是常事, 只能由内核代劳.</li>
+<li><strong>第二个名字</strong>: 用户想给一个文件起第二个名字: 复制数据就变成两份, 改一份另一份立刻过期.</li>
+</ul>
+<p><strong>机制</strong>: 三件事: 目录长什么样、路径怎么走、名字怎么多重.</p>
+<ul>
+<li><strong>目录也是文件</strong>: 内容是「名字 → 低级标识」的表; 目录项 (dirent) 变长, 各列 <code>inum / reclen / strlen / name</code>, 删了只留洞不压缩.</li>
+<li><strong><code>.</code> 与 <code>..</code></strong>: 是普通项, 应用只能经 <code>mkdir/link/unlink/rename</code> 改.</li>
+<li><strong>路径解析</strong>: 按 <code>/</code> 切 <span class="math-inline">\(L\)</span> 段 (不含根、含目标), 从根 inode 起, 每段「读当前目录 inode + 读它的数据查名字」.</li>
+<li><strong>两种错误</strong>: 查不到 <code>ENOENT</code>, 不是目录 <code>ENOTDIR</code>.</li>
+<li><strong>根</strong>: 根的 inode 号必须众所周知 (多数 Unix 为 2), 因为根没有父目录可查.</li>
+<li><strong>工作目录</strong>: 只是换起点, 相对路径省掉前面已解析的段.</li>
+<li><strong>硬链接</strong>: 另一个目录项映到同一 inode, <code>nlink</code> 加一.</li>
+<li><strong>符号链接</strong>: 另一个文件, 内容是目标路径串, <code>size</code> 就是路径长度, 目标没了就悬空.</li>
+</ul>
+<p><strong>算一遍</strong>: 两组题设, 先短后长.</p>
+<ul>
+<li><strong>短路径</strong>: <code>/home/c3230a/overview.txt</code> 有 3 个目录层, 冷缓存 <span class="math-inline">\(2L+1=7\)</span> 次读 (3 个目录的 inode+数据共 6 次 + 目标 inode 1 次).</li>
+<li><strong>长路径 (2021 Q6)</strong>: <code>/home/c3230/bin/monitor</code> 有 4 个目录层, 目录遍历 <span class="math-inline">\(2\times4=8\)</span> 次 (每层 inode+数据各一次), 目标 inode 与数据块另计.</li>
+<li><strong>符号链接</strong>: 链接自身 inode 1 + 目标串 1 + 从根重解析 <code>/usr/bin</code> 4 + 目标 inode 1 + 数据块 1 = <strong>16</strong>.</li>
+<li><strong>硬链接</strong>: <span class="math-inline">\(8+1+1=\)</span> <strong>10</strong>; 差 6 = 链接两件套 2 + 重解析 4.</li>
+<li><strong>空目录 nlink</strong>: 空目录 <code>nlink</code> 是 2, 里面加一个子目录变 3.</li>
+<li><strong>fast symlink</strong>: 路径 <span class="math-inline">\(\le60\)</span> B 时内联, 链接数据记 0, 符号链接答案为 15.</li>
+<li><strong>拼串</strong>: 在 <code>/a/b</code> 下用 <code>../b/c</code> 拼出 <code>/a/b/../b/c</code>, 与 <code>/a/b/c</code> 同 inode、不同串.</li>
+<li><strong>解析器先切段再逐段查</strong>: 串可以任意拼, 对象只由最后那个号决定.</li>
+</ul>
+<p><strong>取舍</strong>: 两条路, 一条省一次重解析, 一条换跨分区能力.</p>
+<ul>
+<li><strong>硬链接</strong>: 省一次重解析、删掉原名也不影响, 但不能跨文件系统、不能指目录.</li>
+<li><strong>符号链接</strong>: 两者皆可, 代价是重解析与悬空.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>判据</th>
+<th>硬链接</th>
+<th>符号链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跨文件系统</td>
+<td>不能</td>
+<td>能</td>
+</tr>
+<tr>
+<td>指向目录</td>
+<td>不能</td>
+<td>能</td>
+</tr>
+<tr>
+<td>删掉原名</td>
+<td>仍可读, 计数 <span class="math-inline">\(-1\)</span></td>
+<td>悬空, <code>open</code> 报 <code>ENOENT</code></td>
+</tr>
+<tr>
+<td><code>nlink</code></td>
+<td><span class="math-inline">\(+1\)</span></td>
+<td>不加 (不指向 inode)</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>同目标文件</td>
+<td>路径名长度</td>
+</tr>
+</tbody>
+</table>
+<p>一句话记: 「存号还是存名」决定了跨分区能力、删除后是否存活、<code>nlink</code> 变不变、<code>size</code> 记什么.</p>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>directory entry / pathname resolution / hard link / symbolic link / dangling</code>; 题族见 <code>02 §3</code>;
+骨架 &quot;A hard link is another directory entry pointing at the same inode, so the data survives until the link count reaches zero; a symbolic link is a separate file holding the target pathname, so it must be re-resolved and dangles once the target is gone.&quot;; 例题 <code>Part08 题解 A3</code> (16 vs 10 的完整计费表); 手查 <code>Final/Lec14 §2.4–2.5</code> 与 <code>§4.2</code> 模板 3.</p>
+</blockquote>
+<p><strong>下一节</strong>: 名字层到此结束; 可 inode 号到底落在盘的哪一块? 盘要先划区, 而划区就要付元数据.</p>
+<blockquote>
+<p>源: <code>Lec14 A p.13, p.17–21; OSTEP 39 §39.14–39.15; OSTEP 40 §40.4; PP01 §6(a)</code> | 覆盖: P08 D8–D13, P08 T10–T12</p>
+</blockquote>
+<h2>章14 文件系统实现 (卷4)</h2>
+<p><strong>读完这章你会知道</strong>: 盘上那五块地各管什么, 五种「第 <span class="math-inline">\(k\)</span> 块在哪」的记法各自付什么代价, 以及一次 <code>open</code>/<code>read</code>/<code>write</code>/<code>create</code>/<code>delete</code> 各碰几个盘上块、改到一半掉电靠什么补回来.
+三节的分工: §51 摆结构, §52 定记法, §53 数代价并收尾崩溃恢复; 过关线是能默写 <span class="math-inline">\(2L+1\)</span>、5、6、3 写 0 读并说清各自的假设.</p>
+<h3>§51 盘上的五块地: 布局、inode 与两张座位表</h3>
+<p><strong>承接</strong>: 上一节说「目录项给出 inode 号」, 但号要能变成一个块地址, 盘上必须先有固定的区.</p>
+<ul>
+<li><strong>两个上限</strong>: 区划得对不对, 直接决定「最多几个文件」与「最多多大卷」.</li>
+</ul>
+<p><strong>矛盾</strong>: 元数据要固定, 数据要自由, 两者不能混在一起.</p>
+<ul>
+<li><strong>元数据位置必须固定</strong>: 挂载时读一块就知道全貌.</li>
+<li><strong>数据块必须能任意分配</strong>: 否则文件长不大.</li>
+<li><strong>两区相混的后果</strong>: 固定区与自由区混在一起, 既算不出容量也数不清空位, 所以还得配两张「座位表」和一套空闲管理.</li>
+</ul>
+<p><strong>机制</strong>: 五块地加两套空闲管理.</p>
+<ul>
+<li><strong>布局</strong>: <code>| superblock | inode 位图 | 数据位图 | inode 表 | 数据区 |</code>.</li>
+<li><strong>superblock</strong>: 是说明书 (魔数、块大小、各结构起点、根 inode、空闲计数、clean/dirty), 挂载时读入常驻, 之后记 0 次 I/O.</li>
+<li><strong>superblock 的副本</strong>: 它通常还有几份副本以抗坏块.</li>
+<li><strong>inode 表</strong>: 是数组, 号即下标: 块号 <span class="math-inline">\(b_I+\lfloor is/B\rfloor\)</span>, 容量 <span class="math-inline">\(\lfloor b_I B/s\rfloor\)</span> 个 inode, 也就是<strong>最多几个文件</strong>.</li>
+<li><strong>每个 inode 里</strong>: 还有 <code>mode/uid/size</code>、三个时间戳、<code>links count</code> 与 15 个块指针.</li>
+<li><strong>位图</strong>: 一位一对象, 0 空 1 用: 位数 <span class="math-inline">\(M\)</span> ⇒ 字节 <span class="math-inline">\(\lceil M/8\rceil\)</span> ⇒ 块 <span class="math-inline">\(\lceil M/(8B)\rceil\)</span>.</li>
+<li><strong>一块位图管多少</strong>: 一块 4 KiB 位图管 <span class="math-inline">\(8B=32\,768\)</span> 个对象, 即 128 MiB 的卷.</li>
+<li><strong>空闲链表</strong>: 摘一个 <span class="math-inline">\(O(1)\)</span>, 但每分配至少 1 读.</li>
+<li><strong>分组</strong>: 一块塞 1023 个块号 + 1 个 next, 一次读拿一批, 但拿到的块不保证相邻.</li>
+</ul>
+<p><pre><code class="language-text">[superblock][inode 位图][数据位图][ inode 表 ][      数据区      ]
+  块 0         块 1        块 2      块 3–7        块 8–63
+</code></pre></p>
+<p><strong>算一遍</strong>: 五笔账: 小盘、inode 地址、块数用哪个数、两个卷的位图与元数据.</p>
+<ul>
+<li><strong>小盘</strong>: vsfs 的 64 块小盘: 每 inode 256 B, 一块装 16 个, 块 3–7 共 5 块 ⇒ 80 个 inode, 数据区 56 块.</li>
+<li><strong>inode 32</strong>: 若表从 12 KiB (块 3) 起: 区内偏移 <span class="math-inline">\(32\times256=8192\)</span> B <span class="math-inline">\(=2\)</span> 块 ⇒ 绝对块 5, 扇区 40 (扇区 512 B).</li>
+<li><strong>块数用哪个数</strong>: inode 表的块数用 inode 数 <span class="math-inline">\(M_I\)</span> 算, 不用数据块数 <span class="math-inline">\(N\)</span> — 所以 §53 数 I/O 时, 两张位图的位数必须分开数.</li>
+<li><strong>1 GiB 卷</strong>: 262 144 个数据块 ⇒ 位图 262 144 位 <span class="math-inline">\(=32\)</span> KiB <span class="math-inline">\(=8\)</span> 块.</li>
+<li><strong>1 TiB 卷</strong>: 若一块配一 inode, 元数据 <span class="math-inline">\(=D/16+2D/32\,768=1025D/16\,384\)</span> 块, 取 <span class="math-inline">\(D=T\)</span> 得 6.26%.</li>
+<li><strong>换 FAT 对照</strong>: 同一个 1 TiB 卷若改用 FAT, 表只要 <span class="math-inline">\(2^{18}=262\,144\)</span> 块 (约占 0.098%) — 每块一个 inode 比 FAT 贵 64 倍, 这正是 inode 表不能随手设大的理由.</li>
+</ul>
+<p><strong>取舍</strong>: 三组正面冲突, 加一处题设陷阱.</p>
+<ul>
+<li><strong>inode 大小</strong>: inode 大 ⇒ 指针多、文件大, 同样块数装的文件少; inode 小则相反 — 这是「支持大文件」与「支持多文件」的正面冲突.</li>
+<li><strong>位图 vs 分组</strong>: 位图省空间但分配要线性搜空位, 而且位图自己也占块; 分组快, 但文件被拆散, 顺带牺牲了顺序性.</li>
+<li><strong>日志</strong>: 日志式文件系统会在这五块地之外再划一块 journal 区, 布局不变, 只是多一个要写的对象.</li>
+<li><strong>两张位图</strong>: 位数分别由 inode 数与数据块数决定, 只有「一块配一 inode」的题设下两者才恰好相等 — PS03 Q3 的 (c)(d) 就是考这一点.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>superblock / inode table / inode bitmap / data bitmap / free-list grouping</code>; 题族见 <code>02 §3</code>;
+骨架 &quot;The volume is laid out as superblock, inode bitmap, data bitmap, inode table and data region; because the inode number indexes a fixed array its address is computable, and a bitmap spending one bit per object needs <span class="math-inline">\(\lceil M/(8B)\rceil\)</span> blocks.&quot;; 例题 <code>PS03 Q3</code> 六问一链与 <code>Part08 题解 A1</code> 第 6 步; 手查 <code>Final/Lec14 §2.6</code>, <code>§2.8</code>, <code>§0.3</code>.</p>
+</blockquote>
+<p><strong>下一节</strong>: 区划好了, 但一个文件的第 <span class="math-inline">\(k\)</span> 块具体落在哪个物理块? 五种记法各有各的代价.</p>
+<blockquote>
+<p>源: <code>Lec14 B p.5–8, p.13–15; OSTEP 40 §40.2–40.5; PS03 Q3</code> | 覆盖: P08 D14–D17, P08 D23–D24, P08 T7–T8</p>
+</blockquote>
+<h3>§52 第 k 块在哪: 五种记法与它们的代价</h3>
+<p><strong>承接</strong>: 有了 inode 表与数据区, 剩下的核心问题是一句话.</p>
+<ul>
+<li><strong>问题</strong>: 给定文件与逻辑块号 <span class="math-inline">\(k\)</span>, 怎么算出物理块号.</li>
+</ul>
+<p><strong>矛盾</strong>: 三条路各有一处短板.</p>
+<ul>
+<li><strong>连续分配</strong>: 算得最快 (起块 <span class="math-inline">\(+k\)</span>), 元数据只要两个数, 但文件一长就可能被别人的块挡住, 只能整体搬家.</li>
+<li><strong>链式分配</strong>: 随时能接一块, 但读第 <span class="math-inline">\(n\)</span> 块要先把前 <span class="math-inline">\(n\)</span> 块都读一遍.</li>
+<li><strong>FAT</strong>: 把指针搬到表里能整表进内存, 可表的大小与卷成正比.</li>
+</ul>
+<p><strong>机制</strong>: 五种记法摆在一起, 外加三个易错点.</p>
+<ul>
+<li><strong>连续</strong>: 起块 + 块数, 有外部碎片.</li>
+<li><strong>链式</strong>: 块内带 next, 读第 <span class="math-inline">\(n\)</span> 块 <span class="math-inline">\(n+1\)</span> 次.</li>
+<li><strong>FAT</strong>: 全卷一张表, 每数据块一项, 目录项存首块, 末块 EOC.</li>
+<li><strong>多级索引</strong>: inode 里 12 个直接指针 + 一/二/三级间接, 每块装 <span class="math-inline">\(P=B/e\)</span> 个指针.</li>
+<li><strong>区段</strong>: 块号 + 长度, 一个文件可有多段.</li>
+<li><strong>FAT 的项数</strong>: 等于数据块数 <span class="math-inline">\(N\)</span> 而不是文件数, 这是它空间大的根源.</li>
+<li><strong>间接块算元数据</strong>: 多级索引的间接块是元数据, 问「文件占多少块」要另外加.</li>
+<li><strong>跟链一例</strong>: 首块 2, 表里 <span class="math-inline">\(2\to5\to20\to23\to19\to\)</span> EOC, 于是这个文件占 5 块.</li>
+<li><strong>5 GiB</strong>: 必须用到三级间接, 因为不带三级的上限只有 <span class="math-inline">\(1\,049\,612\)</span> 块 ≈ 4.004 GiB.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>记法</th>
+<th>第 <span class="math-inline">\(k\)</span> 块怎么找</th>
+<th>读第 <span class="math-inline">\(n\)</span> 块</th>
+<th>主要代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连续</td>
+<td>起块 <span class="math-inline">\(+k\)</span></td>
+<td>1</td>
+<td>外部碎片、长大要搬</td>
+</tr>
+<tr>
+<td>链式</td>
+<td>逐块跟 next</td>
+<td><span class="math-inline">\(n+1\)</span></td>
+<td>随机访问 <span class="math-inline">\(O(n)\)</span></td>
+</tr>
+<tr>
+<td>FAT</td>
+<td>查表 (表在内存)</td>
+<td>1</td>
+<td>表 <span class="math-inline">\(\propto N\)</span></td>
+</tr>
+<tr>
+<td>多级索引</td>
+<td>inode + 逐层间接块</td>
+<td>1/2/3/4</td>
+<td>大文件要间接块</td>
+</tr>
+<tr>
+<td>区段</td>
+<td>段号 + 段内偏移</td>
+<td>1 (段内)</td>
+<td>段多则元数据多</td>
+</tr>
+</tbody>
+</table>
+<p><strong>算一遍</strong>: 四笔账: 最大文件、读几次、容量互查、反推.</p>
+<ul>
+<li><strong>最大文件</strong>: 4 KiB 块 / 4 B 指针 ⇒ <span class="math-inline">\(P=1024\)</span>, <span class="math-inline">\(N_{\max}=12+1024+1024^2+1024^3=1\,074\,791\,436\)</span> 块 ≈ 4.004 TiB.</li>
+<li><strong>不带三级</strong>: 只有 <span class="math-inline">\(1\,049\,612\)</span> 块 ≈ 4.004 GiB, 差一级差 1000 倍.</li>
+<li><strong>读几次</strong>: 读第 5 / 100 / 2000 / 2 000 000 块分别要 1 / 2 / 3 / 4 次读, 段界是 11 / 1 035 / 1 049 611.</li>
+<li><strong>填满直接 + 一级</strong>: <span class="math-inline">\(=1036\)</span> 个数据块 <span class="math-inline">\(+1\)</span> 个间接块 <span class="math-inline">\(=1037\)</span> 块.</li>
+<li><strong>64 GiB / 4 KiB / 32 位</strong>: <span class="math-inline">\(N=2^{24}\)</span>, FAT <span class="math-inline">\(=2^{26}\)</span> B <span class="math-inline">\(=64\)</span> MiB <span class="math-inline">\(=16\,384\)</span> 块, 位图 <span class="math-inline">\(=2^{21}\)</span> B <span class="math-inline">\(=2\)</span> MiB <span class="math-inline">\(=512\)</span> 块, 互查 <span class="math-inline">\(16\,384=32\times512\)</span>.</li>
+<li><strong>换个小卷</strong>: 同一公式换 1 GiB 得 FAT 256 块、位图 8 块.</li>
+<li><strong>反推</strong>: 若只给「FAT 占 16 384 块」, 先算 <span class="math-inline">\(Ne=16\,384\times2^{12}=2^{26}\)</span> B, 再除 <span class="math-inline">\(e=4\)</span> 得 <span class="math-inline">\(N=2^{24}\)</span>, 才回到容量.</li>
+</ul>
+<p><strong>取舍</strong>: 三个维度: 随机、顺序、选型.</p>
+<ul>
+<li><strong>随机访问</strong>: 看「能不能直接算到第 <span class="math-inline">\(k\)</span> 块」: 多级索引至多 4 次且与 <span class="math-inline">\(k\)</span> 无关, 冷 FAT 最坏 <span class="math-inline">\(k\)</span> 次依赖读, 预读也救不了.</li>
+<li><strong>顺序访问</strong>: 看「后继挨不挨着」: FAT 一块表连续给出 1024 个后继、可预读, 多级索引每到层边界要读一个散布在数据区的间接块, 所以顺序以 tabular 略胜.</li>
+<li><strong>补一句</strong>: 「FAT 常驻内存则随机差距大幅缩小」.</li>
+<li><strong>选型</strong>: 不是比谁先进: 小文件多就用多级索引, 大文件顺序读就用区段或 FAT, 追随机就看常数上界.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>contiguous / linked / tabular (FAT) / multi-level index / extent</code>; 题族见 <code>02 §3</code>;
+骨架 &quot;Reading block n costs one read plus one per indirect level — at most four, independent of n — whereas a cold FAT has to follow n dependent links; sequentially the FAT wins because 1024 successors share one contiguous table block.&quot;; 例题 <code>Part08 题解 A4</code> (容量与四段界) 与 <code>2021 Q6(b)</code> 两问; 手查 <code>Final/Lec14 §2.6–2.7</code>.</p>
+</blockquote>
+<p><strong>下一节</strong>: 结构与记法都定了, 最后一步是把五种系统调用折算成「几个盘上块」, 再处理「改到一半掉电」.</p>
+<blockquote>
+<p>源: <code>Lec14 B p.9–13; OSTEP 40 §40.3; PP01 §6(b)</code> | 覆盖: P08 D18–D22, P08 T1–T2, P08 T13</p>
+</blockquote>
+<h3>§53 一次操作碰几个块, 改到一半掉电怎么办</h3>
+<p><strong>承接</strong>: 上一节给出「第 <span class="math-inline">\(k\)</span> 块在哪」, 但考卷问的是「这次调用一共几次 I/O」.</p>
+<ul>
+<li><strong>要合起来数</strong>: 结构、记法、缓存三件事.</li>
+</ul>
+<p><strong>矛盾</strong>: 五个系统调用碰的块各不相同.</p>
+<ul>
+<li><strong>读一块</strong>: 要读 inode 与数据, 却完全不碰分配结构.</li>
+<li><strong>写新块</strong>: 要先问位图、再改 inode.</li>
+<li><strong>create</strong>: 还要往目录里加一项; 删除只动元数据.</li>
+<li><strong>麻烦</strong>: 数错一格整题就错, 而更麻烦的是一次操作要改好几个盘上块, 它们不可能同时落盘.</li>
+</ul>
+<p><strong>机制</strong>: 三条口径, 五个调用的价目, 一套崩溃兜底.</p>
+<ul>
+<li><strong>三条计数口径</strong>: 写 = 改了哪几个盘上块 (同块合并), 读 = 碰了几个不在内存的块, 数据块默认不擦不读.</li>
+<li><strong>冷 open</strong>: <span class="math-inline">\(=2L+1\)</span> (每层目录 inode + 数据, 末尾目标 inode); 目标还不存在时 <span class="math-inline">\(=2L\)</span>.</li>
+<li><strong>分配型 write</strong>: <span class="math-inline">\(=5\)</span> (读位图、写位图、读 inode、写 inode、写数据).</li>
+<li><strong>create</strong>: <span class="math-inline">\(=6\)</span> (inode 位图 R/W、新 inode W、目录数据 W、目录 inode R/W), 全价 <span class="math-inline">\(2L+6\)</span>.</li>
+<li><strong>删中间块</strong>: <span class="math-inline">\(=3\)</span> 写 0 读 (FAT 块、位图块、FCB), 两项跨 FAT 块则 4 写.</li>
+<li><strong>覆写已存在的块</strong>: 不分配, 只写数据 1 次; 位图与 inode 已在内存时对应的「读」记 0, 但「写」仍要落盘.</li>
+<li><strong>只记 metadata</strong>: 模式更快, 却可能留下「数据旧、元数据新」, 于是有 ordered mode: 元数据进日志, 但保证数据块先于对应元数据落盘.</li>
+<li><strong>日志 (WAL) 五步</strong>: 每一步都对应一个盘上状态.
+<ol>
+<li>更新进 log.</li>
+<li>写 commit (committed).</li>
+<li>写最终位置.</li>
+<li>写 completed.</li>
+<li>重启只重放 committed 但未 completed.</li>
+</ol>
+</li>
+<li><strong>fsck 四步</strong>: 顺序固定, 修结构不修内容.
+<ol>
+<li>superblock.</li>
+<li>inode 状态.</li>
+<li>重建块位图.</li>
+<li>重建 inode 位图.</li>
+</ol>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>读</th>
+<th>写</th>
+<th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冷 <code>open</code> (<span class="math-inline">\(L\)</span> 段)</td>
+<td><span class="math-inline">\(2L+1\)</span></td>
+<td>0</td>
+<td><span class="math-inline">\(2L+1\)</span></td>
+</tr>
+<tr>
+<td><code>create</code> 全价</td>
+<td><span class="math-inline">\(2L+2\)</span></td>
+<td>4</td>
+<td><span class="math-inline">\(2L+6\)</span></td>
+</tr>
+<tr>
+<td>分配型 <code>write</code></td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr>
+<td>删中间块</td>
+<td>0</td>
+<td>3</td>
+<td>3 (跨块 4)</td>
+</tr>
+<tr>
+<td><code>close</code></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>算一遍</strong>: 两笔账: 一个中间块、一条深路径.</p>
+<ul>
+<li><strong>删中间块</strong>: 200 块文件删第 99 块: <span class="math-inline">\(\lfloor98/1024\rfloor=\lfloor99/1024\rfloor=0\)</span> 同属 FAT 块 0 ⇒ 1 写; 位图 <span class="math-inline">\(\lfloor99/32\,768\rfloor=0\)</span> ⇒ 1 写.</li>
+<li><strong>再加 FCB</strong>: FCB 长度 <span class="math-inline">\(200\to199\)</span> ⇒ 1 写; 合计 <strong>3 写 0 读</strong>.</li>
+<li><strong><code>/foo/bar</code></strong>: <span class="math-inline">\(L=2\)</span>: 遍历 <span class="math-inline">\(2L=4\)</span>, 加 6 得 10; 再写 3 块每块 5 次得 <span class="math-inline">\(10+15=25\)</span>.</li>
+<li><strong>深路径</strong>: <span class="math-inline">\(L=100\)</span> 则 <span class="math-inline">\(2\times100+1=201\)</span> 次读 — 这就是目录缓存存在的理由.</li>
+</ul>
+<p><strong>取舍</strong>: 三条机制各管一件事, 卷面按三段给分.</p>
+<ul>
+<li><strong>缓存</strong>: 只省「读」不省「写」, 元数据在内存也照样要落盘.</li>
+<li><strong>日志用一份写换一次扫</strong>: 用「每次更新多一份日志写」换「恢复只扫日志」; fsck 与卷大小成正比, 所以大卷宁可用日志.</li>
+<li><strong>三机制别混</strong>: 备份管内容丢失, fsck 管结构不一致, 日志管原子性.</li>
+<li><strong>卷面写法</strong>: 先写口径与表头, 再填数, 最后一句结论 — 阅卷也按这三段给分.</li>
+<li><strong>两个词别混</strong>: committed 只表示日志写全了, completed 才表示已写到最终位置; 重放幂等, 所以重复扫日志不会写坏.</li>
+<li><strong>删首块</strong>: 还要改 FCB 的首块指针, 但仍在同一个 FCB 块内 ⇒ 仍是 3 写; 这也是「按盘上块数, 不按字段数」的又一处.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>cold cache / allocating write / write-ahead logging / committed / consistency check</code>; 题族见 <code>02 §3</code>;
+骨架 &quot;A cold open costs 2L+1 reads, an allocating write five I/Os and a create six, while removing an interior block costs three writes and no reads because it changes only the FAT block, the bitmap block and the FCB.&quot;; 例题 <code>Part08 题解 A2</code>, <code>A5</code>, <code>A6</code> 与 <code>PP02 §7</code> 三小问; 手查 <code>Final/Lec14 §0.3</code> 与 <code>§4.2</code> 模板 1–2.</p>
+</blockquote>
+<p><strong>下一节</strong>: 三章讲完, 知识齐了, 但考卷不会按章的次序出题 — 下面四节把全书压成一张可查的地图.</p>
+<blockquote>
+<p>源: <code>Lec14 B p.16–17, p.20–23; OSTEP 40 §40.6; PP02 §7; PP01 §6</code> | 覆盖: P08 D25–D26, P08 T3–T6, P08 T9, P08 T14–T15</p>
+</blockquote>
+<h2>章15 跨章串联 (卷4)</h2>
+<p><strong>读完这章你会知道</strong>:</p>
+<ul>
+<li>把 57 节压成 13 环之后, 每一环在卷面上长什么样;</li>
+<li>哪些公式与结论必须带数字背下来;</li>
+<li>哪 15 对概念一混就丢分;</li>
+<li>180 分钟怎么按分值铺开.</li>
+</ul>
+<p>这一章不产生新定义, 只把前三卷与本章前三节重新索引一遍, 所以读它要不停往回翻, 而不是往前读.</p>
+<p>四节分工与过关线:</p>
+<ul>
+<li><strong>§54</strong>: 检索入口; <strong>§55</strong>: 公式; <strong>§56</strong>: 判据; <strong>§57</strong>: 写法 — 都不加新知识.</li>
+<li><strong>过关线</strong>: 拿到任一题, 10 秒内说出它属于哪一环.</li>
+</ul>
+<h3>§54 十三个环: 每一环在卷面上长什么样</h3>
+<p><strong>承接</strong>: 前面 53 节是顺着机制讲的, 考卷却按题型出.</p>
+<ul>
+<li><strong>需要的是一条反向索引</strong>: 看到题干, 立刻知道这是第几环、要套哪套公式.</li>
+</ul>
+<p><strong>矛盾</strong>: 按节背找不到入口, 只背模板换个问法又认不出.</p>
+<ul>
+<li><strong>按节背</strong>: 全书 57 节, 若按节背, 考场上找不到入口.</li>
+<li><strong>只背模板</strong>: 若只背 7 道题的模板, 换个问法又认不出来.</li>
+<li><strong>折中</strong>: 13 环: 每环一个「上一环留下什么」的问题, 任何一道题都必须落在某一环上.</li>
+</ul>
+<p><strong>机制</strong>: 13 环与它们的考场问法:</p>
+<table>
+<thead>
+<tr>
+<th>环</th>
+<th>问题</th>
+<th>卷/§</th>
+<th>考场怎么问</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>内核凭什么管住用户程序</td>
+<td>卷1 §1–3</td>
+<td>哪条指令是特权指令? 用户态能做什么?</td>
+</tr>
+<tr>
+<td>2</td>
+<td>进程怎么被创建、替换、回收</td>
+<td>卷1 §4–7</td>
+<td><code>fork</code> 后几个进程? <code>exec</code> 返回吗? error 与 bug 怎么分?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>程序怎么进内核、怎么被暂停</td>
+<td>卷1 §8–12</td>
+<td>trap/fault/中断各自返回到哪条指令?</td>
+</tr>
+<tr>
+<td>4</td>
+<td>暂停后给谁</td>
+<td>卷1 §13–16</td>
+<td>给到达与 burst, 算 FIFO/RR/MLFQ 三指标</td>
+</tr>
+<tr>
+<td>5</td>
+<td>一个进程怎么同时做多件事</td>
+<td>卷2 §17–21</td>
+<td>线程共享什么? 切换刷不刷 TLB?</td>
+</tr>
+<tr>
+<td>6</td>
+<td>共享内存为什么会坏</td>
+<td>卷2 §19–23</td>
+<td>指出竞争对, 逐条对四条件</td>
+</tr>
+<tr>
+<td>7</td>
+<td>怎么修</td>
+<td>卷2 §19–23</td>
+<td>改代码: 锁/CV/信号量 + 写不变式</td>
+</tr>
+<tr>
+<td>8</td>
+<td>修出问题怎么办</td>
+<td>卷2 §24–29</td>
+<td>安全序列 / 银行家试分配并回滚 / 数据竞争两阶段检测</td>
+</tr>
+<tr>
+<td>9</td>
+<td>地址从哪来</td>
+<td>卷3 §30–35</td>
+<td>越界谁检测? 段表怎么判?</td>
+</tr>
+<tr>
+<td>10</td>
+<td>地址空间太大、碎片太多</td>
+<td>卷3 §36–41</td>
+<td>PTE 宽 → 页大小 → 级数 → 切分</td>
+</tr>
+<tr>
+<td>11</td>
+<td>翻译太慢</td>
+<td>卷3 §36–41</td>
+<td>AMAT <span class="math-inline">\(=t_T+t_M+(1-h)L\,t_M\)</span></td>
+</tr>
+<tr>
+<td>12</td>
+<td>内存装不下</td>
+<td>卷3 §42–47</td>
+<td>给引用串算 FIFO/LRU/LFU/Clock</td>
+</tr>
+<tr>
+<td>13</td>
+<td>数据怎么活过断电</td>
+<td>卷4 §48–57</td>
+<td>FAT/bitmap 块数; 删中间块几次 I/O; 16 与 10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>算一遍</strong>: 归并后的行数分布, 决定时间该往哪放.</p>
+<ul>
+<li><strong>按环归并</strong>: 两套卷合计 51 小问 (2021 30 + 2023 21), 按环归并 (同一大题的多小问算一行) 得 47 行, 分布是 2 / 8 / 5 / 4 / 4 / 7 / 9 / 8.</li>
+<li><strong>最重</strong>: 环 13 独占 8 行 (2021 Q6 四小问 + 2023 Q7 三小问 + 2021 Q1(8)), 即 <span class="math-inline">\(15+15+2=32\)</span> 分, 接近三分之一.</li>
+<li><strong>冷门环</strong>: 反过来环 1 只 2 行、环 8 只 4 行.</li>
+<li><strong>次热</strong>: 第二热的是环 12 (9 行) 与环 4 (8 行), 页替换与调度各值 30 分钟.</li>
+<li><strong>所以</strong>: 时间该按行数分配, 不是按章数平均.</li>
+</ul>
+<p><strong>取舍</strong>: 时间该花在哪几环.</p>
+<ul>
+<li><strong>全背一遍</strong>: 13 环都背一遍约 15 分钟, 但真正要「条件反射」的只有环 10–12 (24 行: 7 + 9 + 8).</li>
+<li><strong>前 9 环</strong>: 靠理解即可, 它们是后 4 环的零件.</li>
+<li><strong>只剩两小时</strong>: 按 §50 → §52 → §53 → §56 → §57 读, 放弃环 1–5 的细节.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>question family / the chain of 13 links</code>; 题族见 <code>02 §3</code>; 骨架 &quot;Every question is one link of the chain: how the kernel controls the user program, how the program becomes a process, how it is paused and resumed, and how its data survives a power loss.&quot;; 例题 对照旧跨章稿 §9 的 47 行小问索引; 手查 <code>Final/02 题型模板与真题映射</code> 的题型表.</p>
+</blockquote>
+<p><strong>下一节</strong>: 环有了, 但每环的公式散在 8 个 Part 里 — 下一节压成一面墙.</p>
+<blockquote>
+<p>源: <code>旧跨章稿 §9 (备份); PP01 附录; PP02 §8</code> | 覆盖: — (跨章)</p>
+</blockquote>
+<h3>§55 公式墙: 量级、位数链与必须带数字的结论</h3>
+<p><strong>承接</strong>: 13 环给出了入口, 但每一环的公式散在 8 个 Part 与两套卷里; 考场上翻不到, 就等于不会.</p>
+<p><strong>矛盾</strong>: 抄公式和抄结论都不够, 真正要背的是三层.</p>
+<ul>
+<li><strong>只抄公式</strong>: 换个容量就不会代.</li>
+<li><strong>只抄 40 条二级结论</strong>: 开卷也翻不完.</li>
+<li><strong>三层</strong>: 量级 (2 的幂)、位数推导的固定五步, 以及「带数字且会出反例」的那九条结论.</li>
+</ul>
+<p><strong>机制</strong>: 三块: 量级、位数五步、回填检查.</p>
+<ul>
+<li><strong>量级</strong>: <span class="math-inline">\(2^{10}=1024\)</span>, <span class="math-inline">\(2^{12}=4096\)</span> (4 KiB ⟺ <span class="math-inline">\(d=12\)</span>), <span class="math-inline">\(2^{14}=16\,384\)</span>, <span class="math-inline">\(2^{16}=65\,536\)</span>, <span class="math-inline">\(2^{18}=262\,144\)</span>, <span class="math-inline">\(2^{20}=1\,048\,576\)</span>, <span class="math-inline">\(2^{24}=16\,777\,216\)</span>, <span class="math-inline">\(2^{26}=67\,108\,864\)</span> (FAT 64 MiB), <span class="math-inline">\(2^{30}=1\)</span> GiB, <span class="math-inline">\(2^{32}=4\)</span> GiB, <span class="math-inline">\(2^{40}=1\)</span> TiB.</li>
+<li><strong>位数五步</strong>: 五步各有固定产出, 按顺序算.
+<ol>
+<li><strong>偏移位数</strong>: <span class="math-inline">\(d=\log_2\)</span>(页大小), 或反向 <span class="math-inline">\(d=m-(w-c)\)</span>.</li>
+<li><strong>两级位数</strong>: VPN <span class="math-inline">\(=n-d\)</span>, PFN <span class="math-inline">\(=m-d\)</span>.</li>
+<li><strong>项宽与项大小</strong>: 项宽 <span class="math-inline">\(w=\mathrm{VPN}+c\)</span> 位, <span class="math-inline">\(e=2^{\lceil\log_2(w/8)\rceil}\)</span> B.</li>
+<li><strong>分级</strong>: <span class="math-inline">\(k=d-\log_2 e\)</span>, <span class="math-inline">\(L=\lceil\mathrm{VPN}/k\rceil\)</span>, <span class="math-inline">\(r=\mathrm{VPN}-(L-1)k\)</span>.</li>
+<li><strong>代价与表大小</strong>: 未命中 <span class="math-inline">\(L+1\)</span> 次访存, 表大小 <span class="math-inline">\(=\)</span> 已分配页数 <span class="math-inline">\(\times2^d\)</span>.</li>
+</ol>
+</li>
+<li><strong>四个回填检查</strong>: 每条都是「算完回头验」.
+<ul>
+<li><strong>位和</strong>: 各级位数和 <span class="math-inline">\(=n-d\)</span>.</li>
+<li><strong>项大小</strong>: <span class="math-inline">\(e\)</span> 是 2 的幂字节.</li>
+<li><strong>余数</strong>: <span class="math-inline">\(1\le r\le k\)</span>.</li>
+<li><strong>超额</strong>: 表大于物理内存就必须分级.</li>
+</ul>
+</li>
+<li><strong>单位纪律</strong>: 时间统一到 ns, 大小统一到 B 再折 MiB/GiB.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>二级结论</th>
+<th>数字 / 式子</th>
+<th>什么时候用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fork</code> 计数</td>
+<td>无条件 <span class="math-inline">\(n\)</span> 次 ⇒ <span class="math-inline">\(2^n\)</span></td>
+<td>有 <code>if</code> 过滤就不套</td>
+</tr>
+<tr>
+<td>CPU 利用率</td>
+<td><span class="math-inline">\(U=q/(q+c)\)</span>, <span class="math-inline">\(q\to0\)</span> 则 <span class="math-inline">\(U\to0\)</span></td>
+<td>量子与切换开销</td>
+</tr>
+<tr>
+<td>MLFQ 配额</td>
+<td><span class="math-inline">\(q_{\min}(2^{k}-1)\)</span>, 4 层 1/2/4/8 ⇒ 15 ms</td>
+<td>沉层与 boost</td>
+</tr>
+<tr>
+<td>TLB AMAT</td>
+<td><span class="math-inline">\(t_T+t_M+(1-h)L\,t_M\)</span></td>
+<td>命中 <span class="math-inline">\(t_T+t_M\)</span></td>
+</tr>
+<tr>
+<td>缺页 AMAT</td>
+<td><span class="math-inline">\(T_M+(1-h)T_D\)</span></td>
+<td><span class="math-inline">\(T_D\)</span> 只含额外磁盘代价</td>
+</tr>
+<tr>
+<td>一次缺页 I/O</td>
+<td><span class="math-inline">\(\in\{1,2\}\)</span></td>
+<td>脏牺牲页 <span class="math-inline">\(+1\)</span> 写</td>
+</tr>
+<tr>
+<td>抖动判据</td>
+<td><span class="math-inline">\(\sum_i w_i&gt;M\)</span></td>
+<td>工作集之和超帧数</td>
+</tr>
+<tr>
+<td>Clock 扫描</td>
+<td><span class="math-inline">\(\le2k\)</span> 步</td>
+<td>全 1 时绕一圈</td>
+</tr>
+<tr>
+<td>栈算法</td>
+<td>LRU/OPT 无 Belady, FIFO 有</td>
+<td>帧数增加时命中率</td>
+</tr>
+</tbody>
+</table>
+<p><strong>算一遍</strong>: 三题各给一条完整代入.</p>
+<ul>
+<li><strong>2023 Q4 口径</strong>: 48 位 VA、40 位 PA、32 位 PTE 含 8 位控制 ⇒ <span class="math-inline">\(d=40-(32-8)=16\)</span>, VPN <span class="math-inline">\(=32\)</span>, <span class="math-inline">\(e=4\)</span> B, <span class="math-inline">\(k=16-2=14\)</span>, <span class="math-inline">\(L=\lceil32/14\rceil=3\)</span>, <span class="math-inline">\(r=32-2\times14=4\)</span> ⇒ 切分 <span class="math-inline">\(4\vert14\vert14\vert16\)</span>.</li>
+<li><strong>单级表多大</strong>: <span class="math-inline">\(2^{32}\times4=16\)</span> GiB, 所以必须分级.</li>
+<li><strong>2023 Q7</strong>: 64 GiB / 4 KiB ⇒ <span class="math-inline">\(N=2^{24}\)</span>, FAT 16 384 块、bitmap 512 块.</li>
+<li><strong>2023 Q3</strong>: 4 帧 20 引用, LFU 17 次、Clock 16 次.</li>
+</ul>
+<p><strong>取舍</strong>: 哪些要背, 哪些要推.</p>
+<ul>
+<li><strong>九条结论</strong>: 要秒答; 其余 (HRRN 的 <span class="math-inline">\((w+s)/s\)</span>、预取 <span class="math-inline">\(q&gt;c_p/c_f\)</span>、彩票期望、伙伴地址) 靠机制现场推 — 推得出比背得全更抗变题.</li>
+<li><strong>反例或边界</strong>: 墙上任何一行, 若说不出它的「反例或边界」, 就等于没背: Belady 只属 FIFO、四条件缺一不成 data race、<span class="math-inline">\(q\to0\)</span> 时 <span class="math-inline">\(U\to0\)</span>.</li>
+<li><strong>二进制</strong>: 数字也全是二进制的: 16 GiB 的单级页表、4.004 TiB 的上限、32:1 的比值, 写成十进制量级就全错.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>formula wall / bit-width chain / AMAT</code>; 题族见 <code>02 §3</code>; 骨架 &quot;With <span class="math-inline">\(d=m-(w-c)\)</span> bits of offset the VPN splits into <span class="math-inline">\(r\)</span> and <span class="math-inline">\(k\)</span>-bit fields filled to page boundaries, so a miss costs <span class="math-inline">\(L+1\)</span> memory accesses.&quot;; 例题 <code>Part06 题解 A1–A4</code> 与 <code>Part08 题解 A1/A4</code>; 手查卷4 §55 公式墙.</p>
+</blockquote>
+<p><strong>下一节</strong>: 公式会代了, 丢分却常常不在算错, 而在把两个概念写成同一个.</p>
+<blockquote>
+<p>源: <code>旧跨章稿 §1–4, §6 (备份)</code> | 覆盖: — (跨章)</p>
+</blockquote>
+<h3>§56 十五对易混, 与三处必须自己写口径的地方</h3>
+<p><strong>承接</strong>: 上一节把公式压成墙, 但阅卷扣分最多的不是算错, 而是「把 A 说成 B」— 两个词差一个限定, 结论就反了.</p>
+<p><strong>矛盾</strong>: 三类易混, 每类的坑法不同.</p>
+<ul>
+<li><strong>差一个字</strong>: 有些概念中文只差一个字 (死锁/饥饿/活锁).</li>
+<li><strong>同一题里同时出现</strong>: 有些在同一题里同时出现 (page fault/TLB miss).</li>
+<li><strong>答案都自洽</strong>: 还有些两组答案都自洽、差别只在口径.</li>
+</ul>
+<p><strong>机制</strong>: 十五对判据:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>易混对</th>
+<th>一句话判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>mode switch / context switch</td>
+<td>换特权级 vs 换进程; 后者必含前者</td>
+</tr>
+<tr>
+<td>2</td>
+<td>page fault / TLB miss</td>
+<td>页不在内存 (present<span class="math-inline">\(=0\)</span>) vs 映射不在 TLB</td>
+</tr>
+<tr>
+<td>3</td>
+<td>内部 / 外部碎片</td>
+<td>块内用不完 vs 空闲块之间拼不起来</td>
+</tr>
+<tr>
+<td>4</td>
+<td>分页 / 分段</td>
+<td>等大帧无外部碎片 vs 变长段有外部碎片</td>
+</tr>
+<tr>
+<td>5</td>
+<td>死锁 / 饥饿 / 活锁</td>
+<td>全体阻塞有环 vs 个别等待 vs 都在跑无人前进</td>
+</tr>
+<tr>
+<td>6</td>
+<td>mutex / 二值信号量</td>
+<td>有 owner 只能持有者解锁 vs 无 owner</td>
+</tr>
+<tr>
+<td>7</td>
+<td>CV / 信号量</td>
+<td>不记历史、必须配锁 vs 记计数、可单独用</td>
+</tr>
+<tr>
+<td>8</td>
+<td>硬链接 / 符号链接</td>
+<td>存 inode 号 vs 存路径名</td>
+</tr>
+<tr>
+<td>9</td>
+<td>FAT / bitmap / inode</td>
+<td>每块一项的链 vs 每块一位 vs 每文件一条</td>
+</tr>
+<tr>
+<td>10</td>
+<td>按需分页 / 预取</td>
+<td>缺了才取 vs 提前取, 判据 <span class="math-inline">\(q&gt;c_p/c_f\)</span></td>
+</tr>
+<tr>
+<td>11</td>
+<td>race condition / data race</td>
+<td>结果依赖交错 vs 四条件同时成立</td>
+</tr>
+<tr>
+<td>12</td>
+<td>error / bug</td>
+<td>可预期须上报 vs 程序逻辑缺陷</td>
+</tr>
+<tr>
+<td>13</td>
+<td>TLB / 页表</td>
+<td>硬件缓存 vs 内存里的映射结构</td>
+</tr>
+<tr>
+<td>14</td>
+<td>FIFO / LRU</td>
+<td>看装入时间 vs 看最近引用</td>
+</tr>
+<tr>
+<td>15</td>
+<td>throughput / turnaround</td>
+<td>单位时间完成多少 vs 单个作业多久</td>
+</tr>
+</tbody>
+</table>
+<p><strong>算一遍</strong>: 四处口径, 每题先写一条.</p>
+<ul>
+<li><strong>2021 Q2</strong>: RR 1 ms: 片到期先入队得 B 122 / C 126, I/O 完成先入队得 B 113 / C 117, 两组都自洽, 答卷先写按哪种次序.</li>
+<li><strong>MLFQ allotment</strong>: 题面未给: 早期 Rule 4 (让出不重置) 得 B 104 / C 106, 累计 allotment 是 120–160 ms 量级, 两种都写.</li>
+<li><strong>LFU 平局</strong>: LFU 平局换最早装入、计数按本次驻留从 1 起 (重装清零), 这是两卷统一答案.</li>
+<li><strong>2021 Q1(6)</strong>: 按卷面次序重枚举为 {A, D}, F 项凑不出环.</li>
+</ul>
+<p><strong>取舍</strong>: 判据便宜, 机制不可省, 口径必须写在第一行.</p>
+<ul>
+<li><strong>判据 vs 定义</strong>: 记 15 对判据比背 15 段定义便宜, 因为每对只差一个限定词.</li>
+<li><strong>判据不能替代机制</strong>: 问「为什么」时仍要回到「存号还是存名」「present 位在哪」.</li>
+<li><strong>三处口径</strong>: 必须写在答案第一行, 第二行再动笔, 否则过程分一起丢.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>distinction / convention / tie-breaking</code>; 题族见 <code>02 §3</code>; 骨架 &quot;Assume ties evict the earliest-loaded page and that a quantum expiry is enqueued before an I/O completion; under these conventions the answers are ... .&quot;; 例题 <code>Part08 题解 A3</code> 的存活判定与 <code>Part07 题解 A3</code> 的 LFU; 手查卷4 §56.</p>
+</blockquote>
+<p><strong>下一节</strong>: 概念分清之后, 剩最后一件事: 三个小时里按什么顺序写、每题先写哪一句.</p>
+<blockquote>
+<p>源: <code>旧跨章稿 §7, §10.1 (备份)</code> | 覆盖: — (跨章)</p>
+</blockquote>
+<h3>§57 考场交付: 六条模板、十二句英文、180 分钟</h3>
+<p><strong>承接</strong>: 前 9 节把「知道什么」补齐, 这一节只管「怎么写出来」— 开卷考试真正的差距在交付速度与格式.</p>
+<p><strong>矛盾</strong>: 写多写少都丢分.</p>
+<ul>
+<li><strong>写太多</strong>: 3 小时写不完 7 题.</li>
+<li><strong>写太少</strong>: 过程分全丢.</li>
+<li><strong>阅卷要的五件</strong>: 「口径 + 公式 + 代入 + 单位 + 结论」, 不是长篇解释.</li>
+</ul>
+<p><strong>机制</strong>: 六条模板, 外加四条交付纪律.</p>
+<ul>
+<li><strong>① T/F 与多选三行式</strong>: 判断 → 理由 → 反例或条件, 多选先逐项判再合并.</li>
+<li><strong>② 计算五步</strong>: 口径 → 公式 → 代入 → 单位 → 结论, 表格题写表头.</li>
+<li><strong>③ 改代码四步</strong>: 定位 → 最小改动 → 不变式 → 两线程交错验证.</li>
+<li><strong>④ 简答三步</strong>: 定义 → 机制 (谁检测谁处理) → 结论与例子.</li>
+<li><strong>⑤ 比较题</strong>: 先给维度再给结论, 末句写代价.</li>
+<li><strong>⑥ 交卷前 60 秒</strong>: 单位、上取整、写次数 <span class="math-inline">\(=\)</span> 盘上块数、根 inode、段界、百分比乘 100.</li>
+<li><strong>答题顺序</strong>: 先做认得出环的题 (§54 的表), 把不会的留到最后 20 分钟, 因为开卷题翻书的时间远大于想的时间.</li>
+<li><strong>结论句</strong>: 每题至少留一行结论句, 哪怕只写「3 writes, 0 reads」 — 结论句单独占分.</li>
+<li><strong>画表</strong>: 能画表的题一定画表: 表头加三行就能拿到过程分, 而纯文字段落阅卷人找不到给分点.</li>
+</ul>
+<p><strong>算一遍</strong>: 180 分钟按 100 分铺开, 每分约 1.6 分钟, 15 分题约 24 分钟、6 分小问约 10 分钟, 留 20 分钟复查:</p>
+<table>
+<thead>
+<tr>
+<th>时段</th>
+<th>分钟</th>
+<th>做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>读卷</td>
+<td>5</td>
+<td>标出每题属于哪一环, 先做会的</td>
+</tr>
+<tr>
+<td>Q1</td>
+<td>12</td>
+<td>选择与判断: 逐项写理由, 不纠缠</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>18</td>
+<td>调度: 甘特图 + 三指标</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>20</td>
+<td>并发: 定位 + 最小改动 + 不变式</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>22</td>
+<td>分页/多级页表: 位数链</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>25</td>
+<td>页替换: 表格逐行, 先写平局口径</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>28</td>
+<td>死锁/银行家: 安全序列 + 试分配</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td>30</td>
+<td>文件: 口径 → <span class="math-inline">\(N\)</span> → 表 → I/O</td>
+</tr>
+<tr>
+<td>复查</td>
+<td>20</td>
+<td>只查单位、上取整与漏答小问</td>
+</tr>
+<tr>
+<td>合计</td>
+<td>180</td>
+<td><span class="math-inline">\(5+12+18+20+22+25+28+30+20=180\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>取舍</strong>: 十二句英文句式挑六句背熟即可覆盖 7 题.</p>
+<ul>
+<li><strong>主句六条</strong>: &quot;A hard link is another directory entry mapping a new name to the same inode number.&quot; / &quot;A symbolic link is a separate file whose data is the target pathname, so it dangles once the target is removed.&quot; / &quot;The FAT stores one entry per data block, so it needs <span class="math-inline">\(\lceil Ne/B\rceil\)</span> blocks — 16 384 here.&quot; / &quot;A bitmap uses one bit per block, i.e. <span class="math-inline">\(\lceil N/(8B)\rceil\)</span> blocks — 512, 32 times fewer.&quot; / &quot;Journaling writes all updates to the log before their final locations, and recovery replays only committed-but-not-completed transactions.&quot; / &quot;A cold open of a path with L components costs 2L+1 reads; an allocating write costs five I/Os and a create six.&quot;</li>
+<li><strong>先背哪三句</strong>: 若时间紧, 先背主句第 3、4 条 (FAT 一块一项、bitmap 省 32 倍) 与备用第 3 条 (删中间块 3 写) — 这三句各对应一个 5–6 分小问.</li>
+<li><strong>备用六句</strong>: &quot;Because a hard link shares the inode, the file is deleted only when the link count drops to zero.&quot; / &quot;Caching removes almost all I/O from repeated opens, while buffering only batches writes.&quot; / &quot;Removing a middle block changes only the FAT chain, the bitmap and the FCB: three writes, no reads.&quot; / &quot;With <span class="math-inline">\(d=m-(w-c)\)</span> the VPN splits into <span class="math-inline">\(r\)</span> and <span class="math-inline">\(k\)</span>-bit fields filled to page boundaries.&quot; / &quot;The page is present but the translation is not cached, so a TLB miss costs <span class="math-inline">\(L+1\)</span> memory accesses.&quot; / &quot;Since no safe sequence exists, the request must be rolled back.&quot;</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>mark allocation / assumption first / 1.6 min per mark</code>; 题族见 <code>02 §3</code>; 骨架 &quot;Assumption: ...; the result then follows from ...; in blocks the answer is ... .&quot;; 例题 <code>Part08 题解 §3.1</code> 的交卷前 60 秒清单; 手查 <code>Final/Lec14 §4.2–4.3</code> 与卷4 §57.</p>
+</blockquote>
+<p><strong>下一节</strong>: 没有下一节了 — 合上书, 用卷尾的 20 秒复述与 10 题自测收口; 若还有时间, 把 2021 Q6 与 2023 Q7 各手写一遍.</p>
+<blockquote>
+<p>源: <code>旧跨章稿 §8 (备份); Lec14 考场手册 §4.2–4.3; Part08 题解 §3.1</code> | 覆盖: — (跨章)</p>
+</blockquote>
+<h2>本卷 20 秒复述稿</h2>
+<p>合上书, 用 8 句说完这一卷; 每句后面括号里是它对应的节, 说不出来就回那一节重读一遍.</p>
+<ol>
+<li>盘是一维块数组 (<span class="math-inline">\(N=S/B\)</span>), 文件 <span class="math-inline">\(=\)</span> 名字 <span class="math-inline">\(+\)</span> 字节数组 <span class="math-inline">\(+\)</span> 一个稳定的号; 名字只活在目录项里, 属性在 inode/FCB 里. (§48)</li>
+<li>打开走路径, 每层两件套 (inode + 数据), 冷缓存 <span class="math-inline">\(2L+1\)</span> 次读; fd 是进程表下标, 指向 OFT 表项, <code>fork</code>/<code>dup</code> 共享、两次 <code>open</code> 独立. (§49)</li>
+<li>名字可以多重: 硬链接同 inode、<code>nlink</code> 归零才删; 符号链接存路径、要重解析、会悬空. (§50)</li>
+<li>盘上五块地: superblock / inode 位图 / 数据位图 / inode 表 / 数据区; 一块位图管 <span class="math-inline">\(8B\)</span> 个对象 <span class="math-inline">\(=128\)</span> MiB. (§51)</li>
+<li>第 <span class="math-inline">\(k\)</span> 块在哪有五种记法: 连续 / 链式 / FAT / 多级索引 / 区段; 多级给常数上界, FAT 给连续表项. (§52)</li>
+<li>一次分配的写 5 次 I/O, <code>create</code> 6 次, 删中间块 3 写 0 读. (§53)</li>
+<li>多块更新不原子: 日志先写 log 再写最终位置, 重放 committed 未 completed; fsck 修结构不修内容. (§53)</li>
+<li>全课一条链: 内核怎么管住用户程序 → 进程 → 调度 → 线程 → 锁 → 死锁 → 地址 → 分页 → 换页 → 文件; 每题先写口径, 再套公式. (§54–§57)</li>
+</ol>
+<h2>自测 10 题</h2>
+<ol>
+<li>1 GiB 盘、4 KiB 块: 逻辑块多少个? 7200 RPM 的平均旋转延迟是多少?
+答 (§48): <span class="math-inline">\(2^{30}/2^{12}=262\,144\)</span> 块; <span class="math-inline">\(30/7200=4.17\)</span> ms.
+为什么: 块数 <span class="math-inline">\(=\)</span> 容量 <span class="math-inline">\(\div\)</span> 块大小; 旋转延迟是<strong>半圈</strong>, 所以是 <span class="math-inline">\(30/R\)</span> 而不是 <span class="math-inline">\(60/R\)</span>.</li>
+<li>fd 3 与 fd 4 来自两次独立 <code>open</code>, fd 3 读 100 B 后 fd 4 的偏移是多少? 换成 <code>fork</code> 呢?
+答 (§49): 独立 <code>open</code> 时 fd 4 仍在 0; <code>fork</code> 共享表项, 父子都到 100.
+为什么: 偏移存 OFT 表项, 独立 <code>open</code> 得两个表项, <code>fork</code> 只复制 fd 表不复制表项.</li>
+<li>冷缓存打开 <code>/home/c3230a/overview.txt</code> 几次读? 目标还不存在时 <code>create</code> 全价几次?
+答 (§50, §53): <span class="math-inline">\(2\times3+1=7\)</span> 次; <span class="math-inline">\(2L+6=12\)</span> 次.
+为什么: 每层目录两件套, 目标只读 inode; <code>create</code> 时目标 inode 还不存在, 另加 6 次建文件.</li>
+<li><code>ln a b</code> 后删 <code>a</code>, <code>b</code> 还能读吗? <code>ln -s a c</code> 后删 <code>a</code>, <code>c</code> 呢? 空目录 <code>nlink</code> 是几?
+答 (§50): 硬链接可读 (<span class="math-inline">\(nlink\)</span> <span class="math-inline">\(2\to1\)</span>); 符号链接悬空报 <code>ENOENT</code>, 但 <code>lstat</code> 仍成功; 空目录是 2.
+为什么: 硬链接存号 (号还在), 符号链接存名 (名字没了); 目录的 2 来自 <code>.</code> 与父目录里那一项.</li>
+<li>1 TiB 卷、一块配一 inode: 元数据占多少块? 占多少比例?
+答 (§51): <span class="math-inline">\(1025D/16\,384\)</span> 块, 令 <span class="math-inline">\(D=T\)</span> 得 6.26%.
+为什么: inode 表 <span class="math-inline">\(D/16\)</span> 块, 两张位图各 <span class="math-inline">\(D/32\,768\)</span> 块, 通分相加.</li>
+<li>12 直接 + 一/二/三级间接, 4 KiB 块 4 B 指针: 最大文件多少块? 读第 2000 块几次?
+答 (§52): <span class="math-inline">\(1\,074\,791\,436\)</span> 块 ≈ 4.004 TiB; 第 2000 块在二级段, 3 次读.
+为什么: <span class="math-inline">\(P=1024\)</span>, 四段是 <span class="math-inline">\(12/1024/1024^2/1024^3\)</span>; 段界 11 / 1 035 / 1 049 611.</li>
+<li>64 GiB / 4 KiB / 32 位项: FAT 与数据位图各几块? 用 32:1 互查.
+答 (§52): <span class="math-inline">\(N=2^{24}\)</span> ⇒ FAT <span class="math-inline">\(16\,384\)</span> 块、位图 <span class="math-inline">\(512\)</span> 块; <span class="math-inline">\(16\,384=32\times512\)</span>.
+为什么: FAT 每块一项 4 B, 位图每块一位, 比值 <span class="math-inline">\(8e=32\)</span>, 与容量无关.</li>
+<li>200 块文件删第 99 块几次读写? 两项跨 FAT 块呢? 元数据不在内存呢?
+答 (§53): 3 写 0 读; 跨块 4 写 0 读; 不在内存再加 2 读.
+为什么: 写次数等于改了几个不同盘上块, 数据块只摘链不擦除; 在内存只省读.</li>
+<li>崩溃后哪些事务被重放? <code>committed</code> 与 <code>completed</code> 差在哪? fsck 修不了什么?
+答 (§53): 只重放 committed 但未 completed 的; completed 表示已写最终位置; fsck 修不了被覆盖的内容.
+为什么: WAL 保证 committed 的更新全在日志里, 且重放幂等; fsck 只有现存的 inode 与目录可看.</li>
+<li>2021 Q6 的 16 与 10 差 6 是哪三项? fast symlink 口径变成几?
+答 (§50): 链接 inode 1 + 目标串 1 + 重解析 <code>/usr/bin</code> 4; fast symlink 时 15.
+为什么: 符号链接走名字, 要多读一次「写着地址的文件」并从根重走目标路径; 硬链接走号, 一遍到底.</li>
+</ol>
+<p>两套卷的文件题只有这 8 行, 但每一行都能改数字重出; 会数这 8 行, 比背 15 段定义有用.
+10 题全对就算卷4 过关; 错 3 题以上, 回到对应节的「算一遍」重读, 不要从头再读一遍全章.</p>
+<hr />
+<h2>附录: 本卷覆盖表 (§ ← 旧条目 ← 源)</h2>
+<p>本卷 10 节, 覆盖旧条目 <strong>41</strong> 条 (D 26 + T 15).</p>
+<table>
+<thead>
+<tr>
+<th>§</th>
+<th>标题</th>
+<th>覆盖旧条目</th>
+<th>源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§48</td>
+<td>盘只会数块, 文件却要名字</td>
+<td>P08 D1–D3</td>
+<td><code>Lec14 A p.5, p.13, p.16; OSTEP 39 §39.1, §39.9; OSTEP 40 Fig 40.1</code></td>
+</tr>
+<tr>
+<td>§49</td>
+<td>从 open 到 read: 句柄、偏移与缓存</td>
+<td>P08 D4–D7</td>
+<td><code>Lec14 A p.15; Lec14 B p.16–17, p.19; OSTEP 39 §39.3–39.6, §39.10; OSTEP 40 §40.7</code></td>
+</tr>
+<tr>
+<td>§50</td>
+<td>名字怎么走, 名字怎么多重</td>
+<td>P08 D8–D13, P08 T10–T12</td>
+<td><code>Lec14 A p.13, p.17–21; OSTEP 39 §39.14–39.15; OSTEP 40 §40.4; PP01 §6(a)</code></td>
+</tr>
+<tr>
+<td>§51</td>
+<td>盘上的五块地: 布局、inode 与两张座位表</td>
+<td>P08 D14–D17, P08 D23–D24, P08 T7–T8</td>
+<td><code>Lec14 B p.5–8, p.13–15; OSTEP 40 §40.2–40.5; PS03 Q3</code></td>
+</tr>
+<tr>
+<td>§52</td>
+<td>第 k 块在哪: 五种记法与它们的代价</td>
+<td>P08 D18–D22, P08 T1–T2, P08 T13</td>
+<td><code>Lec14 B p.9–13; OSTEP 40 §40.3; PP01 §6(b)</code></td>
+</tr>
+<tr>
+<td>§53</td>
+<td>一次操作碰几个块, 改到一半掉电怎么办</td>
+<td>P08 D25–D26, P08 T3–T6, P08 T9, P08 T14–T15</td>
+<td><code>Lec14 B p.16–17, p.20–23; OSTEP 40 §40.6; PP02 §7; PP01 §6</code></td>
+</tr>
+<tr>
+<td>§54</td>
+<td>十三个环: 每一环在卷面上长什么样</td>
+<td>— (跨章)</td>
+<td><code>旧跨章稿 §9 (备份); PP01 附录; PP02 §8</code></td>
+</tr>
+<tr>
+<td>§55</td>
+<td>公式墙: 量级、位数链与必须带数字的结论</td>
+<td>— (跨章)</td>
+<td><code>旧跨章稿 §1–4, §6 (备份)</code></td>
+</tr>
+<tr>
+<td>§56</td>
+<td>十五对易混, 与三处必须自己写口径的地方</td>
+<td>— (跨章)</td>
+<td><code>旧跨章稿 §7, §10.1 (备份)</code></td>
+</tr>
+<tr>
+<td>§57</td>
+<td>考场交付: 六条模板、十二句英文、180 分钟</td>
+<td>— (跨章)</td>
+<td><code>旧跨章稿 §8 (备份); Lec14 考场手册 §4.2–4.3; Part08 题解 §3.1</code></td>
+</tr>
+</tbody>
+</table>
+
+</body></html>

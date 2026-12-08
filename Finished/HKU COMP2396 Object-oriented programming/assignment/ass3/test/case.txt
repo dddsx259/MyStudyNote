@@ -1,0 +1,61 @@
+Add Cocacola 1
+Added Cocacola for 1 can(s).
+Add Pepsi 3
+Added Pepsi for 3 can(s).
+Add Sprite 2
+Added Sprite for 2 can(s).
+Add Mirinda 2
+Added Mirinda for 2 can(s).
+Insert 10
+Inserted a $10 coin. $10 in total.
+Insert 1
+Inserted a $1 coin. $11 in total.
+Insert 2
+Inserted a $2 coin. $13 in total.
+Reject
+Rejected $10, $2, $1. $13 in total.
+Reject
+Rejected no coin!
+Check Pepsi
+Pepsi: Price = 5, Quantity = 3.
+Insert 5
+Inserted a $5 coin. $5 in total.
+Buy Pepsi
+Dropped Pepsi. Paid $5. No change.
+Insert 10
+Inserted a $10 coin. $10 in total.
+Insert 2
+Inserted a $2 coin. $12 in total.
+Insert 2
+Inserted a $2 coin. $14 in total.
+Insert 2
+Inserted a $2 coin. $16 in total.
+Buy Pepsi
+Dropped Pepsi. Paid $16. Your change: $10, $1.
+Check Pepsi
+Pepsi: Price = 5, Quantity = 1.
+Insert 1
+Inserted a $1 coin. $1 in total.
+Insert 1
+Inserted a $1 coin. $2 in total.
+Buy Pepsi
+Not enough credit to buy Pepsi! Inserted $2 but needs $5.
+Insert 2
+Inserted a $2 coin. $4 in total.
+Buy Cocacola
+Dropped Cocacola. Paid $4. No change.
+Insert 2
+Inserted a $2 coin. $2 in total.
+Insert 2
+Inserted a $2 coin. $4 in total.
+Buy Cocacola
+Cocacola is out of stock!
+Insert 2
+Inserted a $2 coin. $6 in total.
+Buy Sprite
+Dropped Sprite. Paid $6. No change.
+Insert 10
+Inserted a $10 coin. $10 in total.
+Buy Mirinda
+Dropped Mirinda. Paid $10. Your change: $2, $1.
+Exit

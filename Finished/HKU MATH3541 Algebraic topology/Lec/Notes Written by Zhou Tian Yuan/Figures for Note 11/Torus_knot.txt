@@ -1,0 +1,7 @@
+manim -pqh Torus_knot.py Torus_knot
+manim -pqh Torus_knot.py Three_Two_Torus_knot_view_1
+manim -pqh Torus_knot.py Three_Two_Torus_knot_view_2
+manim -pqh Torus_knot.py Four_Three_Torus_knot_view_1
+manim -pqh Torus_knot.py Four_Three_Torus_knot_view_2
+manim -pqh Torus_knot.py Deformed_Q1_view_1
+manim -pqh Torus_knot.py Deformed_Q1_view_2

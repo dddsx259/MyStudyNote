@@ -1,0 +1,133 @@
+COMP3230B Programming Assignment 2
+Report: Jacobi multithreading benchmark
+
+Name: Dai Yuxuan
+Student Number: 3036292116
+Program: jacobi_cond_3036292116.c (mutex and condition variables)
+
+Platform
+  Computer: MacBook Air (model identifier Mac16,12)
+  CPU: Apple M4, 10 cores (4 performance + 6 efficiency)
+  Memory: 16 GB unified
+  OS: macOS
+  Compiler: Apple clang 21, command "clang -O3 -pthread -lm"
+  The assignment names workbench2 as the grading machine. This laptop has
+  more than 8 cores, so the timings below were collected here. Per-thread
+  CPU lines on macOS come from thread_info, because the headers have no
+  RUSAGE_THREAD. The Linux build of the same file uses
+  getrusage(RUSAGE_THREAD). Elapsed time does not depend on that branch.
+
+Method
+  "Elapsed time" is the wall-clock time of find_steady_state only. Writing
+  the .dat file happens after the timer stops. Each configuration was run
+  once, back to back, in a single session. A later repeat of sequential
+  600x600 printed 102.8 s against 97.1 s in the table, so that row is
+  stable at this magnitude and is not a single glitch. Every parallel run
+  of a grid used the same sweep count and the same final error as the
+  other runs of that grid, and as jacobi_seq where the sequential program
+  was run. diff against jacobi_seq was clean for the grids and thread
+  counts checked up through 400x400, including uneven splits and more
+  threads than interior rows.
+
+Sweep counts
+  200: 30628    400: 78451    600: 121197
+  800: 155611   1000: 182688
+
+Elapsed time (seconds)
+  threads   200      400      600      800      1000
+  seq       0.616    6.329    97.140   50.434   (not required)
+  1         0.814    6.799    99.170   51.276   93.845
+  2         0.533    3.865    52.624   29.318   54.318
+  3         0.462    2.913    36.754   22.897   43.489
+  4         0.468    2.720    28.335   20.386   44.454
+  6         0.603    3.301    21.625   24.121   47.211
+  8         0.744    2.995    20.823   21.233   42.901
+  10        0.900    3.482    20.287   23.828   43.578
+  12        0.899    3.369    19.936   24.116   42.766
+  16        1.201    4.011    18.775   24.186   44.688
+
+On 200, 400, and 800 the sequential loop costs about 0.51 ns per interior
+point, so wall time tracks (sweeps x points). From 200 to 400 the point
+count grows by 4 and the sweep count by 2.56, and the time grows by about
+10, from 0.616 s to 6.329 s. The 600 column breaks that rule: the same
+sequential loop costs 2.23 ns per point there, and 121197 sweeps take
+97.1 s, which is slower than the larger 800 grid at 50.4 s.
+
+The parallel program inserts one barrier in every sweep. Each worker
+updates its own rows and then sleeps. The master reduces the max
+difference, swaps the two grid pointers, and wakes the workers with
+continue or stop. That is a sleep and a wakeup per worker per sweep, and
+these runs do tens or hundreds of thousands of sweeps. Sequential
+200x200 records 126 involuntary context switches. Two workers on the same
+grid record 92213, and 16 workers record 696414, about 23 wakeups per
+sweep. System time moves with that count. At 200x200 and 16 threads the
+process spends 3.60 s in the kernel and 1.21 s in user mode, so the
+barrier is the program. The master thread's own user time on this grid
+stays near 0.01 s. It does not compute interior points. Workers block,
+and the kernel pays to wake them.
+
+On the small grid the barrier wins as soon as the threads pass a handful.
+Three threads are the best 200x200 result, 0.462 s, which is 1.33x the
+sequential 0.616 s. Four threads are already flat at 0.468 s. Six threads
+are slower than sequential, and 16 threads take 1.201 s, about twice the
+sequential run. A sweep of a 198 by 198 interior is too short to hide one
+wakeup per worker. Threads past the four performance cores also run on
+the efficiency cores, which do not pay back that wakeup on a grid this
+small. One worker is slower than sequential (0.814 s against 0.616 s)
+because the barrier is still there when it buys no parallel work.
+
+When the grid streams, four threads is the knee, in line with the four
+performance cores. Four threads turn 6.329 s into 2.720 s on 400x400
+(2.33x) and 50.43 s into 20.39 s on 800x800 (2.47x). One worker on
+1000x1000 takes 93.85 s. From three threads upward every count lands
+between 42.8 s and 47.2 s, about 2.2x, and 16 threads at 44.69 s are not
+faster than three threads at 43.49 s. User time does not flatten with the
+wall time. Sixteen threads on 1000x1000 burn 238 s of user time and 29 s
+of system time to finish in the same 45 s that three threads already
+achieved. The stencil loads four neighbors and stores one result for a
+single multiply, so once the fast cores are busy the sweep is limited by
+memory bandwidth. Extra threads then add scheduling, cache traffic, and
+kernel time on the efficiency cores.
+
+600x600 is a row-stride effect, measured in the same session and with the
+same binary. A separate 4000-iteration timing of this inner loop puts
+N=512 near 7.5 ns/point and N=700 near 2.3 ns/point, while N=768, 800,
+and 1000 fall back to 0.51 ns/point. The vertical neighbors are one row
+apart, a stride of N*8 bytes. For some N those lines land in the same
+cache sets, and each load waits. The running maximum is also a
+loop-carried dependence, so a wide vector loop cannot cover the miss.
+On that latency-bound grid, more workers still help because they miss
+together. Sixteen threads cut 97.1 s to 18.77 s (5.17x), and the time is
+still edging down at the right edge of the table. The 2.48 million
+involuntary switches at 16 threads are real, but they are hidden behind
+memory latency that the extra workers overlap. That is why 600 keeps
+scaling past four threads while 800 and 1000 do not.
+
+On this MacBook Air the useful thread count is therefore about four when
+the leading dimension streams (400, 800, 1000): that matches the
+performance cores, and further threads raise user time, system time, and
+context switches without cutting elapsed time. When the leading dimension
+conflicts, as at 600, threads into the teens still buy wall-clock time
+by supplying memory-level parallelism rather than more arithmetic units.
+The workbench2 server has a different cache and a different core layout,
+so the knee will move. The two quantities being traded off stay the same.
+One is the work inside a sweep, which follows the interior point count
+and jumps when the row stride is unlucky. The other is a barrier on
+every sweep,
+whose cost follows the thread count, across the 30 thousand to 180
+thousand sweeps this tolerance requires.
+
+
+GenAI disclosure
+  Model: Grok 4.7, used inside Cursor.
+  Prompt: "给我一份完整的, 可以直接提交的3230的PA2答案到那个文件夹".
+  What was adopted: the submitted source, jacobi_cond_3036292116.c.
+  That includes the contiguous row split, the mutex and the two condition
+  variables (workers signal the master when the sweep is done; the master
+  broadcasts continue or stop), the pointer swap and the max-diff
+  reduction on the master, and the getrusage(RUSAGE_THREAD) handoff,
+  with the macOS thread_info branch so the same file can be timed on this
+  laptop. I checked that code against jacobi_seq with diff and with
+  ThreadSanitizer before trusting it. The tables above were printed by
+  running that program on the machine named at the top. They were not
+  filled in by the model.

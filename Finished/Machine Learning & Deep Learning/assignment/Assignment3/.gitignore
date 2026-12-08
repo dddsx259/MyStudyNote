@@ -1,0 +1,12 @@
+.*/
+features/
+catboost_info/
+trained_models/
+logs/
+predictions/
+feature_cache/
+
+*.pkl
+*.npz
+
+best_xgb

@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//My Study Notes//HKU Final Exams 2026-2027 Sem1//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:HKU 2026-2027 Sem1 Final Exams
+X-WR-TIMEZONE:Asia/Hong_Kong
+BEGIN:VTIMEZONE
+TZID:Asia/Hong_Kong
+X-LIC-LOCATION:Asia/Hong_Kong
+BEGIN:STANDARD
+TZOFFSETFROM:+0800
+TZOFFSETTO:+0800
+TZNAME:HKT
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:hku-final-2026-MATH3603@mystudynotes
+DTSTAMP:20261016T031900Z
+DTSTART;TZID=Asia/Hong_Kong:20261208T183000
+DTEND;TZID=Asia/Hong_Kong:20261208T210000
+SUMMARY:MATH3603 Final — Probability theory
+LOCATION:Rm 8 / Rm 9 Library Ext.
+DESCRIPTION:Closed-book. Approved calculator permitted. Record calculator model on script. Prepared 16-10-2026 from HKU exam timetable (UID 3036292116).
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:hku-final-2026-COMP3230@mystudynotes
+DTSTAMP:20261016T031900Z
+DTSTART;TZID=Asia/Hong_Kong:20261209T093000
+DTEND;TZID=Asia/Hong_Kong:20261209T123000
+SUMMARY:COMP3230 Final — Principles of operating systems
+LOCATION:To be confirmed
+DESCRIPTION:Open-book: any printed/written materials allowed. Approved calculator permitted. Venue TBC — recheck exam.hku.hk before exam week. Prepared 16-10-2026 from HKU exam timetable (UID 3036292116).
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:hku-final-2026-MATH2241@mystudynotes
+DTSTAMP:20261016T031900Z
+DTSTART;TZID=Asia/Hong_Kong:20261212T183000
+DTEND;TZID=Asia/Hong_Kong:20261212T210000
+SUMMARY:MATH2241 Final — Introduction to mathematical analysis
+LOCATION:Rm 201 / Rm 256 Main Bldg.
+DESCRIPTION:Closed-book (default). Calculator not listed as permitted for this paper. Prepared 16-10-2026 from HKU exam timetable (UID 3036292116).
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:hku-final-2026-MATH3900@mystudynotes
+DTSTAMP:20261016T031900Z
+DTSTART;TZID=Asia/Hong_Kong:20261216T093000
+DTEND;TZID=Asia/Hong_Kong:20261216T120000
+SUMMARY:MATH3900 Final — Optimization for AI and data analytics
+LOCATION:Rm 2 / Rm 3 Library Ext.
+DESCRIPTION:Closed-book + ONE A4 sheet notes both sides. Approved calculator permitted. Record calculator model on script. Prepared 16-10-2026 from HKU exam timetable (UID 3036292116).
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

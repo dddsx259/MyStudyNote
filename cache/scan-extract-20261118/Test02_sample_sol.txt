@@ -1,0 +1,211 @@
+
+
+===== PAGE 1/8 =====
+MA TH 2241 INTRODUCTION TO MA THEMA TICAL ANAL YSIS
+F ALL SEMESTER 2026
+TEST 2 (SAMPLE) SOLUTION
+Family Name:
+Given Name:
+UID:
+Faculty:
+Instructions:
+(1) For Questions 2-5, show your steps or reasoning clearly to receive full credit. The
+clarity of presentation of your argument counts. So think carefully before you
+write. For Question 1, write your answers in the boxes provided.
+(2) No calculators are allowed.
+Ocial Use Only.
+1 2 3 4 Total
+
+===== PAGE 2/8 =====
+(1) For each of the following parts, choose the one best answer from options AH below.
+Wordings like is and are do not indicate the singularity /plurality of the number of
+correct choices.
+A. Only (I) is correct.
+B. Only (II) is correct.
+C. Only (III) is correct.
+D. Only (I) and (II) are correct.
+E. Only (I) and (III) are correct.
+F. Only (II) and (III) are correct.
+G. All are correct.
+H. None of the above.
+(a) Let A ⊂ R, let c be a cluster point of A, and let f : A → R. Which of the
+following statements are correct?
+(I) If limx→c f (x) =L, then for every sequence (xn) in A \ {c} such that xn
+converges to c, we have f (xn) converges to L.
+(II) If for every sequence (xn) in A \ {c} such that xn → c, the sequence
+f (xn) is convergent, then limx→c f (x) exists.
+(III) If there exists one sequence (xn) in A \ {c} such that xn → c and
+f (xn) → L, then limx→c f (x) =L.
+Answer: D
+(b) Which of the following statements are correct?
+(I) Every continuous function f : [0, 1] → R is uniformly continuous.
+(II) Every uniformly continuous function f : R → R is bounded.
+(III) Every Lipschitz continuous function f : [0, ∞) → R is uniformly contin-
+uous on A.
+Answer: E
+(c) Determine which of the following functions are dierentiable at 0.
+(I) Let f1 : [−1, 1] → R be dened by:
+f1(x) =
+(
+sin( 1
+x ) if x ̸= 0
+0 if x = 0
+(II) Let f2 : [−1, 1] → R be dened by:
+f2(x) =
+(
+x sin( 1
+x ) if x ̸= 0
+0 if x = 0
+(III) Let f3 : [−1, 1] → R be dened by:
+f3(x) =
+(
+x2 sin( 1
+x ) if x ̸= 0
+0 if x = 0
+(A correct option means that the corresponding function in that option is a
+valid choice.)
+Answer: C
+
+===== PAGE 3/8 =====
+(2) Let f (x) = (x − 1)(x − 2)(x − 3)(x − 4)(x − 5). Apply the bisection method
+starting with the interval [0, 7]. Which root will be located by the bisection
+method?
+f (x) = (x − 1)(x − 2)(x − 3)(x − 4)(x − 5).
+The roots of f are
+x = 1, 2, 3, 4, 5.
+We apply the bisection method starting with the interval [0, 7]. First,
+f (0) = (−1)(−2)(−3)(−4)(−5) < 0
+and
+f (7) = (6)(5)(4)(3)(2)> 0.
+Thus f (0)f (7) < 0, so the bisection method may be applied.
+The rst midpoint is
+m1 = 0 + 7
+2 = 3.5.
+Since
+f (3.5) > 0,
+we have
+f (0) < 0, f (3.5) > 0.
+Therefore, the next interval is
+[0, 3.5].
+The second midpoint is
+m2 = 0 + 3.5
+2 = 1.75.
+Since
+f (1.75) > 0,
+we have
+f (0) < 0, f (1.75) > 0.
+Therefore, the next interval is
+[0, 1.75].
+The third midpoint is
+m3 = 0 + 1.75
+2 = 0.875.
+Since
+f (0.875) < 0,
+we have
+f (0.875) < 0, f (1.75) > 0.
+Therefore, the next interval is
+[0.875, 1.75].
+
+===== PAGE 4/8 =====
+This interval contains only one root of f , namely x = 1. Hence the bisection
+method will converge to
+x = 1.
+Therefore, starting with the interval [0, 7], the bisection method locates the root
+1 .
+
+===== PAGE 5/8 =====
+(3) Clearly state the Maximum-Minimum theorem (Extreme Value Theorem) for
+continuous functions.
+Solution: Maximum-Minimum Theorem (Extreme V alue Theorem). Let
+f : [a, b] → R be continuous on the closed and bounded interval [a, b]. Then f
+attains both an absolute maximum and an absolute minimum on [a, b].
+(Or, Let f : [a, b] → R be continuous on the closed and bounded interval [a, b].
+Then there exist points c, d∈ [a, b] such that
+f (c) ≤ f (x) ≤ f (d)
+)
+
+===== PAGE 6/8 =====
+(4) Let f : [0, 1] → R be dierentiable. Suppose that f (0) = f (1) = 2026. If
+f ′(0) < 0 and f ′(1) < 0, show that there exist two distinct points c1, c2 in
+(0, 1) such that f ′(c1) =f ′(c2) = 0.
+Solution: Since f ′(0) < 0, we have
+f ′(0) = lim
+x→0+
+f (x) − f (0)
+x < 0.
+Hence, there exists δ >0 such that for 0 < x < δ,
+f (x) − f (0)
+x < 0.
+Since x >0, it follows that
+f (x) < f(0) = 2026.
+Thus there exists a ∈ (0, 1) such that
+f (a) < 2026.
+Similarly, since f ′(1) < 0, we have
+f ′(1) = lim
+x→1−
+f (x) − f (1)
+x − 1 < 0.
+Hence, there exists δ >0 such that for any x satisfying 1 − δ < x <1
+f (x) − f (1)
+x − 1 < 0.
+Since x − 1 < 0, it follows that
+f (x) > f(1) = 2026.
+Thus there exists b ∈ (0, 1) such that
+f (b) > 2026.
+Since f is continuous on [0, 1], by the Maximum-Minimum Theorem, f attains
+an absolute minimum and an absolute maximum on [0, 1].
+Since
+f (a) < 2026 =f (0) =f (1),
+the absolute minimum cannot occur at 0 or 1. Therefore, it occurs at some point
+c1 ∈ (0, 1). Since c1 is an interior point,
+f ′(c1) = 0.
+Similarly, since
+f (b) > 2026 =f (0) =f (1),
+the absolute maximum cannot occur at 0 or 1. Therefore, it occurs at some point
+c2 ∈ (0, 1). Since c2 is an interior point,
+f ′(c2) = 0.
+Finally, c1 ̸= c2, since
+f (c1) < 2026 and f (c2) > 2026.
+
+===== PAGE 7/8 =====
+Hence there exist two distinct points c1, c2 ∈ (0, 1) such that
+f ′(c1) =f ′(c2) = 0.
+
+===== PAGE 8/8 =====
+(5) Let f : [0, ∞) → R be a continuous function. Suppose that limx→∞ f exists.
+Prove that f is uniformly continuous. Explain your answer.
+Solution: Let f : [0, ∞) → R be continuous, and suppose that
+lim
+x→∞
+f (x) =L
+exists.
+We prove that f is uniformly continuous on [0, ∞).
+Let ε > 0. Since f (x) → L as x → ∞, there exists A > 0 such that for all
+x ≥ A,
+|f (x) − L| < ε
+2 .
+Hence, if x, y≥ A, then
+|f (x) − f (y)| ≤ |f (x) − L| + |f (y) − L| < ε
+2 + ε
+2 = ε.
+Now consider the closed and bounded interval [0, A+ 1]. Since f is continuous
+on [0, A+ 1], it is uniformly continuous there. Therefore, there exists δ0 > 0
+such that whenever x, y∈ [0, A+ 1]and
+|x − y| < δ0,
+we have
+|f (x) − f (y)| < ε.
+Let
+δ = min{δ0, 1}.
+Take any x, y∈ [0, ∞) with
+|x − y| < δ.
+There are two cases.
+Case 1: x, y≥ A.
+Then, by the choice of A,
+|f (x) − f (y)| < ε.
+Case 2: At least one of x, yis less than A.
+Without loss of generality, suppose x < A. Since |x − y| < δ≤ 1, we have
+y < x+ 1< A+ 1.
+Also x ≥ 0, so x, y∈ [0, A+ 1]. Therefore, by the uniform continuity of f on
+[0, A+ 1],
+|f (x) − f (y)| < ε.
+Combining Cases 1 and 2, we obtain that f is uniformly continuous on [0, ∞).

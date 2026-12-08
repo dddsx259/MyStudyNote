@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>卷2 线程、原子性与死锁</title>
+<style>
+@page { size: A4; }
+html { -webkit-print-color-adjust: exact; }
+body { font-family: "PingFang SC","Songti SC","Times New Roman",serif; font-size: 10.4pt; line-height: 1.55; color:#111; margin:0; }
+h1 { font-size: 17pt; line-height:1.3; margin: 0 0 12pt; padding-bottom: 6pt; border-bottom: 1.2pt solid #333; }
+h2 { font-size: 13.5pt; line-height:1.35; margin: 15pt 0 7pt; padding: 3pt 0 3pt 6pt; border-left: 4pt solid #444; background:#f3f3f3; break-after: avoid; }
+h3 { font-size: 11.4pt; margin: 11pt 0 4pt; color:#111; break-after: avoid; }
+h4 { font-size: 10.6pt; margin: 8pt 0 3pt; break-after: avoid; }
+p { margin: 2.6pt 0; text-align: left; orphans: 2; widows: 2; }
+ul, ol { margin: 2.6pt 0 2.6pt 0; padding-left: 1.35em; }
+li { margin: 1.2pt 0; }
+li > ul, li > ol { margin: 1pt 0; }
+table { width: 100%; border-collapse: collapse; margin: 5pt 0; font-size: 8.5pt; line-height: 1.34; }
+th, td { border: 0.5pt solid #8a8a8a; padding: 2.2pt 2.8pt; vertical-align: top; text-align: left; }
+th { background: #e9e9e9; font-weight: 600; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+td, th { word-break: break-word; overflow-wrap: anywhere; }
+pre { background:#f6f6f6; border:0.5pt solid #d0d0d0; padding: 4pt 5pt; font-size: 8.1pt; line-height:1.34; white-space: pre-wrap; word-break: break-word; break-inside: avoid; margin: 4pt 0; }
+code { font-family: "SF Mono","Menlo",monospace; font-size: 8.7pt; background:#f2f2f2; padding: 0 1.2pt; border-radius: 1pt; }
+pre code { background: none; padding: 0; font-size: 8.1pt; }
+blockquote { margin: 4pt 0; padding: 2.5pt 7pt; border-left: 2.5pt solid #b5b5b5; background:#fafafa; color:#2b2b2b; }
+blockquote p { margin: 1.2pt 0; }
+hr { border: none; border-top: 0.5pt solid #c8c8c8; margin: 7pt 0; }
+a { color: #143d7a; text-decoration: none; }
+.math-display { text-align: center; margin: 4pt 0; }
+.math-inline { white-space: nowrap; }
+strong { font-weight: 600; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']], processEscapes: true },
+  svg: { fontCache: 'local' },
+  options: { enableMenu: false },
+  startup: { pageReady: () => MathJax.startup.defaultPageReady().then(() => { window.__MATH_READY__ = true; }) }
+};
+</script>
+<script src="tex-svg.js"></script>
+</head><body>
+<h1>卷2 线程、原子性与死锁</h1>
+<blockquote>
+<p>生成: final-review 叙事版 | 课程: COMP3230 | 单元: 卷2 (§17–§29) | 源: 旧 Part03+Part04 知识点 (备份于 cache/) / PP01 §1(2)(7) §3 / PP02 §2 §5 / Final Lec07–Lec09 + Guest02 考场手册
+最后更新: 2026-12-07
+读法: 顺读, 不要跳; 每节末尾「考场落点」一行是考场抄写位; 完整例题见同主题「题解」的 A{k}.
+考试: 2026-12-09 (三) 09:30–12:30, 3 h, open-book, 7 题 100 分.</p>
+</blockquote>
+<h2>这一卷在主线上的位置</h2>
+<ol>
+<li>卷1 把进程讲成「一套地址空间 + 一条执行流」, 并且把这条流在 CPU 上换进换出.</li>
+<li>但真实程序常常要同时等网络、算数据、画界面, 一条流不够用 —— 本卷上半段 (§17–§23) 先把执行流拆成线程, 立刻发现它们共享内存所以便宜、也因为共享内存所以会坏, 于是用锁、条件变量、信号量把「不能同时」和「必须先后」两种约束编码进代码.</li>
+<li>下半段 (§24–§29) 处理这套工具的两种反噬: 用得不小心会全体卡死 (死锁), 用得不对会偶发崩溃 (数据竞争).</li>
+<li>交给卷3 的是一句结论: 线程共享的是同一张页表, 而地址翻译本身还没解释.</li>
+</ol>
+<h2>本卷地图</h2>
+<p><pre><code class="language-text"> §17 线程是什么 ──▶ §18 怎么造/怎么等 (假并行)
+                          │
+                          ▼
+ §19 竞态 → 临界区 → 锁 → 三要求
+                          │
+                          ▼
+ §20 锁的五种造法: 关中断 / TAS / 票据 / 自旋 / mutex
+                          │
+                          ▼
+ §21 等一个条件: CV (不记历史) · 信号量 (记计数)
+                          │
+                          ▼
+ §22 有界缓冲 (CV / 信号量 / 批量 k) + 顺序同步 ──▶ §23 读者-写者 · 哲学家 · 屏障 · 粒度
+                          │
+                          ▼
+ §24 死锁长什么样 ──▶ §25 四条件 + 预防 ──▶ §26 避免 (银行家) ──▶ §27 检测恢复
+                          │
+                          ▼
+ §28 原子性违反 / 顺序违反 ──▶ §29 数据竞争: MRP · 两阶段 · 有害/良性
+
+ 题族:  §17–18 → Q1 判断;  §19–23 → 2023 Q2 (10) + Q5 (10) + 2021 Q3 (16);
+        §24–27 → 2023 Q6 (20) + 2021 Q1(6);  §28–29 → T/F 与一句简答
+</code></pre></p>
+<h2>时间预算 (精读值; 8 小时略读版见 <code>01</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>节</th>
+<th>主题</th>
+<th>分钟</th>
+<th>读完自检</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§17</td>
+<td>线程私有/共享 + TCB</td>
+<td>10</td>
+<td>闭眼说出私有四件与共享五项</td>
+</tr>
+<tr>
+<td>§18</td>
+<td>create/join/假并行</td>
+<td>10</td>
+<td>说出 create–join–create–join 为什么串行</td>
+</tr>
+<tr>
+<td>§19</td>
+<td>竞态 → 临界区 → 三要求</td>
+<td>10</td>
+<td>用 20 种交错算出 10%</td>
+</tr>
+<tr>
+<td>§20</td>
+<td>关中断/TAS/票据/自旋/mutex</td>
+<td>14</td>
+<td>指着某个实现说它违反哪条要求</td>
+</tr>
+<tr>
+<td>§21</td>
+<td>CV 与信号量</td>
+<td>14</td>
+<td>说清「记不记历史」与「wait 放不放锁」</td>
+</tr>
+<tr>
+<td>§22</td>
+<td>有界缓冲两版 + 顺序同步 + 批量 k</td>
+<td>16</td>
+<td>默写两个谓词与 broadcast 的理由</td>
+</tr>
+<tr>
+<td>§23</td>
+<td>读者-写者/哲学家/屏障/粒度</td>
+<td>12</td>
+<td>说出写者为什么饿死</td>
+</tr>
+<tr>
+<td>§24</td>
+<td>死锁/饥饿/活锁 + 图</td>
+<td>10</td>
+<td>单实例与多实例的判据各一句</td>
+</tr>
+<tr>
+<td>§25</td>
+<td>四条件 + 四招预防</td>
+<td>14</td>
+<td>四招各破哪一条, 代价各一句</td>
+</tr>
+<tr>
+<td>§26</td>
+<td>银行家 (完整算例)</td>
+<td>16</td>
+<td>不看答案滚一遍 Work 表</td>
+</tr>
+<tr>
+<td>§27</td>
+<td>检测与恢复</td>
+<td>8</td>
+<td>说出检测与银行家只差哪个词</td>
+</tr>
+<tr>
+<td>§28</td>
+<td>原子性/顺序违反</td>
+<td>8</td>
+<td>各给一个反例代码</td>
+</tr>
+<tr>
+<td>§29</td>
+<td>数据竞争检测与分类</td>
+<td>10</td>
+<td>说出 MRP 与 τ 的权衡</td>
+</tr>
+<tr>
+<td>合计</td>
+<td>13 节</td>
+<td>152</td>
+<td>约 2.5 h, 是本课程并发部分的全部</td>
+</tr>
+</tbody>
+</table>
+<p>两遍过法的分配: 第一遍 60 min 只读 §19–§23 (竞态、锁、CV、有界缓冲), 每节读完盖住「机制」那一拍, 自己复述四个判据; 第二遍 70 min 读 §17–§18 与 §24–§29, 银行家那节必须动手滚一遍 <code>Work</code> 表, 只看不算等于没读. 最后 20 min 只背四样: 有界缓冲的两个谓词、<span class="math-inline">\(empty+full=MAX\)</span>、四条件、安全序列的定义.</p>
+<p>考前 10 分钟不读正文, 只读每节末尾的「考场落点」行 —— 那 13 行是 13 个直接可抄的英文骨架.</p>
+<hr />
+<h2>章5 线程 (卷2)</h2>
+<p>读完这章你会知道: 一个进程为什么能同时做几件事, 每条线程私有的到底是哪四样东西, 以及一条线程从 create 到 join 会踩哪几个坑.</p>
+<h3>§17 线程是进程里的一条执行流</h3>
+<p><strong>承接</strong>: 上一卷把进程定义成「一套地址空间 + 一条执行流」, 并且只关心这条流什么时候上 CPU.</p>
+<p><strong>矛盾</strong>: 一个进程经常要同时等网络、算数据、画界面, 而开新进程有三笔代价.</p>
+<ul>
+<li><strong>数据穿内核</strong>: 开新进程做得到, 但每个进程一套地址空间, 换一份要处理的数据就得穿过内核.</li>
+<li><strong>共享变量</strong>: 共用同一个计数器更是没法直接写.</li>
+<li><strong>量级差</strong>: 建一条线程约 <span class="math-inline">\(0.15\)</span> ms, 建一个进程约 <span class="math-inline">\(1.2\)</span> ms.</li>
+<li><strong>叫法即取舍</strong>: 线程常被叫作轻量进程 (LWP) —— 便宜, 因为共享.</li>
+</ul>
+<p><strong>机制</strong>: 线程就是进程内部能自己往下跑的一条流, 判据只有一张「私有 vs 共享」表.</p>
+<ul>
+<li><strong>每条线程私有四件</strong>: 程序计数器 (PC)、私有寄存器组、用户栈 + 内核栈、线程控制块 (TCB); 外加信号掩码与线程局部存储.</li>
+<li><strong>同进程共享</strong>: 代码段、全局/静态变量、堆、打开文件与 fd 表、当前目录、信号处理函数表、页表 (即整个地址空间).</li>
+<li><strong>TCB</strong>: 内核给每条线程存的存档.</li>
+<li><strong>创建与切换</strong>: <code>create</code> 时分配栈与 TCB, 切换时存 PC/寄存器/栈指针/状态字.</li>
+<li><strong>回收</strong>: <code>join</code> 后回收; detached 线程结束自动回收; 既不 join 也不 detach, TCB 与栈就残留成僵尸线程.</li>
+<li><strong>页表</strong>: 「共享」里最容易被漏掉的一项是页表 —— 同进程所有线程看到同一个虚拟地址就落到同一物理页, 所以一条线程 <code>free</code> 掉的堆块, 另一条线程手里的指针立刻悬空, 而且没有任何内核检查会拦你.</li>
+<li><strong>并发 (concurrency) 与并行 (parallelism)</strong>: 前者是时间上重叠, 单核切换就够; 后者是同一刻真同时, 必须多核.</li>
+<li><strong>两个判据</strong>: 线程<strong>没有</strong>自己的地址空间; 同进程两线程 <code>getpid()</code> 返回同一个值 (同一 thread group), 要区分它们得用 <code>gettid()</code>.</li>
+<li><strong>一句话分工</strong>: 进程是<strong>资源分配与保护</strong>单位, 线程是<strong>调度与执行</strong>单位; 所以同进程两线程切换只换寄存器与栈指针, 不重装页表基址、不刷 TLB.</li>
+<li><strong>线程切换四步</strong>: 存旧 PC/寄存器/SP → 更新 TCB → 换栈 → 取新 PC/寄存器/SP; 进程切换在这四步之外还多一次「换页表基址 (+ 按需刷 TLB)」.</li>
+<li><strong>两份栈</strong>: 用户态用用户栈, 陷入内核时切到该线程的内核栈; 「栈私有」说的是两条栈都私有, 而它们也是每条线程占空间最大的一块.</li>
+<li><strong>三态</strong>: 线程同样有运行/就绪/阻塞三态, TCB 里存的就是这套状态加寄存器快照; 一条线程阻塞只影响它自己 (内核级), 整条进程的其它线程照跑.</li>
+<li><strong>三种实现模型</strong>:
+<ul>
+<li><strong>多对一与一对一</strong>: 多条用户线程映射到一个内核线程, 便宜但一阻塞全阻塞; 一对一则是 Linux 的做法.</li>
+<li><strong>多对多</strong>: 讲义未展开; 考场只要求说清前两种的差别.</li>
+</ul>
+</li>
+</ul>
+<p><strong>算一遍</strong>: 三个量级: 丢更新、建线程与建进程、默认栈的地址开销.</p>
+<ul>
+<li><strong>丢更新</strong>: 两线程各跑 <code>for (i=0;i&lt;1000;i++) x++;</code>, <code>x</code> 是全局量; 跑完 <code>x</code> 常是 1500 而不是 2000.
+<ul>
+<li><strong>但它不丢</strong>: 各自的 <code>i</code> 一定从 0 数到 999, 因为栈私有.</li>
+</ul>
+</li>
+<li><strong>时延</strong>: 造 1000 条线程约 <span class="math-inline">\(1000\times0.15\text{ ms}=0.15\)</span> s, 造 1000 个进程约 <span class="math-inline">\(1.2\)</span> s, 差 <span class="math-inline">\(1.05\)</span> s.</li>
+<li><strong>空间</strong>: 每条线程默认栈 8 MiB 量级, 1000 条线程就要 <span class="math-inline">\(1000\times8\text{ MiB}=8\)</span> GiB 虚拟地址.
+<ul>
+<li><strong>边界</strong>: 64 位下只是占地址, 32 位下直接开不出来 —— 这是「线程比进程便宜」这句话的边界.</li>
+</ul>
+</li>
+</ul>
+<p><strong>取舍</strong>: 线程不免费, 两笔代价换一个便宜的切换.</p>
+<ul>
+<li><strong>没有隔离</strong>: 共享地址空间等于没有隔离, 一条线程的野指针能踩坏同进程所有线程.</li>
+<li><strong>迁移</strong>: 线程被迁移到另一个核时, 那个核的 TLB 可能是冷的.</li>
+<li><strong>二选一</strong>: 便宜与安全在同一个设计里只能二选一 —— 要隔离就退回进程, 要便宜就接受「一条线程崩、整个进程亡」.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>thread / TCB / shared address space / TLB</code> → 题族「线程私有 vs 共享」; 骨架 &quot;Threads of the same process share the address space, the heap and the fd table, but each has its own program counter, registers and stack.&quot;; 例题 <code>Part03 题解 A6</code>; 手查 <code>Final/Lec07 §2.1</code>.
+源: <code>Lec07 p.6–8; OSTEP Ch.26 §26.1</code> | 覆盖: P03 D1–D2, P03 T1</p>
+</blockquote>
+<p><strong>下一节</strong>: 私有四件只是名词, 要真造出一条线程并等它结束, 得看 <code>pthread_create</code> 与 <code>join</code> 的四个坑.</p>
+<h3>§18 造线程与等线程: 你以为的并行可能是假的</h3>
+<p><strong>承接</strong>: 上一节说线程是一条执行流, 但执行流从哪来、什么时候算完, 还没回答.</p>
+<p><strong>矛盾</strong>: 造出来了, 不等于跑起来了; 有两种典型错法.</p>
+<ul>
+<li><strong>创建即返回</strong>: <code>pthread_create</code> 叫完立刻返回, 新线程可能还在就绪队列.</li>
+<li><strong>进程先死</strong>: 主线程若直接 <code>return 0</code>, 整个进程就没了, 两条线程半路死掉.</li>
+<li><strong>假并行</strong>: 更隐蔽 —— 两条线程都造了, 写法却让它们一前一后跑, 你以为并行了, 其实没有.</li>
+</ul>
+<p><strong>机制</strong>: 四个接口加三个坑.</p>
+<ul>
+<li><strong>原型</strong>: <code>int pthread_create(pthread_t *tid, const pthread_attr_t *attr, void *(*fn)(void *), void *arg)</code>.</li>
+<li><strong>返回码</strong>: 成功返回 <code>0</code>, 失败返回<strong>错误码</strong> (<code>EAGAIN</code>/<code>ENOMEM</code>/<code>EINVAL</code>), 不返回 <span class="math-inline">\(-1\)</span>、不设 <code>errno</code> (与 <code>fork()</code> 相反).</li>
+<li><strong>三个坑</strong>: 多个参数要打包成 <code>struct</code>; 别在循环里传 <code>&amp;i</code> (所有线程可能都读到最后一个值); 参数必须活到线程读完它 (字符串字面量安全, 创建者的局部变量地址会悬空).</li>
+<li><strong><code>join(tid, &amp;ret)</code></strong>: 阻塞到 <code>tid</code> 结束并回收, <code>ret</code> 是<strong>指向 <code>void *</code> 的指针</strong> (要改写调用者变量, 所以二级), 不关心返回值传 <code>NULL</code>.</li>
+<li><strong>三条限制</strong>: 每个句柄只能 join 一次; 已 detach 的不能再 join; 线程函数不要 <code>return &amp;local;</code>.</li>
+<li><strong><code>pthread_exit</code></strong>: 只结束<strong>本条</strong>线程, 不关闭它开的 fd; detached 线程结束时系统自动收尸.</li>
+<li><strong>假并行的判据</strong>: <code>create(A); join(A); create(B); join(B)</code> 里 <code>join(A)</code> 挡住了一切, 两段区间不重叠; 只有先全 create 再全 join 才可能重叠.</li>
+<li><strong>用户级 vs 内核级</strong>: 用户级 —— 用户库排程不陷内核, 但一条线程做阻塞系统调用会拖死全进程, 也不能用多核; 内核级 —— 两条都行, 代价是切换要进内核.</li>
+<li><strong>Linux 的 pthread</strong>: 是轻量进程 (LWP), 用 <code>clone(CLONE_VM|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD)</code> 造, 调度器不区分线程与进程.</li>
+<li><strong>detached 的用法</strong>: 不需要结果、也不关心何时结束的线程 (例如后台心跳) 用 <code>pthread_detach</code>, 结束时系统自己收尸; 一旦 detach 就再也不能 join, 强行 join 是未定义行为.</li>
+<li><strong>create 之后检查返回码</strong>: <code>if (rc != 0)</code> 而不是 <code>if (rc == -1)</code>, 因为 pthread 系列返回的是错误码本身.
+<ul>
+<li><strong>主线程收尾</strong>: 最后既可以逐个 join, 也可以自己 <code>pthread_exit</code>, 但<strong>不能</strong>直接 <code>return 0</code>.</li>
+</ul>
+</li>
+</ul>
+<p>骨架长这样, 三行里有两个考点 (先全 create、按元素传参):</p>
+<p><pre><code class="language-c">pthread_t t[N]; struct arg a[N];
+for (i = 0; i &lt; N; i++) pthread_create(&amp;t[i], NULL, worker, &amp;a[i]);  /* 先都 create */
+for (i = 0; i &lt; N; i++) pthread_join(t[i], NULL);                    /* 再都 join  */
+</code></pre></p>
+<p><strong>算一遍</strong> (自拟): 三笔: 串行与并行、加锁前后、加速比上限.</p>
+<ul>
+<li><strong>串行与并行</strong>: 两条线程分别要 <span class="math-inline">\(t_A=2\)</span> s、<span class="math-inline">\(t_B=3\)</span> s, <code>create–join–create–join</code> 总时间 <span class="math-inline">\(2+3=5\)</span> s; 先全 create 再全 join, 单核仍是 5 s, 双核才降到 <span class="math-inline">\(\max(2,3)=3\)</span> s.</li>
+<li><strong>加锁前后</strong>: 两线程各把 <code>x</code> 从 10 加一次, 加锁后终值必为 12 (只剩「整段 A 先」「整段 B 先」两种顺序), 不加锁可以停在 11.</li>
+<li><strong>上限公式</strong>: 可并行比例 <span class="math-inline">\(p\)</span>、<span class="math-inline">\(n\)</span> 核时加速比不超过 <span class="math-inline">\(1/((1-p)+p/n)\)</span>, 代入 <span class="math-inline">\(p=0.9,n=4\)</span> 得 <span class="math-inline">\(3.08\)</span> —— 四条线程永远换不来四倍速度.</li>
+</ul>
+<p><strong>取舍</strong>: 默认写法有边界, 还要顺手查参数生命周期.</p>
+<ul>
+<li><strong>默认写法</strong>: 「先都 create 再都 join」是默认写法.</li>
+<li><strong>必须串行</strong>: 但当 B 依赖 A 的输出时串行是<strong>必须</strong>的.</li>
+<li><strong>单核</strong>: 单核上重叠只在等 I/O 时有用, 纯 CPU 任务总时间不变.</li>
+<li><strong>参数生命周期</strong>: 传 <code>&amp;i</code> 这种「一个地址给所有线程」的写法, 在考试里几乎每次都算错.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>pthread_create / join / false parallelism</code> → 题族「这段真的并行了吗」; 骨架 &quot;Create all threads first and join them afterwards; a create-join-create-join sequence serialises the two phases.&quot;; 例题 <code>Part03 题解 A6</code>; 手查 <code>Final/Lec07 §2.3</code>.
+源: <code>Lec07 p.10–16; OSTEP Ch.27 §27.1–27.2</code> | 覆盖: P03 D3–D5, P03 T2–T3</p>
+</blockquote>
+<p><strong>下一节</strong>: 线程真同时跑了, 两条线程改同一个数就开始丢更新. 加锁为什么能把 20 种交错压成 2 种, 是下一节的全部内容.</p>
+<hr />
+<h2>章6 互斥、条件同步与经典问题 (卷2)</h2>
+<p>读完这章你会知道: 共享内存为什么会坏, 「坏」可以用哪三条要求度量, 锁从硬件指令到 OS 原语有哪五代, 以及「等一个条件」为什么必须区分记不记历史.</p>
+<h3>§19 竞态、临界区与锁: 三条要求就是判卷标准</h3>
+<p><strong>承接</strong>: 上一节末尾发现加锁能救丢更新, 但没说清锁到底锁住了什么.</p>
+<p><strong>矛盾</strong>: <code>x++</code> 在你眼里一句, 在 x86 上是三条指令: <code>mov</code> 读、<code>add</code> 改、<code>mov</code> 写.</p>
+<ul>
+<li><strong>交错数</strong>: 两线程各三条、各自保序, 交错共 <span class="math-inline">\(\binom{3+3}{3}=20\)</span> 种, 只有两种得 12.</li>
+<li><strong>竞态</strong>: 结果取决于调度, 这叫竞态; 「小心点写」不是解法.</li>
+</ul>
+<p><strong>机制</strong>: 三必要条件加三层工具.</p>
+<ul>
+<li><strong>三条同时成立才是竞态</strong>: ①两条以上执行流; ②并发访问同一<strong>共享可变</strong>对象且至少一个写; ③访问次序缺乏同步约束; 反推三条消除路 —— 不共享 / 不并发 / 加同步.</li>
+<li><strong>临界区 (critical section)</strong>: 圈住「访问共享数据的那整段代码」, 读也要圈; 进区 <code>lock</code>, 出区 <code>unlock</code>.</li>
+<li><strong>锁 (lock)</strong>: 只有 free/held 两态, 只保证互斥, <strong>不保证顺序也不保证公平</strong>, 且有 owner (必须由加锁者解锁).</li>
+<li><strong>三条要求</strong>: 互斥 (同一时刻至多一人在区内) / 前进 (没人持锁且有人想进, 就必须有人能进) / 有界等待 (被插队次数有上界); 三者合起来才是「好方案」.</li>
+<li><strong>前进不等于公平</strong>: 前进只管「不浪费机会」, 有界等待才排除饥饿; 所以「自旋锁满足三要求」是错的 (它只满足前两条), 「mutex 保证 FIFO」也是错的.</li>
+<li><strong>单核同样需要锁</strong>: 抢占式调度能在指令之间插进另一条线程, 锁不是为了并行, 是为了正确性; 这也是 2021 Q1(2) 里唯一那条正确陈述的立足点.</li>
+<li><strong>保护对象</strong>: 锁保护的是<strong>访问共享数据的那段代码</strong>, 不是变量本身; 边界画小 (漏一行读) 仍竞态, 画大则串行过久.</li>
+<li><strong>同一把锁</strong>: 同一个不变量涉及的两个变量 (<code>processed</code> 与 <code>remaining</code>) 必须由同一把锁覆盖, 拆开就等着丢一致性.</li>
+<li><strong>原子指令的边界</strong>: 只保证<strong>单条</strong>操作不可分, 而临界区可以含任意多条指令 —— 所以「有原子指令就够了」是错的, 原子指令只是造锁的材料.</li>
+<li><strong><code>volatile</code> 不给原子性</strong>: 它只约束编译器别把读写优化掉, 管不了 CPU 与其它核之间的交错.</li>
+<li><strong>无 data race 不等于无竞态</strong>: 先查后用 (TOCTOU) 可以完全没有数据竞争, 仍然是逻辑竞态.</li>
+<li><strong>交错数的一般式</strong>: 两线程各 <span class="math-inline">\(m,n\)</span> 条指令且各自保序时, 交错数 <span class="math-inline">\(\binom{m+n}{m}\)</span>; 线程数与指令数稍大就爆炸到无法穷举 —— 「我测了一万次都没错」不是正确性证据.</li>
+</ul>
+<p><strong>算一遍</strong>: 三笔: 交错的胜率、一万次加法的丢更新率、锁边界的反例.</p>
+<ul>
+<li><strong>胜率</strong>: <code>x=10</code>, 线程 A、线程 B 各 <code>x++</code> 一次, 20 种交错里 18 种得 11, 2 种得 12, 均匀随机下正确率 <span class="math-inline">\(2/20=10\%\)</span>.</li>
+<li><strong>坏交错</strong>: A 读到 10 → 被切走 → B 全程写完 11 → A 用寄存器里的 10 加 1 写 11, 丢了一次更新.</li>
+<li><strong>一直错的量级</strong>: 初值 0, 两条线程各加 <span class="math-inline">\(10^7\)</span> 次, 终值落在 <span class="math-inline">\([N,2N]\)</span> 之间, 实测约 <span class="math-inline">\(1.93\times10^7\)</span> 而不是 <span class="math-inline">\(2\times10^7\)</span> —— 丢了大约 3.5%, 而且每次跑的百分比都不一样.</li>
+<li><strong>边界反例</strong>: 只把 <code>store</code> 圈进锁、把 <code>read</code> 留在锁外, 20 种交错里仍有一种得 11 —— 「加了锁」不等于「对」, 要问的是「加锁的那一段是否包含读—改—写的全部三步」.</li>
+</ul>
+<p><strong>取舍</strong>: 三处权衡: 临界区长度、锁的成本、答题的着力点.</p>
+<ul>
+<li><strong>长度</strong>: 临界区越短越好 (它把程序串行化), 但太短会漏行, 太长会吃掉并发度.</li>
+<li><strong>成本</strong>: 每次 <code>lock/unlock</code> 都要付一条原子指令 (争用时还要进内核), 所以宁可把不共享的计算搬到锁外, 也不要把锁的范围放大.</li>
+<li><strong>答题</strong>: 判卷时更值钱的能力是指着某个实现说它违反了哪一条要求, 而不是背定义.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>race condition / critical section / mutual exclusion / progress / bounded waiting</code> → 题族「某实现违反哪条」; 骨架 &quot;A correct solution must satisfy mutual exclusion, progress and bounded waiting.&quot;; 例题 <code>Part03 题解 P1, A5</code>; 手查 <code>Final/Lec08 §2.1</code>.
+源: <code>Lec07 p.18–22; Lec08 p.5–6; OSTEP Ch.26 §26.4, Ch.28 §28.4</code> | 覆盖: P03 D6–D9</p>
+</blockquote>
+<p><strong>下一节</strong>: 三要求是尺子, 可尺子造不出锁. 普通变量编不出锁, 得先向 CPU 要一条原子指令.</p>
+<h3>§20 从关中断到 mutex: 锁的五代造法</h3>
+<p><strong>承接</strong>: 上一节要一把锁, 而「用一个 flag 表示有人在区内」的朴素写法会两个人同时读到 0 双双进入.</p>
+<p><strong>矛盾</strong>: 缺的是「读旧值 + 写新值」不可分割的一步.</p>
+<ul>
+<li><strong>硬件能给这一步</strong>: 单核还能靠关中断绕过去.</li>
+<li><strong>但都不够</strong>: 自旋烧 CPU, 关中断只管一核, 于是还得请 OS 出面.</li>
+</ul>
+<p><strong>机制</strong>: 五代工具, 每一代修上一代的某个毛病.</p>
+<ul>
+<li><strong>关中断</strong>: <code>disable_interrupts(); …临界区…; enable_interrupts();</code> 切换只可能由中断触发, 关了没人能插进来; 但屏蔽位是<strong>每核私有</strong>的寄存器, 它解决抢占、不解决并行.</li>
+<li><strong>TAS (test-and-set)</strong>: <code>while (TAS(&amp;flag,1)==1);</code> 作 lock, <code>flag=0;</code> 作 unlock.
+<ul>
+<li><strong>为什么互斥</strong>: 能通过循环的那次 TAS 一定「看到 0 并置 1」, 两步在同一个原子步里, 所以互斥成立.</li>
+<li><strong>CAS/FAA 同理</strong>: C 里的伪代码只是语义说明, 真写成普通函数绝不原子; CAS 还多一层用处: <code>while (!CAS(&amp;flag,0,1));</code> 让「比较」与「交换」一起原子完成.</li>
+</ul>
+</li>
+<li><strong>互斥的反证</strong>: 假设两条线程同时在区内, 则两次通过循环的 TAS 都必须「看到 0」, 但第一次通过时已把 1 写进去了, 第二次只能看到 1, 矛盾; 这个证明只给互斥, 不给公平.</li>
+<li><strong>票据锁 (ticket lock)</strong>: 领号 <code>FAA(&amp;ticket)</code>, 等 <code>while (turn != myturn);</code>, 放 <code>turn++</code>; 号唯一且单调, 每人最多等「号差」个临界区, 于是<strong>有界等待</strong>.</li>
+<li><strong>自旋锁 (spin lock)</strong>: 一直 running、一直烧 CPU 的忙等; 单核 <span class="math-inline">\(N\)</span> 条线程抢锁时, 持锁者被切走后其余 <span class="math-inline">\(N-1\)</span> 条可能各白烧一个时间片.
+<ul>
+<li><strong>改进</strong>: <code>yield()</code> (回就绪队列, 不睡) 与 <code>park/unpark</code> (真睡, 由 <code>unpark(tid)</code> 点名叫醒; <code>setpark()</code> 要放在入队之后、放 guard 之前, 堵住「刚要睡、唤醒先到」的窗口).</li>
+</ul>
+</li>
+<li><strong>mutex</strong>: 拿不到就让内核把你挂起, 解锁时叫醒一个; 有 owner (必须由加锁者解锁), 默认不排 FIFO (解锁只是让等待者重新竞争).
+<ul>
+<li><strong>两个经典错误</strong>: 锁没初始化 (<code>PTHREAD_MUTEX_INITIALIZER</code> 或 <code>pthread_mutex_init</code> 必须二选一)、不检查返回值.</li>
+</ul>
+</li>
+<li><strong>自旋还是阻塞</strong>: 预期等待比一次「睡眠 + 唤醒」便宜就自旋, 否则阻塞; 临界区只有几条指令、核数又多时后者常常输.
+<ul>
+<li><strong>二值信号量冒充 mutex 时</strong>: 要注意它<strong>没有 owner</strong>, 任何线程都能 <code>post</code>, 多 <code>post</code> 一次就有两条同时进.</li>
+</ul>
+</li>
+<li>下面这张表把四种实现对着三条要求排开, 考场上直接照抄:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实现</th>
+<th>互斥</th>
+<th>前进</th>
+<th>有界等待</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>关中断 (单核)</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓ (无人能插)</td>
+</tr>
+<tr>
+<td>TAS 自旋</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗ (存在永远抢不到的调度)</td>
+</tr>
+<tr>
+<td>票据锁</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓ (最多等「号差」个临界区)</td>
+</tr>
+<tr>
+<td>mutex</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗ (解锁只是重新竞争)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>park/unpark</code> 版的释放还有一手</strong>: 队非空时直接把锁<strong>移交</strong>队首 (<code>handoff</code>), 不清 <code>flag</code>, 这样被叫醒的人不必再抢一次, 也顺手消掉了饥饿.</li>
+</ul>
+<p><strong>算一遍</strong>: 三笔: 自旋烧掉的片、票据的号差、退让之后的残余浪费.</p>
+<ul>
+<li><strong>自旋的浪费</strong>: 单核 4 条线程、时间片 <span class="math-inline">\(q=1\)</span> ms, 争一把自旋锁; 持锁者被时钟中断切走, 剩下 3 条各烧满一个片, 白烧 <span class="math-inline">\((N-1)q=3\)</span> ms; 换成 mutex, 这 3 条在队列里睡, 片全给有用线程.</li>
+<li><strong>票据锁</strong>: 三人取号 0/1/2, A 走 <code>turn</code> 变 1, B 走变 2, 每人最多等自己的号差个临界区.</li>
+<li><strong>yield 版</strong>: 只把浪费变小、没消掉 —— 100 条线程争锁, 持锁者被抢占后其余 99 条各来一轮 <code>lock → yield</code>, 于是 99 次切换, 仍然没人做成事, 而且不防饥饿.
+<ul>
+<li><strong>结论</strong>: 所以它只是过渡方案, 最终答案还是「入队 + 睡 + 点名唤醒」.</li>
+</ul>
+</li>
+</ul>
+<p><strong>取舍</strong>: 三个判据: 何时自旋、关中断的边界、票据锁的残余问题.</p>
+<ul>
+<li><strong>自旋与阻塞</strong>: 临界区极短且核数多时, 自旋省掉一次睡眠/唤醒, 反而更快; 临界区里有 I/O 或时间片被拖长时, 阻塞是唯一选择.</li>
+<li><strong>关中断的边界</strong>: 只在内核的短临界区里用, 用户态无权关, 而且长关会把时钟中断一起挡掉, 计时与抢占都跟着失灵.</li>
+<li><strong>票据锁的残余</strong>: 解决了公平, 但仍在自旋, 也没防优先级反转.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>test-and-set / ticket lock / spin / block / per-core interrupt mask</code> → 题族「三要求逐条判」; 骨架 &quot;A test-and-set spin lock provides mutual exclusion and progress but not bounded waiting.&quot;; 例题 <code>Part03 题解 P1</code>; 手查 <code>Final/Lec08 §2.2</code>.
+源: <code>Lec08 p.7–13; OSTEP Ch.28 §28.5–28.14</code> | 覆盖: P03 D10–D14, P03 T4–T7</p>
+</blockquote>
+<p><strong>下一节</strong>: 锁能把「不能同时」编码进代码, 但消费者要等的是「有数据」. 这不是互斥, 是先后, 得换工具.</p>
+<h3>§21 等一个条件: CV 不记历史, 信号量记计数</h3>
+<p><strong>承接</strong>: 上一节的锁只有 free/held 两态, 表达不了「等 count &gt; 0」.</p>
+<p><strong>矛盾</strong>: 等一个条件, 自旋与睡眠都有代价.</p>
+<ul>
+<li><strong>自旋查 <code>count</code></strong>: 可以, 但烧 CPU.</li>
+<li><strong>想睡</strong>: 又怕「刚要睡, 数据刚好来了」的那一嗓子被错过.</li>
+<li><strong>丢失唤醒 (lost wakeup)</strong>: 这个窗口叫丢失唤醒, 产生的根源是「条件变量不记历史 + wait 不原子」.</li>
+</ul>
+<p><strong>机制</strong>: 两件工具, 差别只有两句话 —— 记不记历史, wait 放不放锁; 再加一张三行对照表.</p>
+<ul>
+<li><strong>条件变量 (CV)</strong>: <code>cond_wait(&amp;cv,&amp;m)</code> 三步<strong>原子</strong> —— 放开 <code>m</code>、把自己挂到 <code>cv</code> 队列并阻塞、被唤醒后<strong>重新拿到 <code>m</code> 才返回</strong>.
+<ul>
+<li><strong>前提</strong>: 所以调用前必须已持 <code>m</code>.</li>
+</ul>
+</li>
+<li><strong>Mesa 语义</strong>: <code>signal</code> 只把等待者从 CV 队列搬到「等锁」状态, 不交锁, 醒来时谓词可能已被别人改坏; 所以必须 <code>while (!pred) wait;</code>, 不能 <code>if</code>.</li>
+<li><strong>Hoare 语义</strong>: 它保证唤醒后条件成立; Pthreads 用的是 Mesa, 所以 <code>while</code> 永远不错, <code>if</code> 只在 Hoare 下碰巧对.</li>
+<li><strong>CV 不记历史</strong>: 无人在等时 <code>signal</code> 直接丢弃, 后来的 <code>wait</code> 仍阻塞; 必须另设<strong>状态变量</strong> (<code>done</code>/<code>flag</code>/<code>count</code>) 把「历史」记在普通变量里.</li>
+<li><strong>信号量 (semaphore)</strong>: 一个受保护的整数, <code>wait</code> 减 1 (可减到负, <span class="math-inline">\(|v|\)</span> = 等待线程数), <code>post</code> 加 1 并唤醒一个、<strong>永不阻塞</strong>.
+<ul>
+<li><strong>记计数与无 owner</strong>: 所以先 <code>post</code> 后 <code>wait</code> 也认账; <code>wait</code> 与 <code>post</code> 不必同一线程.</li>
+<li><strong>不放锁</strong>: <code>wait</code> <strong>不释放任何锁</strong>; 这三条正是 2023 Q2 里 (c)(e) 两小问的全部答案.</li>
+</ul>
+</li>
+<li><strong>二值信号量 (初值 1)</strong>: 可以当锁用, 至多一条线程进临界区, 但多 <code>post</code> 一次值变 2, 就有两条同时进.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>内部状态</th>
+<th>记历史?</th>
+<th>有 owner?</th>
+<th>wait 时放锁?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mutex</td>
+<td>held/free + 队列</td>
+<td>只记当前是否被持有</td>
+<td><strong>是</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>CV</td>
+<td>等待队列</td>
+<td><strong>不记</strong>, 空队列时 signal 直接丢</td>
+<td>否</td>
+<td><strong>是</strong> (原子放锁 + 睡)</td>
+</tr>
+<tr>
+<td>信号量</td>
+<td>整数 + 队列</td>
+<td><strong>记计数</strong>, 先 post 后 wait 也认</td>
+<td>否</td>
+<td><strong>否</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>有界缓冲预览</strong>: 一个 mutex 加两个 CV, 就能同时满足 ①访问互斥 ②永不超容量 ③永不取空 —— 因为每次访问都在同一把锁内, 检查与写在同一个临界区.</li>
+<li><strong>初值口径</strong>: 互斥用 1; 顺序同步 (等「某事已发生」) 用 0; 计数资源池用 <span class="math-inline">\(R\)</span>; 有界缓冲 <code>empty=MAX, full=0, mutex=1</code>; 初值写错, 后面无论代码多对都不对.</li>
+<li><strong>都不能指定接收者</strong>: <code>signal</code> 只是从队列里摘一个 (谁在队首看实现), <code>post</code> 也只是叫醒一个, 都不能表达「叫醒那条优先级最高的」; 需要顺序就自己加状态变量或再排一个信号量.</li>
+</ul>
+<p><strong>算一遍</strong>: 两个算例: 条件变量与信号量各做一件事.</p>
+<ul>
+<li><strong>CV 做 join</strong>: 退出方 <code>lock; done=1; signal; unlock;</code>, 等待方 <code>lock; while(!done) wait; unlock;</code>.
+<ul>
+<li><strong>为什么没丢</strong>: 若退出方在等待方之前跑完, 那次 <code>signal</code> 丢在空队列上, 救回来的全靠 <code>done=1</code>.</li>
+</ul>
+</li>
+<li><strong>停车场</strong>: 3 个位, <code>sem_init(&amp;s,0,3)</code>, 前 3 辆直接过 (值 3→0), 第 4 辆值减到 <span class="math-inline">\(-1\)</span> 睡下, 一辆车走时 <code>post</code> 值回 0 并叫醒一辆.</li>
+<li><strong>同一道题的两个版本</strong>: 用信号量做「等 3 个 worker 完成」, 初值 0、各 <code>post</code> 一次、main <code>wait</code> 三次, worker 提前 <code>post</code> 也认账.
+<ul>
+<li><strong>换成 CV</strong>: 漏了 <code>finished</code> 状态变量, 那三次 <code>signal</code> 全落在空队列上, main 永远等.</li>
+<li><strong>差别</strong>: 不在代码长短, 在「历史存在哪」.</li>
+</ul>
+</li>
+</ul>
+<p><strong>取舍</strong>: 一句话判据: 历史要不要存下来.</p>
+<ul>
+<li><strong>CV</strong>: 最灵活, 但要自己维护状态变量与谓词; 想表达「等任意复杂谓词」, CV 加 <code>while</code> 是唯一稳的写法.</li>
+<li><strong>信号量</strong>: 省掉状态变量, 语义却只能覆盖「计数」与「顺序」两类.</li>
+<li><strong>反过来</strong>: 只要需求是「等第 <span class="math-inline">\(k\)</span> 个事件到齐」, 信号量又比 CV 少三行代码.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>condition variable / Mesa / lost wakeup / counting semaphore / ownership</code> → 题族 2023 Q2 的 (c)(d)(e); 骨架 &quot;A condition variable keeps no history, whereas a semaphore is a counter: a post with no waiter increments the value.&quot;; 例题 <code>Part03 题解 A1, A2</code>; 手查 <code>Final/Lec08 §2.4–2.5</code>.
+源: <code>Lec08 p.15–17, p.22–26; OSTEP Ch.30 §30.1–30.2, Ch.31 §31.1–31.2</code> | 覆盖: P03 D15–D16, P03 T8–T12</p>
+</blockquote>
+<p><strong>下一节</strong>: 把「一个 mutex + 两个 CV」拼到一个环形数组上, 就是有界缓冲 —— 2023 Q5 的原题.</p>
+<hr />
+<h2>章7 经典问题 (卷2)</h2>
+<p>读完这章你会知道: 三个必须能默写的骨架 (有界缓冲、读者-写者、屏障), 一次搬 <span class="math-inline">\(k\)</span> 个的四个判据, 以及「加锁不是越多越好」的边界在哪.</p>
+<h3>§22 有界缓冲与顺序同步: 两个 CV 或三个信号量</h3>
+<p><strong>承接</strong>: 上一节说 CV 记不住历史, 要靠状态变量; 现在给它一个真正的活: 环形数组 <code>buf[N]</code>, 生产者放、消费者取.</p>
+<p><strong>矛盾</strong>: 睡的方向有两个, 一格之差就会多放或少取.</p>
+<ul>
+<li><strong>一个 CV 叫不醒对的人</strong>: 睡的条件有两个方向 (满、空).</li>
+<li><strong>检查与修改之间被插队</strong>: 检查谓词与改 <code>count</code> 之间只要有人插进来, 就会多放一个或少取一个.</li>
+</ul>
+<p><strong>机制</strong>: 两种写法, 四个判据.</p>
+<p>CV 版 (最小骨架, 一次 1 个):</p>
+<p><pre><code class="language-c">/* P */ lock(&amp;mv); while (count == MAX) wait(&amp;notFull,&amp;mv);
+        buf[in]=d; in=(in+1)%MAX; count++; signal(&amp;notEmpty); unlock(&amp;mv);
+/* C */ lock(&amp;mv); while (count == 0)   wait(&amp;notEmpty,&amp;mv);
+        d=buf[out]; out=(out+1)%MAX; count--; signal(&amp;notFull);  unlock(&amp;mv);
+</code></pre></p>
+<ul>
+<li><strong>信号量版</strong>: <code>empty=MAX, full=0, mutex=1</code>; 生产者 <code>wait(empty) → wait(mutex) → put → post(mutex) → post(full)</code>, 消费者对称; 不变式 <span class="math-inline">\(empty+full=MAX\)</span> (稳定时刻, 区内那一格暂不计).</li>
+<li><strong>两个 <code>wait</code> 的次序是硬约束</strong>: 资源信号量在外、<code>mutex</code> 在内; 反过来就是「持锁等资源」—— 缓冲满时生产者握着 <code>mutex</code> 睡在 <code>empty</code> 上, 消费者要取数据必须先拿 <code>mutex</code>, 拿不到.
+<ul>
+<li><strong>二元环</strong>: 能 <code>post(empty)</code> 的正是消费者, 而 <code>sem_wait</code> <strong>不释放</strong> <code>mutex</code>, 环打不破; 这也是它和 <code>cond_wait</code> 的关键区别 —— 后者自带放锁, 所以在临界区里等是安全的.</li>
+</ul>
+</li>
+<li><strong>顺序同步 (ordering)</strong>: 同一套工具的最小号用法 —— 信号量初值 0, 完成方 <code>post</code>、等待方 <code>wait</code>; 例: 线程 1 要等线程 2 与线程 3 都算完才跑 <code>computation1</code>, 就在它之前 <code>wait</code> 两次, 另两条各自算完 <code>post</code> 一次.
+<ul>
+<li><strong>为什么行</strong>: 它们提前 <code>post</code> 也认账 (值累到 2, 两次 <code>wait</code> 连续通过), 因为信号量记计数; 换成没有状态变量的 CV, 这两次 <code>signal</code> 就全丢了.</li>
+</ul>
+</li>
+<li><strong>四个判据, 考场逐条自问</strong>:
+<ul>
+<li><strong>谓词怎么改</strong>: 一次 1 个用 <code>count==MAX</code>/<code>count==0</code>; 一次 <span class="math-inline">\(k\)</span> 个用 <code>count+k&gt;MAX</code>/<code>count&lt;k</code>, 不能写 <code>==</code> (count 可能从 <span class="math-inline">\(MAX-k+1\)</span> 直接跳过去).</li>
+<li><strong>while 还是 if</strong>: 只能 while, 因为 Mesa 语义下醒来时谓词可能已被改坏, 还有伪唤醒.</li>
+<li><strong>signal 还是 broadcast</strong>: <span class="math-inline">\(k\)</span> 各不相同时必须 broadcast, 单个 signal 可能叫醒一个「还是放不下」的线程, 它睡回去, 这次唤醒被消费掉.</li>
+<li><strong>哪个变量是线程私有</strong>: <span class="math-inline">\(k\)</span> 从 <code>arg</code> 取, 是每线程自己的参数, <code>count/in/out/buf</code> 才是共享的.</li>
+</ul>
+</li>
+</ul>
+<p><strong>算一遍</strong>: 两笔账: 单格版的唤醒、批量版造出的死锁.</p>
+<ul>
+<li><strong>单格版 <code>MAX=2</code></strong>: 生产者连放 2 个, 第 3 次 <code>while(count==2)</code> 睡; 消费者取走 1 个 <code>signal(notFull)</code>, 生产者醒来重查 <span class="math-inline">\(1&lt;2\)</span>, 通过.</li>
+<li><strong>批量版 <code>N=10</code></strong>: 消费者 <span class="math-inline">\(C_A\)</span> 要 10 个、<span class="math-inline">\(C_B\)</span> 要 2 个, <code>count=0</code> 时都睡.</li>
+<li><strong>错过的唤醒</strong>: 生产者放 4 个 <code>signal</code> 恰好叫醒 <span class="math-inline">\(C_A\)</span>, <span class="math-inline">\(C_A\)</span> 要 10 个又睡回去; 再放 4 个到 <code>count=8</code>, 生产者这一批要 4 个空位而只剩 2 个, 于是它卡在 <code>notFull</code> 上, 而 <span class="math-inline">\(C_B\)</span> 本可以取 2 个却从没被叫醒 —— 这就是 signal 造出来的死锁.</li>
+<li><strong>一次 <span class="math-inline">\(k\)</span> 个的 caveat</strong>: <span class="math-inline">\(k\le N\)</span> 是<strong>必要不充分</strong>.
+<ul>
+<li><strong>反例与够用条件</strong>: 若生产者一次 <span class="math-inline">\(k_p\)</span>、消费者一次 <span class="math-inline">\(k_c\)</span> 且 <span class="math-inline">\(k_p+k_c&gt;N\)</span> (例 <span class="math-inline">\(N=10,k_p=6,k_c=8\)</span>), <code>count=6</code> 时生产者要 4 个空位不够、消费者要 8 个不够, 双方互等; 够用的条件是 <span class="math-inline">\(k_p+k_c\le N\)</span>, 或允许「不足一批就取走现有」的部分批次.</li>
+</ul>
+</li>
+</ul>
+<p><strong>取舍</strong>: 批量换吞吐, 但三处坑.</p>
+<ul>
+<li><strong>代价</strong>: 批量提高吞吐, 代价是谓词变复杂、必须 broadcast (唤醒风暴的代价是每条醒来都要抢锁重查).</li>
+<li><strong>信号量版</strong>: 省掉 while 与状态变量, 但次序写反 (先 <code>wait(mutex)</code> 再 <code>wait(empty)</code>) 就是持锁等资源, 必然可能死锁 —— 规则是 <strong>never block while holding the mutex</strong>.</li>
+<li><strong>批量版专属易错</strong>: 解锁之后再逐项放/取, 别的线程会看到「半个批次」, <code>count</code> 与实际内容不一致, 所以整批动作必须在同一个临界区里做完.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>bounded buffer / while / broadcast / empty+full=MAX / never block holding the mutex</code> → 题族 2023 Q5 改代码; 骨架 &quot;The producer waits while count+k&gt;MAX and the consumer while count&lt;k; the notification must be a broadcast because several waiters may become satisfiable at once.&quot;; 例题 <code>Part03 题解 A1, A2</code>; 手查 <code>Final/Lec08 §2.6</code>.
+源: <code>Lec08 p.18–21, p.25–26, p.30; OSTEP Ch.30 §30.2, Ch.31 §31.3–31.4</code> | 覆盖: P03 D17–D18, P03 T13, P03 T16–T17</p>
+</blockquote>
+<p><strong>下一节</strong>: 有界缓冲只有一种角色冲突; 读多写少、资源成环、分阶段并行, 各要一套自己的骨架.</p>
+<h3>§23 读者-写者、哲学家、屏障与锁粒度</h3>
+<p><strong>承接</strong>: 上一节的两个 CV 是按「满/空」分的; 换成「读/写」或「到齐/没到齐」, 骨架要重画.</p>
+<p><strong>矛盾</strong>: 一把大 mutex 最安全, 但读也要排队, 读多写少就白等.</p>
+<ul>
+<li><strong>放开并发</strong>: 又冒出写者饥饿、循环等待.</li>
+<li><strong>锁太碎</strong>: 还有「锁太碎反而死锁」.</li>
+</ul>
+<p><strong>机制</strong>: 四套骨架加一张 bug 分类.</p>
+<ul>
+<li><strong>读者-写者</strong>: <code>semMutex</code> 保护数据 (初值 1), <code>readMutex</code> 保护 <code>readcount</code> (初值 1).
+<ul>
+<li><strong>首个读者</strong>: <code>wait(semMutex)</code> 替全体读者挡住写者, 末个读者 <code>post</code>.</li>
+<li><strong>中间读者与写者</strong>: 中间读者只碰 <code>readMutex</code>, 所以可并发; 写者进出各一次 <code>wait/post(semMutex)</code>, 所以独占.</li>
+</ul>
+</li>
+<li><strong>读者优先的代价</strong>: 新读者看到 <code>readcount&gt;0</code> 就直接进, <strong>不检查有没有写者在等</strong> ⇒ 读者源源不断时写者永远等不到 <code>readcount</code> 回 0.</li>
+<li><strong>turnstile</strong>: 加一个二值信号量可变写者优先, 但又可能反过来饿死读者; 两者都不是 FIFO.
+<ul>
+<li><strong>写法与范围</strong>: <code>StartRead</code> 先 <code>wait(turnstile)</code>、做完 <code>readcount</code> 簿记再 <code>post(turnstile)</code>, <code>StartWrite</code> 先 <code>wait(turnstile)</code> 再 <code>wait(semMutex)</code>, <code>EndWrite</code> 反序放回; 闸门只挡新读者, 不挡已在读的人.</li>
+</ul>
+</li>
+<li><strong>哲学家</strong>: 每人要左右两把叉; 全先拿左手 ⇒ P0 持 f0 等 f1、P1 持 f1 等 f2、…、P4 持 f4 等 f0, 五元环.
+<ul>
+<li><strong>破法</strong>: 只让 <code>p==4</code> 反序拿, 或给叉编号、所有人先拿小编号 —— 本质是资源全序.</li>
+</ul>
+</li>
+<li><strong>屏障 (barrier)</strong>: <code>count</code> 加 <code>release</code>; 最后到达者把 <code>count</code> 归零并 <code>post</code> <span class="math-inline">\(n-1\)</span> 次 (或 CV 版 <code>broadcast</code>), 其余各等一次.
+<ul>
+<li><strong>不能直接循环用</strong>: 上一轮残留的许可会被下一轮提前消费; 要复用就得加「代 (generation)」计数.</li>
+</ul>
+</li>
+<li>屏障骨架只有四行, 但方向必须记牢 —— 放行的人负责把计数归零:</li>
+</ul>
+<p><pre><code class="language-c">lock(&amp;m); count++;
+if (count == n) { count = 0; for (i=0;i&lt;n-1;i++) post(&amp;release); unlock(&amp;m); }  /* 最后一个放行 */
+else { unlock(&amp;m); wait(&amp;release); }                                            /* 其余各等一次 */
+</code></pre></p>
+<ul>
+<li><strong>锁粒度</strong>: 粗粒度一把大锁简单、不易死锁, 但任何时刻只能一人进; 细粒度 (哈希表每桶一把) 并发高, 但要固定加锁顺序, 且相关变量不能被拆开; 8 条线程抢一把大锁时全排队, 每桶一把时多半落在不同桶, 能真并行.</li>
+<li><strong>并发 bug 三类</strong>:
+<ul>
+<li><strong>原子性违反</strong>: 该原子的一段被插队; <strong>顺序违反</strong>: 该先后的没强制.</li>
+<li><strong>死锁</strong>: 互相等死; 见到 bug 先叫名字, 别一律判死锁.</li>
+</ul>
+</li>
+<li><strong>线程安全不等于可组合</strong>: <code>if (!map.contains(k)) map.put(k,v);</code> 由两个各自原子的操作拼成, 合起来仍不安全 —— 这正是下一章「原子性违反」的原型.</li>
+</ul>
+<p><strong>算一遍</strong>: 三个场景: 读者-写者、哲学家、屏障.</p>
+<ul>
+<li><strong>读者-写者与写者饥饿</strong>: 3 读 1 写, 三个读者只碰 <code>readMutex</code>, 全部进得来; 写者卡在 <code>semMutex</code>, 直到最后一个读者把 <code>readcount</code> 减到 0 才 <code>post</code>; 若新读者不断到达, <code>readcount</code> 每次刚要归零就又被加回 1, 写者无限等.</li>
+<li><strong>哲学家</strong>: 反序后若四人都拿到第一把, P4 的第一把是 f0, 而 f0 也是 P0 的第一把, 两人不可能都拿到 ⇒ 至少一人卡在第一把, 五元环闭不上.</li>
+<li><strong>屏障</strong>: 4 条线程每轮算完调一次屏障, 前 3 条 <code>wait(release)</code> 睡下, 第 4 条把 <code>count</code> 归零并 <code>post</code> 3 次, 4 条一起进下一轮; 若把 <code>post</code> 换成只发一次 <code>signal</code>, 就只放行 1 条, 另外 2 条永远等.</li>
+</ul>
+<p><strong>取舍</strong>: 三方案都能过题, 差别在牺牲谁.</p>
+<ul>
+<li><strong>读者优先</strong>: 吞吐高、写者饿; 写者优先反之.</li>
+<li><strong>限 4 人上桌</strong>: 也能破环, 代价是并发度上限降到 <span class="math-inline">\(4/5\)</span>.</li>
+<li><strong>一把大锁锁整桌</strong>: 同样无死锁, 但并发度为 1.</li>
+<li><strong>判分</strong>: 三种写法都能过题, 判分看的是你能不能说出「这份代码选了哪种公平性、牺牲了谁」, 而不是写出最短的那份.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>readers-writers / writer starvation / total ordering / barrier</code> → 题族 2023 Q2(b) 与 PS02 Q2; 骨架 &quot;Writers require exclusive access, so two writers may never proceed concurrently, whereas any number of readers may.&quot;; 例题 <code>Part03 题解 A3, A4</code>; 手查 <code>Final/Lec08 §2.7–2.8</code>.
+源: <code>Lec08 p.27–30; OSTEP Ch.31 §31.5–31.6</code> | 覆盖: P03 D19–D23, P03 T14–T15, P03 T18</p>
+</blockquote>
+<p><strong>下一节</strong>: 哲学家反序拿叉是在躲一样东西. 那样东西有名字、有四个必要条件、有一整套算法, 就是下面四节.</p>
+<hr />
+<h2>章8 死锁 (卷2)</h2>
+<p>读完这章你会知道: 死锁与饥饿、活锁怎么区分, 四条件为什么是必要不充分, 预防、避免、检测三档各付什么代价, 以及银行家那张表怎么在 6 分钟内滚完.</p>
+<h3>§24 死锁: 一圈人各握一把、各等下一把</h3>
+<p><strong>承接</strong>: 上一节哲学家的五元环, 就是死锁最小的标本.</p>
+<p><strong>矛盾</strong>: 系统没崩、没报错、CPU 可能还是 0%, 就是不往下走.</p>
+<ul>
+<li><strong>四种「卡住」</strong>: 忙、慢、饿、死.</li>
+<li><strong>只有死锁是「没人能自己动」</strong>: 而它和「只是慢」在现象上几乎一样.</li>
+</ul>
+<p><strong>机制</strong>: 三个定义加两张图.</p>
+<ul>
+<li><strong>死锁 (deadlock)</strong>: 一组线程, 每条<strong>至少持有一个</strong>资源, 且<strong>每条都在等</strong>组内别人持有的资源, 组内没有任何一条能自行释放 —— 一句话: 环 + 人人手里都握着东西.</li>
+<li><strong>饥饿 (starvation)</strong>: 没有环, 系统整体还在前进, 只是某个个体长期甚至永远轮不到; 请求被银行家拒绝不等于死锁, 被拒者只是饿.</li>
+<li><strong>活锁 (livelock)</strong>: CPU 一直在转 (重试、退避、放手再来), 但谁也没进展; 典型触发是对称的 <code>trylock</code> + 立即重试: 两人同时拿到 A、同时拿不到 B、同时放掉 A、再同时重来.</li>
+<li><strong>资源分配图</strong>: 线程画圆、资源画方框, 框内小圆点数 = 实例数; 分配边 <span class="math-inline">\(R\to T\)</span>, 请求边 <span class="math-inline">\(T\to R\)</span>.</li>
+<li><strong>等待图</strong>: 删掉资源节点, 只留 <span class="math-inline">\(T_i\to T_j\)</span> (表示 <span class="math-inline">\(T_i\)</span> 在等一个被 <span class="math-inline">\(T_j\)</span> 持有的资源).
+<ul>
+<li><strong>限制</strong>: 只在每类资源单实例时成立, 否则「在等谁」不唯一.</li>
+</ul>
+</li>
+<li><strong>判据</strong>: 单实例时资源图/等待图<strong>有环 <span class="math-inline">\(\iff\)</span> 已死锁</strong>; 多实例时有环只是必要.</li>
+<li><strong>退化情形</strong>: 同一线程对非递归锁重复加锁 = 自死锁 (环长为 1); 而「等了很久」不算死锁, 只要持有者还能跑完并释放, 那只是阻塞.</li>
+<li><strong>判定三步</strong>: 先把表读成图 (谁持谁等), 再看环闭合到哪, 最后才判「是 / 可能 / 不是」.
+<ul>
+<li><strong>口径</strong>: 单实例答「是」, 多实例答「可能」并转可化简.</li>
+</ul>
+</li>
+<li><strong>多实例硬画等待图会坏在哪</strong>: 一个请求可能对应多个持有者 (同类资源有多个实例), 边不唯一, 「环」这件事就没有定义了 —— 这不是难点, 是方法失效, 必须换算法.</li>
+</ul>
+<p><strong>算一遍</strong>: 两个算例加三条口径.</p>
+<ul>
+<li><strong>2 线程 2 资源各 1 实例</strong>: A 持 R1 等 R2, B 持 R2 等 R1 → 环 <span class="math-inline">\(A\to R_2\to B\to R_1\to A\)</span>, 死锁.</li>
+<li><strong>把 R2 改成 2 个实例</strong>: 环还在, 但 B 能拿到空闲那个实例, 跑完释放, 环被环外资源解开 —— 环在、死锁没了.</li>
+<li><strong>五进程版</strong>: 化成线程图就是 <span class="math-inline">\(P_1\to P_2\to P_3\to P_4\to P_5\to P_1\)</span>.</li>
+<li><strong>最小的环</strong>: 可以只有一条边 —— 同一线程对同一把非递归锁连续 <code>lock</code> 两次, 第二次等的是自己手里的那把, 环长 1.
+<ul>
+<li><strong>易错处</strong>: 这种自死锁在 <code>m1 == m2</code> 的按地址排序里最容易写出来.</li>
+</ul>
+</li>
+<li><strong>三者对照</strong>: 死锁是「全体停、有环」; 饥饿是「个体停、无环、别人在动」; 活锁是「全在动、没人前进」.
+<ul>
+<li><strong>判卷</strong>: 看到「一直没拿到」先问有没有环, 没有环就别写死锁.</li>
+</ul>
+</li>
+<li><strong>适用边界</strong>: 环只在<strong>单实例</strong>时等价于死锁; 题面写「每种资源 1 个」就可以直接找环.
+<ul>
+<li><strong>多实例</strong>: 一旦某类资源有多个实例, 环只说明「可能」, 必须转可化简算法, 这一步在 2021 Q1(6) 与 PS02 Q3 里反复出现.</li>
+</ul>
+</li>
+</ul>
+<p><strong>取舍</strong>: 图怎么选、什么时候该换算法.</p>
+<ul>
+<li><strong>判得准</strong>: 图画得细才判得准; 多实例时硬画等待图会得到不唯一的边, 这时别猜, 转去跑可化简算法 (§27).</li>
+<li><strong>两张图的取舍</strong>: 资源分配图信息最全但画得慢, 等待图最快但只对单实例有效, 考场上先看题面有没有「每类资源只有 1 个」这句话再决定画哪张.</li>
+<li><strong>别把阻塞当死锁</strong>: 只要持有者还在跑, 系统没停, 那只是阻塞.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>deadlock / starvation / livelock / wait-for graph / cycle</code> → 题族 2021 Q1(6) 与 PS02 Q3; 骨架 &quot;A cycle in a single-instance resource-allocation graph is both necessary and sufficient for deadlock; with multiple instances it is only necessary.&quot;; 例题 <code>Part04 题解 A5</code>; 手查 <code>Final/Lec09 §2.1–2.3</code>.
+源: <code>Lec09 p.5–6, p.11, p.19; OSTEP §32.3</code> | 覆盖: P04 D1–D5, P04 T2</p>
+</blockquote>
+<p><strong>下一节</strong>: 认出死锁只能事后复盘. 要在它发生前就让它不可能, 得先看清那根环有四个支柱.</p>
+<h3>§25 四条件与四种预防</h3>
+<p><strong>承接</strong>: 上一节的环不是偶然, 它需要四根柱子同时立着.</p>
+<p><strong>矛盾</strong>: 四条件是<strong>必要不充分</strong>.</p>
+<ul>
+<li><strong>齐了不一定死</strong>: 四条齐了不一定已死锁 (环上的人可能还没开始等, 或环外还有线程能解开).</li>
+<li><strong>缺一必不死</strong>: 但缺一条一定不死.</li>
+<li><strong>于是</strong>: 预防的思路不是「算」, 而是静态挑一条拆掉, 让死锁在结构上不可能.</li>
+</ul>
+<p><strong>机制</strong>: 四条件加四招, 一招对一条.</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>人话</th>
+<th>破法</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>互斥</td>
+<td>一次只许一条用</td>
+<td>只读共享 / 假脱机 (spooling)</td>
+<td>只对只读成立</td>
+</tr>
+<tr>
+<td>持有并等待</td>
+<td>握着旧的等新的</td>
+<td>一次原子拿齐 (全局预防锁包住多资源获取)</td>
+<td>要预知需求, 利用率低</td>
+</tr>
+<tr>
+<td>不可抢占</td>
+<td>抢不走</td>
+<td><code>trylock</code> 失败就放掉已持有的全部, 从头再来</td>
+<td>回滚开销, 同步重试会活锁</td>
+</tr>
+<tr>
+<td>循环等待</td>
+<td>围成一圈</td>
+<td>资源全序, 所有人按编号递增申请</td>
+<td>编号与代码路径必须处处遵守</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>「破互斥」最容易含糊</strong>: 只有<strong>只读</strong>共享才真破得掉 (只读文件、代码段、COW 页、数据库快照).
+<ul>
+<li><strong>假脱机 (spooling)</strong>: 打印机只有一台, 但「提交打印任务」可以并发 —— 排队不互斥, 只有喷墨那一瞬独占; 把锁改细粒度<strong>不是</strong>破互斥, 排他性还在.</li>
+</ul>
+</li>
+<li><strong>全序的证明</strong>: 若有环 <span class="math-inline">\(T_1\to\cdots\to T_k\to T_1\)</span>, 递增规则给出 <span class="math-inline">\(f(r_1)&lt;f(r_2)&lt;\cdots&lt;f(r_k)&lt;f(r_1)\)</span>, 矛盾.</li>
+<li><strong>一次性申请的证明</strong>: 阻塞时它一个资源都没拿到 (原子性), 所以「等待」不伴随「持有」.</li>
+<li><strong>高频推论</strong>: 所有线程第一步都争同一把锁 <span class="math-inline">\(L\)</span>, 则最多一条能进入「持有并等待」, 单点不成环 —— 这是 2021 Q1(6) 里那道「两条线程都先取锁 1」为什么不会死锁的理由.</li>
+<li><strong>全序的三种落地</strong>: 给资源类型静态编号 (最简单, 考场首选); 按对象地址排序 (<code>if (m1 &gt; m2) swap</code>, 适合动态对象); 只给真会一起请求的那几把锁定偏序 (最省, 但容易漏).</li>
+<li><strong>按地址排序的坑</strong>: 两个指针相等时 (<code>m1 == m2</code>, 例如转账的源账户与目标账户相同) 会变成对同一把非递归锁重复加锁, 即环长为 1 的自死锁, 必须加 <code>v_dst != v_src</code> 的特例.</li>
+</ul>
+<p><strong>算一遍</strong>: 五个哲学家五支叉, 四种解法各破哪一条.</p>
+<ul>
+<li><strong>给叉编号</strong>: 先拿小的, 破循环等待.</li>
+<li><strong>限 4 人上桌</strong>: 也在破循环等待 (鸽笼: <span class="math-inline">\(n-1\)</span> 人拿 <span class="math-inline">\(n\)</span> 支叉必有一支空闲, 且 <span class="math-inline">\(n-1\)</span> 个顶点在 <span class="math-inline">\(n\)</span> 元环上只能连成一条路径, 闭不成环); 限 4 人的并发度上限是 <span class="math-inline">\(4/5\)</span>.</li>
+<li><strong>一次拿两把</strong>: 破持有并等待.</li>
+<li><strong><code>trylock</code> 失败放手</strong>: 破不可抢占.</li>
+<li><strong>破不掉的一条</strong>: 互斥这一条在哲学家问题上根本破不掉 —— 叉就是不能共享.</li>
+<li><strong>答题</strong>: 不能笼统写「用全序解决死锁」—— 全序只对循环等待有效, 换一个问题就得换一招, 而每一招的代价完全不同.</li>
+</ul>
+<p><strong>取舍</strong>: 预防是静态、事前、程序员责任.</p>
+<ul>
+<li><strong>规则要彻底</strong>: 只在某一处守全序等于没做, 代价普遍是利用率; 想让系统在运行时动态把关、平时又不多付, 就走避免.</li>
+<li><strong>答题</strong>: 把「规则」和「它破的条件」成对写 —— 只说「加锁顺序」不说破的是循环等待, 通常只给一半分.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>four necessary conditions / mutual exclusion / hold-and-wait / no preemption / circular wait / total ordering</code> → 题族「这规则破的是哪条」; 骨架 &quot;Imposing a total ordering on resources and requesting them in increasing order makes a circular wait impossible.&quot;; 例题 <code>Part04 题解 A4, P2</code>; 手查 <code>Final/Lec09 §2.2–2.3</code>.
+源: <code>Lec09 p.10–14; OSTEP §9.1–9.4</code> | 覆盖: P04 D6–D11, P04 T1, P04 T3–T7</p>
+</blockquote>
+<p><strong>下一节</strong>: 不拆条件也能防: 每次分配前算一步, 只批「给了之后还收得回」的那一步.</p>
+<h3>§26 避免与银行家: 只走进安全状态</h3>
+<p><strong>承接</strong>: 上一节的预防太保守, 资源白占; 检测又太晚, 已经卡了.</p>
+<p><strong>矛盾</strong>: 想在分配那一刻判断「这一步给了会不会卡」, 前提是知道每条线程<strong>最多还要多少</strong>.</p>
+<ul>
+<li><strong>这是全局知识</strong>: 现实里靠进程开工时申报.</li>
+</ul>
+<p><strong>机制</strong>: 一个定义、五个状态量、两个算法.</p>
+<ul>
+<li><strong>安全状态</strong>: 存在一个线程排列, 按它依次让每条线程用当前可用资源补足 <code>Need</code>、跑完、归还 <code>Allocation</code>, 全体都能完成; 这个排列叫安全序列, 三态关系必背: 安全 ⇒ 无死锁; 无死锁 ⇏ 安全; 不安全 ⇏ 死锁.</li>
+<li><strong>五个状态量</strong>: <code>Max</code> / <code>Allocation</code> (题面也可能写 <code>Loan</code>) / <code>Need</code> / <code>Available</code> / <code>Total</code>; 两个临时量 <code>Work</code> / <code>Finish</code>.</li>
+<li><strong>两个公式</strong>: <span class="math-inline">\(\text{Need}[i][j]=\text{Max}[i][j]-\text{Allocation}[i][j]\)</span> (逐进程逐资源); <span class="math-inline">\(\text{Available}[j]=\text{Total}[j]-\sum_i\text{Allocation}[i][j]\)</span> (逐资源列求和); <code>Need</code> <strong>不是</strong> <code>Max − Available</code>.</li>
+<li><strong>安全性算法</strong>: <code>Work = Available</code>, <code>Finish</code> 全 false; 反复找 <code>Finish[i]==false</code> 且 <span class="math-inline">\(\text{Need}[i]\le\text{Work}\)</span> 的 <span class="math-inline">\(i\)</span>, 令 <span class="math-inline">\(\text{Work}\mathrel{+}=\text{Allocation}[i]\)</span> (<strong>归还的是已持有量, 不是 Max</strong>), <code>Finish[i]=true</code>.
+<ul>
+<li><strong>收尾</strong>: 全 true 则安全并给出序列, 某轮一条都挑不出则 <code>UNSAFE</code>.</li>
+</ul>
+</li>
+<li><strong>请求五步</strong>:
+<ol>
+<li><code>Request &gt; Need[i]</code> → <strong>非法</strong>, 直接拒.</li>
+<li><code>Request &gt; Available</code> → <strong>阻塞</strong>, 不是「不安全」.</li>
+<li>试分配, 三处同时改 (<code>Available -= Request</code>, <code>Allocation[i] += Request</code>, <code>Need[i] -= Request</code>).</li>
+<li>以新 <code>Available</code> 重跑安全性.</li>
+<li>安全则授予并保留, 不安全则<strong>三处改回原值</strong>、拒绝并等待.</li>
+</ol>
+</li>
+<li><strong>「非法」与「阻塞」是不同的收尾</strong>: 非法是<strong>声明就错了</strong> (超出自己报的 <code>Max</code>), 属于程序 bug, 不该等; 阻塞是<strong>资源暂时不够</strong>, 等就是了; 判卷常拿这个分.</li>
+</ul>
+<p><strong>算一遍</strong> (与 2023 Q6 同口径, 3 进程 3 资源): 先补三个量, 再滚 <code>Work</code>, 最后走两个请求.</p>
+<ul>
+<li><strong>题目给的量</strong>:</li>
+</ul>
+<p><div class="math-display">\[\text{Total}=[13,6,4],\quad \text{Max}=\begin{bmatrix}4&amp;4&amp;2\\4&amp;3&amp;1\\13&amp;5&amp;3\end{bmatrix},\quad \text{Loan}=\begin{bmatrix}4&amp;0&amp;0\\1&amp;2&amp;1\\2&amp;1&amp;0\end{bmatrix}\]</div></p>
+<ul>
+<li><strong>补三个量</strong>: <span class="math-inline">\(\text{Need}=\text{Max}-\text{Loan}=\begin{bmatrix}0&amp;4&amp;2\\3&amp;1&amp;0\\11&amp;4&amp;3\end{bmatrix}\)</span>; <span class="math-inline">\(\sum\text{Loan}=[7,3,1]\)</span>; <span class="math-inline">\(\text{Available}=[13,6,4]-[7,3,1]=[6,3,3]\)</span>.</li>
+<li><strong>滚一遍</strong>: 从 <span class="math-inline">\([6,3,3]\)</span> 起, P1 的 R2 要 4 <span class="math-inline">\(&gt;3\)</span> 不行; P2 的 <span class="math-inline">\([3,1,0]\le[6,3,3]\)</span>, 完成 → <span class="math-inline">\([7,5,4]\)</span>; P1 的 <span class="math-inline">\([0,4,2]\le[7,5,4]\)</span>, → <span class="math-inline">\([11,5,4]\)</span>; P3 的 <span class="math-inline">\([11,4,3]\le[11,5,4]\)</span>, → <span class="math-inline">\([13,6,4]\)</span> = <code>Total</code>, 守恒校验通过; 安全序列 <span class="math-inline">\(\langle P2,P1,P3\rangle\)</span>.</li>
+<li><strong>P3 请求 6 个 R1</strong>: <span class="math-inline">\([6,0,0]\le\text{Need}_{P3}=[11,4,3]\)</span> ✓, 也 <span class="math-inline">\(\le[6,3,3]\)</span> ✓ (R1 恰好取等).
+<ul>
+<li><strong>试分配</strong>: <code>Available</code> <span class="math-inline">\(=[0,3,3]\)</span>, <span class="math-inline">\(\text{Loan}_{P3}=[8,1,0]\)</span>, <span class="math-inline">\(\text{Need}_{P3}=[5,4,3]\)</span>.</li>
+<li><strong>重跑</strong>: P1 缺 R2 (4&gt;3), P2 缺 R1 (3&gt;0), P3 缺 R1 (5&gt;0) —— 一条都跑不完 ⇒ 不安全 ⇒ <strong>拒绝并回滚</strong>到 <span class="math-inline">\([6,3,3]\)</span> / <span class="math-inline">\([2,1,0]\)</span> / <span class="math-inline">\([11,4,3]\)</span>.</li>
+</ul>
+</li>
+<li><strong>回滚不是走过场</strong>: 若忘了把三处改回原值, 下一问就会从 <code>Available=[0,3,3]</code> 起算, 结论必然全错; 模板要求把回滚后的三个原值写出来, 那三个数就是「我真的回滚了」的证据.</li>
+<li><strong>新进程 P4</strong>: 最大需求 <span class="math-inline">\([4,2,3]\)</span>, 到达后请求 3 个 R3.
+<ul>
+<li><strong>接纳检查</strong>: 新进程特有 —— <span class="math-inline">\(\text{Max}_{P4}=[4,2,3]\le\text{Total}=[13,6,4]\)</span> ✓, 且 <span class="math-inline">\(\le[6,3,3]\)</span> ✓, 系统有能力满足它的全部声明, 可以收.</li>
+<li><strong>试分配</strong>: 请求 <span class="math-inline">\([0,0,3]\le[4,2,3]\)</span> 且 <span class="math-inline">\(\le[6,3,3]\)</span>, 试分配后 <code>Available</code> <span class="math-inline">\(=[6,3,0]\)</span>, <span class="math-inline">\(\text{Need}_{P4}=[4,2,0]\)</span>; 滚表得 P2 → <span class="math-inline">\([7,5,1]\)</span>, P4 → <span class="math-inline">\([7,5,4]\)</span>, P1 → <span class="math-inline">\([11,5,4]\)</span>, P3 → <span class="math-inline">\([13,6,4]\)</span>, 序列 <span class="math-inline">\(\langle P2,P4,P1,P3\rangle\)</span> ⇒ <strong>批准</strong>.</li>
+<li><strong>注意</strong>: 这一问与原状态无关, 必须回到 <code>Available=[6,3,3]</code> 重算, 不能沿用上一问回滚前的状态.</li>
+</ul>
+</li>
+</ul>
+<p><strong>取舍</strong>: 银行家的三处边界: 前提、代价、现实.</p>
+<ul>
+<li><strong>前提与范围</strong>: 要求预知 <code>Max</code>, 实际 OS 很少用; 进程数固定, 且 <code>Max</code> 一经申报不再改; 它只保证不死锁、<strong>不保证不饥饿</strong> (反复拒同一进程就是饿); 忘记回滚等于不变式破, 后面每一问全错.</li>
+<li><strong>新进程</strong>: 进来要按「加行 + 重算 <code>Available</code> + 旧序列作废」处理, 这一条是 2023 Q6(c) 的考点.</li>
+<li><strong>现实</strong>: 真实系统更常见的做法是不预知需求, 直接靠检测与恢复兜底.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>safe state / safe sequence / Work / trial allocation / rollback</code> → 题族 2023 Q6 三小问; 骨架 &quot;The state is safe because there exists a safe sequence ⟨P2,P1,P3⟩ along which Work grows to Total; the request is refused because after the trial allocation no process can satisfy its remaining Need, so the state is rolled back.&quot;; 例题 <code>Part04 题解 A1–A3</code>; 手查 <code>Final/Lec09 §2.5</code>.
+源: <code>Lec09 p.15–18; OSTEP §10</code> | 覆盖: P04 D12–D16, P04 T8–T9</p>
+</blockquote>
+<p><strong>下一节</strong>: 若系统连 <code>Max</code> 都不肯让人报, 只剩一条路: 让它偶尔卡, 卡了再查.</p>
+<h3>§27 检测与恢复</h3>
+<p><strong>承接</strong>: 上一节的代价是每次请求都要算一遍; 死锁极罕见时, 平时什么都不做、出事再查更划算.</p>
+<p><strong>矛盾</strong>: 卡住之后没有人会报错, 现场只有一张「谁在等谁」的表, 而这张表可能很大、还随时刻变化.</p>
+<ul>
+<li><strong>两个问题</strong>: 多少时间查一次, 以及查出来之后动谁.</li>
+</ul>
+<p><strong>机制</strong>: 检测加恢复.</p>
+<ul>
+<li><strong>单实例</strong>: 建等待图, 有环即死锁.
+<ul>
+<li><strong>化简动作</strong>: 把资源节点并进线程 —— 分配边 <span class="math-inline">\(R\to T\)</span> 与请求边 <span class="math-inline">\(T'\to R\)</span> 合成一条 <span class="math-inline">\(T'\to T\)</span>, 图变小, 找环变快.</li>
+</ul>
+</li>
+<li><strong>多实例</strong>: 跑可化简算法 —— <code>Work = Available</code>, <code>Finish</code> 全 false, 反复找 <span class="math-inline">\(\text{Request}[i]\le\text{Work}\)</span> 的 <span class="math-inline">\(i\)</span>, 令 <code>Work += Allocation[i]</code>, <code>Finish[i]=true</code>.
+<ul>
+<li><strong>判据</strong>: 终止时 <span class="math-inline">\(D=\{i:\text{Finish}[i]=\text{false}\}\)</span> 非空即死锁 (至少无法化简).</li>
+</ul>
+</li>
+<li><strong>与银行家只差一个词</strong>: 检测比 <strong><code>Request</code></strong> (现在真在等), 银行家比 <strong><code>Need</code></strong> (将来可能还要); 用 <code>Need</code> 跑检测会高估阻塞、误报死锁.</li>
+<li><strong>检测频率</strong>: 「开销 vs 恢复代价」的权衡 —— 查得勤, CPU 白花; 查得稀, 卡很久才发现, 期间所有相关线程与资源都白占着; 没有最优值, 只有按负载选.</li>
+<li><strong>恢复三方案</strong>:
+<ul>
+<li><strong>方案 1</strong>: 终止全部 (简单, 代价最大).</li>
+<li><strong>方案 2</strong>: 一次一个, 每终止一个就重查直到环消失.</li>
+<li><strong>方案 3</strong>: 抢占资源 (把资源从持有者手里拿走给等待者, 要能回滚被抢占者的状态).</li>
+<li><strong>牺牲者</strong>: 按<strong>代价最小</strong>选: 优先级、已运行时间、持资源数、还需多少、交互式还是批处理.</li>
+</ul>
+</li>
+<li><strong>检测题的五步手算</strong>:
+<ol>
+<li>抄 <code>Available</code> 与 <code>Allocation</code>.</li>
+<li><code>Work = Available</code>.</li>
+<li>每轮只问「谁的 <code>Request</code> 逐分量都 <span class="math-inline">\(\le\)</span> 当前 <code>Work</code>」.</li>
+<li>能化简的把它的 <code>Allocation</code> 并进 <code>Work</code>, 记一个 <code>Finish</code>.</li>
+<li>反复到挑不出人为止, 剩下的就是 <span class="math-inline">\(D\)</span>.</li>
+</ol>
+</li>
+<li><strong>单实例的 10 步轨迹题</strong>: 也走同一套, 只是每步约束变成「当前 <code>Available</code> 能满足谁的下一步请求」, 满足就前进并把它归还的资源并进 <code>Available</code>; 卡住那一步的进程集合就是死锁环.</li>
+<li><strong>两道题的共同骨架</strong>: 先做「谁能动」的筛, 再让动的那个还资源, 循环到不动为止; 差别只在比较对象 —— 检测比 <code>Request</code>, 银行家比 <code>Need</code>, 单实例轨迹比「下一步要的那一个」.</li>
+<li><strong>三种对策的成本</strong>: 预防零运行时开销、牺牲并发度; 避免零浪费但每次请求都要跑一遍安全性算法, 且要求预知 <code>Max</code>; 检测平时几乎不管, 出事要付一个或几个进程的命; 所以「谁更贵」取决于死锁发生的频率.</li>
+</ul>
+<p><strong>算一遍</strong>: 可化简一例, 加一条恢复侧的教训.</p>
+<ul>
+<li><strong>题目</strong>: 3 进程 2 资源, <code>Available=[0,0]</code>, <code>Allocation</code> 为 <span class="math-inline">\([1,0],[0,1],[1,1]\)</span>, <code>Request</code> 为 <span class="math-inline">\([2,0],[0,1],[0,0]\)</span>.</li>
+<li><strong>化简</strong>: P3 的请求是 <span class="math-inline">\([0,0]\)</span>, 一定能化简 → <code>Work=[1,1]</code>; P2 的 <span class="math-inline">\([0,1]\le[1,1]\)</span> → <code>Work=[1,2]</code>; P1 仍要 <span class="math-inline">\([2,0]\)</span>, R1 缺 1 → <span class="math-inline">\(D=\{P1\}\)</span>, 判死锁.</li>
+<li><strong>恢复侧</strong>: 单实例环上终止<strong>任一</strong>进程即可断环; abort 环上最小 PID 的 P1 后, <code>Available</code> 变成 <span class="math-inline">\(\{E,F,G\}\)</span>, 但重启的 P1 要按 E → F → A 重来, <strong>不能</strong>立刻给 E (P4 也在等 E, 会重建同一个环).</li>
+<li><strong>结论只对快照成立</strong>: 快照之后有进程又发了请求、又完成了, 结论就过期; 所以检测完到真正动手之间, 要么重查一遍, 要么接受「杀错人」的可能.</li>
+<li><strong><code>Request</code> 为 <span class="math-inline">\([0,0]\)</span> 的进程</strong>: 它的请求全为 0, 不需要任何资源也能跑完, 所以它永远不会被误判进 <span class="math-inline">\(D\)</span>; 反过来, 若把 <code>Request</code> 里的 0 当成「没在等」而跳过它, 后面的 <code>Work</code> 就少加一次 <code>Allocation</code>, 整个 <span class="math-inline">\(D\)</span> 都会错.</li>
+<li><strong>三种判定的比较对象</strong>: 银行家的安全性比 <code>Need</code> (将来还要多少), 检测的可化简比 <code>Request</code> (现在正在等多少), 单实例轨迹比「下一步申请的那一个资源」; 用 <code>Need</code> 做检测会把「还没提出来的需求」也算成阻塞, 于是高估、误报.</li>
+</ul>
+<p><strong>取舍</strong>: 恢复与检测各自的成本.</p>
+<ul>
+<li><strong>杀得少可能杀多次</strong>: 总选同一个牺牲者就是饥饿; 多实例下一次终止不一定消除所有环 (可能有多个环共享进程), 所以方案 2 必须「一次一个, 直到消除」.</li>
+<li><strong>回滚后重启前要重判安全</strong>: 否则重建同一个环 —— 这一条是 PS02 Q3.3 的隐藏得分点.</li>
+<li><strong>检测本身的成本</strong>: 可化简与安全性同阶, 最坏 <span class="math-inline">\(O(n^2m)\)</span> (<span class="math-inline">\(n\)</span> 线程、<span class="math-inline">\(m\)</span> 类资源), 线程多到上千时这笔开销不能每次分配都付.</li>
+<li><strong>牺牲者代价的近似</strong>: 优先级低、已运行时间短、持资源少、还需资源多、批处理而非交互式 —— 这几条都是「杀掉他损失最小」的近似; 但每次都用同一条公式, 就会系统性地总杀同一个进程.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>deadlock detection / reduction / victim selection / rollback</code> → 题族 PS02 Q3.2–3.3; 骨架 &quot;With multiple instances a cycle is only a necessary condition, so the reduction algorithm must compare each outstanding request with the currently available resources.&quot;; 例题 <code>Part04 题解 A5</code>; 手查 <code>Final/Lec09 §2.7</code>.
+源: <code>Lec09 p.19; OSTEP §11</code> | 覆盖: P04 D17–D18, P04 T10–T11</p>
+</blockquote>
+<p><strong>下一节</strong>: 死锁只是 105 个真实并发 bug 里的 31 个. 剩下 74 个不卡死、只偶发崩溃, 长什么样?</p>
+<hr />
+<h2>章9 并发缺陷 (卷2)</h2>
+<p>读完这章你会知道: 非死锁的两类 bug 怎么用名字认出来, 数据竞争的四条件怎么当否定判据用, 以及「加了锁还是有 bug」到底缺什么.</p>
+<h3>§28 原子性违反与顺序违反</h3>
+<p><strong>承接</strong>: 上一节把「卡死」处理完; 但真实数据里 105 个并发 bug 只有 31 个是死锁.</p>
+<p><strong>矛盾</strong>: 74 个非死锁 bug 里 97% 是两类: 该原子的一段被拆开, 该先后的两步被颠倒.</p>
+<ul>
+<li><strong>不报错也不卡死</strong>: 这两类只在某个交错下崩一次, 重跑一万次都正常.</li>
+</ul>
+<p><strong>机制</strong>: 两类 bug 加一条判据.</p>
+<ul>
+<li><strong>原子性违反 (atomicity violation)</strong>: 信号是「先检查、再使用」(check-then-use), 两段之间没有<strong>同一把</strong>锁覆盖; 例 <code>if (p != NULL) use(p);</code>、<code>if (count &gt; 0) count--;</code>.
+<ul>
+<li><strong>修法</strong>: <strong>全量加锁</strong> —— 同一把锁把「检查 + 依该值使用」整段包住, 且所有访问该字段的点 (含写者) 都拿这把锁.</li>
+</ul>
+</li>
+<li><strong>顺序违反 (order violation)</strong>: 信号是「先创建/发布, 后初始化」.
+<ul>
+<li><strong>修法</strong>: 状态变量 + 条件变量 —— 写方持锁「让数据可用 → 置 <code>flag = 1</code> → <code>signal</code>」, 读方持锁 <code>while (flag == 0) wait(c, m);</code> 再读数据.</li>
+</ul>
+</li>
+<li><strong>数据竞争 (data race) 四条件</strong>:
+<ol>
+<li>不同线程.</li>
+<li>访问<strong>重叠的内存</strong>.</li>
+<li>至少一个写.</li>
+<li>无同步、可并发.</li>
+</ol>
+<ul>
+<li><strong>用法</strong>: 四条件是<strong>充要</strong>判据, 判的时候要逆用: 找出哪一条不成立, 就是最省力的否定证明.</li>
+</ul>
+</li>
+<li><strong>全量加锁为什么有效</strong>: 写者要写必须先拿到锁, 而锁在读者离开临界区前拿不到, 所以写只能落在读之前 (读者看到 <code>NULL</code>, 不进分支) 或落在这段使用之后 (读者已经用完), 中间没有窗口.</li>
+<li><strong>状态变量 + CV 为什么有效</strong>: 读方出循环的前提是持锁看到 <code>flag == 1</code>, 而这一位是在数据可用<strong>之后</strong>才写的; <code>wait</code> 会原子放锁, 写方随后才拿得到锁、置位、发信号, 于是读方不可能读到半成品.</li>
+<li><strong>两类 bug 的边界</strong>: 死锁是全体停摆, 原子性违反与顺序违反是个别线程偶尔崩, 而数据竞争是「可能有害也可能无害」的那一类; 所以见到并发 bug 先问「谁停了」, 再问「哪段该原子」.</li>
+<li><strong>工具对应</strong>: 数据竞争用 ThreadSanitizer 或 <code>valgrind --tool=helgrind</code> 扫, 死锁用锁序检查 (把所有 <code>lock</code> 序列写出来找环); 工具报的东西要按四条件复核, 它也可能报「有同步」的误报.</li>
+<li><strong><code>sleep</code> 为什么不建立先后</strong>: 它只让调用者放弃 CPU 一段时间, 没有任何机制保证被等的线程在这段时间里完成; 换 <code>sched_yield</code> 同理, 要建立先后只有「状态变量 + 锁」这一条路.</li>
+</ul>
+<p><strong>算一遍</strong>: 两个真例加一组判据用例.</p>
+<ul>
+<li><strong><code>proc_info</code></strong>: A 判过 <code>p != NULL</code>, B 把 <code>p</code> 置 <code>NULL</code>, A 再 <code>fputs(p, …)</code> → 空指针解引用; 只给读者加锁、忘了给写者加锁, 等于没加.</li>
+<li><strong>顺序那头</strong>: <code>init()</code> 里 <code>mThread = PR_CreateThread(mMain)</code> 之后, 新线程一被创建就可能立刻读 <code>mState = mThread-&gt;State</code>, 在赋值前读到初值 <code>NULL</code> 就崩; 若初值非 <code>NULL</code> 更糟 —— 通过野指针访问任意内存.</li>
+<li><strong>判据用例</strong>: 两线程读同一变量不是 race (第 ③ 条不成立); 同结构体不同字段不重叠 (第 ② 条不成立).</li>
+<li><strong>内核里的真例 (ALSA 驱动)</strong>: 写路径 <code>snd_pcm_oss_write3()</code> 读 <code>runtime-&gt;state</code> 决定要不要 recover, 音频中断里的 <code>__snd_pcm_set_state()</code> 写 <code>XRUN</code>; 中断若落在「读之后、transfer 之前」, 写路径就按过期状态跳过了 recover, transfer 直接失败 —— 这是原子性违反, 不是死锁.
+<ul>
+<li><strong>修法</strong>: 把锁从「读状态」一直持到 transfer 结束.</li>
+</ul>
+</li>
+<li><strong>顺序违反的时间线</strong>: 主线程 <code>mThread = PR_CreateThread(...)</code> 返回前, 新线程已经在另一个核上跑起来了, 三条可能的次序是「新线程读 → 主线程赋值」「主线程赋值 → 新线程读」「两者真同时」, 前一种就把 <code>NULL</code> 或垃圾读进了 <code>mState</code>; 把 <code>create</code> 换成 <code>sleep</code> 再赋值只是把概率压小, 没有把次序定下来.</li>
+<li><strong>固定三句</strong>: 先<strong>命名</strong> (atomicity violation 还是 order violation), 再<strong>定位</strong> (检查与使用之间的那段代码 / 创建与初始化之间的那一步), 最后<strong>给修法</strong> (同一把锁包住整段 + 所有写点 / 状态变量 + <code>while</code> 重查); 三句都有分, 只写「加锁」不写包住哪一段通常只给一半.</li>
+</ul>
+<p><strong>取舍</strong>: 三处权衡: 概率、覆盖范围、锁的时长.</p>
+<ul>
+<li><strong>只降概率</strong>: <code>sleep</code> 只降低概率、不建立顺序 (它只是让窗口变小, 没有任何强制关系).</li>
+<li><strong>覆盖范围</strong>: 加锁要 uniform, 漏一个写点等于没加; 检查与使用之间可以很长 (含 I/O), 那把锁就得握很久, 这是正确性换并发度.</li>
+<li><strong>偷懒</strong>: 另一种偷懒是「检查处加锁、使用处不留锁」, 看起来每行都有锁, 实际上窗口还在.</li>
+<li><strong>成本估算</strong>: 临界区里塞一次磁盘 I/O, 锁的持有时间就从几条指令变成几毫秒, 其它线程全被这几毫秒串行化; 但把 I/O 挪到锁外, 又可能让「检查时有效、使用时失效」重新出现 —— 这道取舍题没有标准答案, 只有「把不变量说清楚再选」.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>atomicity violation / order violation / check-then-use / data race</code> → 题族「这段代码属于哪类 bug」; 骨架 &quot;The whole check-then-use sequence must be covered by the same lock, including every writer of the field.&quot;; 例题 <code>Part04 题解 A6</code>; 手查 <code>Final/Lec09 §3.2, Guest02 §2.1</code>.
+源: <code>OSTEP §32.2; Guest02 p.2–8</code> | 覆盖: P04 D19–D21, P04 T12–T14</p>
+</blockquote>
+<p><strong>下一节</strong>: 四条件能判「是不是」, 判不了「要不要修」. 更难的问题是: 加了锁为什么还有 bug.</p>
+<h3>§29 数据竞争: 检测与有害/良性</h3>
+<p><strong>承接</strong>: 上一节给了四条件, 但它只回答是不是, 不回答后果.</p>
+<p><strong>矛盾</strong>: 加锁能消掉 data race, 可若锁的覆盖范围小于业务不变量, 逻辑竞态照样在.</p>
+<ul>
+<li><strong>必须分级</strong>: 真实内核里 race 又多到修不完.</li>
+</ul>
+<p><strong>机制</strong>: 三个概念加一套检测流程.</p>
+<ul>
+<li><strong>竞态条件 (race condition) vs 数据竞争</strong>: 前者是「结果依赖多个操作的相对时序」这个正确性问题; 后者是其中「无同步并发访存」这个具体缺陷.
+<ul>
+<li><strong>口径</strong>: 数据竞争通常蕴含竞态风险, 但<strong>消除 data race 不消除逻辑竞态</strong>.</li>
+</ul>
+</li>
+<li><strong>检测的两个维度</strong>: 输入 (哪些路径被跑到) × 调度 (两次访问怎么交错).
+<ul>
+<li><strong>缺一不可</strong>: 真 race 要求两次访问「真的撞上」, 而这由调度决定; 同一输入重跑, 交错可能完全不同, 单次命中概率小于 1, 多跑只是提高概率.</li>
+</ul>
+</li>
+<li><strong>为什么在 C/C++ 里这个词分量特别重</strong>: data race 是<strong>未定义行为</strong> (undefined behavior).
+<ul>
+<li><strong>不只是读出旧值</strong>: 编译器还可以据此假设它没发生, 做任意优化; 所以「结果依赖交错、不可复现」之外, 还多一层「代码本身已经没有确定的语义」.</li>
+</ul>
+</li>
+<li><strong>可能竞争对 (may-race pair, MRP)</strong>: 四条件再加一条「两次访问间隔 <span class="math-inline">\(|\Delta t|\le\tau\)</span>」.
+<ul>
+<li><strong>记录六项</strong>: 两个访问点的代码位置、调用栈、线程 ID、地址与大小、访问类型、时间戳.</li>
+<li><strong>去重</strong>: 按两个代码位置分组 —— 同 sites 同栈只是地址/时间不同算重复, 同 sites 新栈算新的上下文变体, 新 sites 算新的对.</li>
+<li><strong>性质</strong>: MRP 只是<strong>候选</strong>, 不是已确认的 race.</li>
+</ul>
+</li>
+<li><strong>去重为什么按「代码位置」而不是按地址</strong>: 地址每次运行都在变 (ASLR、堆布局), 代码位置才是稳定标识; 同一位置换一个调用栈, 说明走的是另一条路径, 得单独记一份.</li>
+<li><strong>两阶段检测 (DCIGSE)</strong>: 阶段 1 输入生成 —— 维护 syscall pair 语料库, 变异 (随机重组两条序列、改调用或参数, 只有产出新 MRP 才留种); 阶段 2 定向调度 —— 重放内核状态、定位两个访问点、让先到的访问<strong>卡在目标点</strong>、用 watchpoint 检查重叠, 出现冲突即确认.
+<ul>
+<li><strong>不是重跑</strong>: 阶段 2 不是「重跑一遍」, 是受控地把两个访问拉到重叠.</li>
+</ul>
+</li>
+<li><strong>两阶段为什么划算</strong>: 总成本约等于「输入数 × 每输入尝试数」, 而阶段 2 的每次尝试都要重放状态、很贵; 没有候选的输入贡献 0 收益.
+<ul>
+<li><strong>预算分配</strong>: 先在便宜的阶段把「有冲突迹象」的输入筛出来, 再把调度预算集中投在那批上, 单位预算的确认率才高.</li>
+<li><strong>调度器分层</strong>: 新候选给初试机会, 反复失败就降频但保留资格, 已确认的直接跳过.</li>
+</ul>
+</li>
+<li><strong>有害 (harmful) 与良性 (benign)</strong>: 判据是<strong>语义</strong> (这个数被读旧了会怎样), 不是「有没有加锁」.
+<ul>
+<li><strong>良性例</strong>: 上下文切换计数 <code>ctxt</code> —— 调度器 <code>rq-&gt;nr_switches++</code>, <code>/proc/stat</code> 的读者无锁 <code>sum +=</code>, 读到略旧的值也无所谓.</li>
+</ul>
+</li>
+<li><strong>判有害/良性的三个问题</strong>: 这个值被读旧会不会影响控制流? 会不会被写到别处放大? 出错的后果是统计偏差还是数据损坏或安全问题?
+<ul>
+<li><strong>口径</strong>: 前两个「不会」、第三个「只是偏差」, 才算良性.</li>
+</ul>
+</li>
+<li><strong>答题的链条</strong>: 观察到冲突访问 → 记成 MRP (候选) → 定向调度确认 (真 race) → 判有害/良性 (语义) → 给修法 (锁 / 原子 / 重排 / 复制).
+<ul>
+<li><strong>写法</strong>: 每一步说一句, 比堆术语有效.</li>
+</ul>
+</li>
+</ul>
+<p><strong>算一遍</strong>: 三个算例: 成本、判据、实测.</p>
+<ul>
+<li><strong>成本</strong>: 检测成本 = 输入数 × 每输入尝试数, 例 <span class="math-inline">\(100\times10=1000\)</span> 次运行; 无冲突的输入贡献 0 收益, 而每次定向调度都很贵, 所以两阶段的价值就是把预算压在有候选的那批上.</li>
+<li><strong>判据</strong>: 写路径读 <code>stream-&gt;state</code>、中断路径写 <code>XRUN</code>, 相隔 3 μs 而 <span class="math-inline">\(\tau=5\)</span> μs → 记一个 MRP, 但还不能断定是 race.</li>
+<li><strong>实测</strong>: (Linux 6.17, 8 模块 × 24 小时, 4 核 16 GB) 187 个唯一 data race, 其中 59 个有害 (39 个被维护者确认、15 个已修复), 128 个良性.</li>
+<li><strong>把 ALSA 那个例子走完</strong>: 「查状态 → 决定 recover → 做 transfer」三件事分处两个各自加锁的临界区时, 每次访存都有锁, 数据竞争被判为「无」, 但两次临界区之间仍可能被中断插进来 —— 过期状态照样生效.
+<ul>
+<li><strong>收口</strong>: 只有把锁从状态检查一直持到 transfer 结束, 逻辑竞态才消; 这就是「加锁只杀死 data race, 不杀死 race condition」的完整现场.</li>
+</ul>
+</li>
+<li><strong>修复四类</strong>: 按代价从低到高: 重排 (把两次访问挪到同一个临界区里)、复制 (各自读一份快照, 不共享)、原子操作 (单变量的读改写)、加锁 (多变量或不变量); 判分时点名「哪一种 + 为什么够」比写一大段代码值钱.</li>
+</ul>
+<p><strong>取舍</strong>: 三笔账: <span class="math-inline">\(\tau\)</span> 的误报率、良性的含义、检测的产出.</p>
+<ul>
+<li><strong>误报率</strong>: 调大误报多, 调小漏报多, 而且 <span class="math-inline">\(\tau\)</span> 不是常量 (候选积压就减小, 不足就增大).</li>
+<li><strong>良性是分类结论</strong>: 不是「不是 race」, 它照样要记录、要能说出为什么可接受.</li>
+<li><strong>别把重跑当检测</strong>: 同一输入重跑的交错空间巨大, 单次命中概率小于 1, 多跑只是提高概率, 不是控调度.</li>
+<li><strong>产出</strong>: 这套东西的产出是「候选清单 + 分类」, 不是「零 bug 证明」.</li>
+</ul>
+<blockquote>
+<p><strong>考场落点</strong>: 关键词 <code>data race / race condition / may-race pair / tau / two-stage detection / benign race</code> → 题族 Guest02 简答; 骨架 &quot;A may-race pair is only a candidate; confirming it requires replaying the state and forcing the two accesses to overlap, since locking removes the data race but not necessarily the logical race.&quot;; 例题 <code>Part04 题解 A6</code>; 手查 <code>Final/Guest02 §2.4–2.6</code>.
+源: <code>Guest02 p.7–8, p.17–29</code> | 覆盖: P04 D22–D25, P04 T15–T18</p>
+</blockquote>
+<p><strong>下一节</strong>: 线程共享的那张页表, 正是卷3 要拆开的东西: 地址从哪来, 凭什么每个进程都以为自己独占内存.</p>
+<hr />
+<h2>本卷 20 秒复述稿</h2>
+<ol>
+<li>一个进程想同时做几件事, 就把它拆成线程; 线程私有 PC、寄存器、栈和 TCB, 共享代码、全局量、堆、fd 表和页表, 所以切换便宜、也没有隔离.</li>
+<li>可共享一多, <code>x++</code> 的三条指令就会交错, 20 种交错只有 2 种对, 于是圈出临界区、用锁把交错压成两种顺序, 判卷标准是互斥、前进、有界等待三条.</li>
+<li>锁从硬件来: 关中断只管一核, TAS 保互斥不保公平, 票据锁才有有界等待, 再往上是会让出 CPU 的 mutex.</li>
+<li>锁只表达「不能同时」, 「必须先后」要靠条件变量或信号量, 而两者的分水岭只有一句——CV 不记历史、信号量记计数, 所以 CV 必须配状态变量加 <code>while</code>, 信号量可以先 <code>post</code> 后 <code>wait</code>.</li>
+<li>把两者拼到环形数组上就是有界缓冲, 批量 <span class="math-inline">\(k\)</span> 时谓词变 <code>count+k&gt;MAX</code>, 通知必须 <code>broadcast</code>.</li>
+<li>同一套工具用错会全体卡死: 死锁有四个必要条件, 预防靠破一条, 避免靠银行家只走进安全状态, 检测靠等待图或可化简.</li>
+<li>最后, 105 个真实并发 bug 里只有 31 个是死锁, 74 个非死锁 bug 里 97% 是原子性违反与顺序违反; 数据竞争是其中「无同步并发访存」那一类, 加锁能消掉它, 却未必消掉逻辑竞态.</li>
+</ol>
+<h2>自测 10 题</h2>
+<ol>
+<li>同进程两线程切换要不要换页表、刷 TLB? 为什么这使它比进程切换便宜, 又为什么仍然不免费? (答案: §17)</li>
+<li><code>create(A); join(A); create(B); join(B)</code> 在双核上总时间是多少? 换成先都 create 再都 join 呢? (答案: §18)</li>
+<li>两线程各执行一次 <code>x++</code>, 交错共几种、几种正确、正确率多少? 给出坏交错的完整时间线. (答案: §19)</li>
+<li>为什么 TAS 自旋锁满足互斥与前进, 却不满足有界等待? 票据锁补上了什么? (答案: §20)</li>
+<li><code>cond_wait</code> 的三步为什么必须原子? 若把 signal 提前到 wait 之前, 谁把状态记下来? (答案: §21)</li>
+<li>有界缓冲一次搬 <span class="math-inline">\(k\)</span> 个: 两个谓词怎么写, 为什么必须 broadcast, <span class="math-inline">\(k\le N\)</span> 为什么不够? (答案: §22)</li>
+<li>课堂上那版读者-写者, 写者为什么会饿死? 加 turnstile 后又轮到谁饿? (答案: §23)</li>
+<li>单实例资源图有环和多实例有环, 结论各是什么? 用哪个算法补多实例的判定? (答案: §24, §27)</li>
+<li>银行家: <code>Total=[13,6,4]</code> 那组数, 写出一条安全序列与每步 <code>Work</code>; P3 请求 6 个 R1 为什么不批? (答案: §26)</li>
+<li>加锁之后为什么还可能有竞态? 用 MRP 与 <span class="math-inline">\(\tau\)</span> 说清「候选」与「确认」的区别. (答案: §29)</li>
+</ol>
+<hr />
+<h2>附录: 本卷覆盖表 (§ ← 旧条目 ← 源)</h2>
+<p>本卷 13 节, 覆盖旧条目 <strong>84</strong> 条 (D 48 + T 36).</p>
+<table>
+<thead>
+<tr>
+<th>§</th>
+<th>标题</th>
+<th>覆盖旧条目</th>
+<th>源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§17</td>
+<td>线程是进程里的一条执行流</td>
+<td>P03 D1–D2, P03 T1</td>
+<td><code>Lec07 p.6–8; OSTEP Ch.26 §26.1</code></td>
+</tr>
+<tr>
+<td>§18</td>
+<td>造线程与等线程: 你以为的并行可能是假的</td>
+<td>P03 D3–D5, P03 T2–T3</td>
+<td><code>Lec07 p.10–16; OSTEP Ch.27 §27.1–27.2</code></td>
+</tr>
+<tr>
+<td>§19</td>
+<td>竞态、临界区与锁: 三条要求就是判卷标准</td>
+<td>P03 D6–D9</td>
+<td><code>Lec07 p.18–22; Lec08 p.5–6; OSTEP Ch.26 §26.4, Ch.28 §28.4</code></td>
+</tr>
+<tr>
+<td>§20</td>
+<td>从关中断到 mutex: 锁的五代造法</td>
+<td>P03 D10–D14, P03 T4–T7</td>
+<td><code>Lec08 p.7–13; OSTEP Ch.28 §28.5–28.14</code></td>
+</tr>
+<tr>
+<td>§21</td>
+<td>等一个条件: CV 不记历史, 信号量记计数</td>
+<td>P03 D15–D16, P03 T8–T12</td>
+<td><code>Lec08 p.15–17, p.22–26; OSTEP Ch.30 §30.1–30.2, Ch.31 §31.1–31.2</code></td>
+</tr>
+<tr>
+<td>§22</td>
+<td>有界缓冲与顺序同步: 两个 CV 或三个信号量</td>
+<td>P03 D17–D18, P03 T13, P03 T16–T17</td>
+<td><code>Lec08 p.18–21, p.25–26, p.30; OSTEP Ch.30 §30.2, Ch.31 §31.3–31.4</code></td>
+</tr>
+<tr>
+<td>§23</td>
+<td>读者-写者、哲学家、屏障与锁粒度</td>
+<td>P03 D19–D23, P03 T14–T15, P03 T18</td>
+<td><code>Lec08 p.27–30; OSTEP Ch.31 §31.5–31.6</code></td>
+</tr>
+<tr>
+<td>§24</td>
+<td>死锁: 一圈人各握一把、各等下一把</td>
+<td>P04 D1–D5, P04 T2</td>
+<td><code>Lec09 p.5–6, p.11, p.19; OSTEP §32.3</code></td>
+</tr>
+<tr>
+<td>§25</td>
+<td>四条件与四种预防</td>
+<td>P04 D6–D11, P04 T1, P04 T3–T7</td>
+<td><code>Lec09 p.10–14; OSTEP §9.1–9.4</code></td>
+</tr>
+<tr>
+<td>§26</td>
+<td>避免与银行家: 只走进安全状态</td>
+<td>P04 D12–D16, P04 T8–T9</td>
+<td><code>Lec09 p.15–18; OSTEP §10</code></td>
+</tr>
+<tr>
+<td>§27</td>
+<td>检测与恢复</td>
+<td>P04 D17–D18, P04 T10–T11</td>
+<td><code>Lec09 p.19; OSTEP §11</code></td>
+</tr>
+<tr>
+<td>§28</td>
+<td>原子性违反与顺序违反</td>
+<td>P04 D19–D21, P04 T12–T14</td>
+<td><code>OSTEP §32.2; Guest02 p.2–8</code></td>
+</tr>
+<tr>
+<td>§29</td>
+<td>数据竞争: 检测与有害/良性</td>
+<td>P04 D22–D25, P04 T15–T18</td>
+<td><code>Guest02 p.7–8, p.17–29</code></td>
+</tr>
+</tbody>
+</table>
+
+</body></html>

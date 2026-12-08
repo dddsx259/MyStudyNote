@@ -1,0 +1,2 @@
+manim -pqh Plane_Models.py Torus
+manim -pqh Plane_Models.py Klein_Bottle

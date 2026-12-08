@@ -1,0 +1,61 @@
+Is Infinity Only for God?
+Cantor and Catholic Responses to Mathematical Infinity
+CCST5037 Assignment 1 Group Project Plan
+
+中文: 无穷只属于上帝吗? 康托尔与天主教对数学无穷的回应. CCST5037 作业 1 小组项目计划.
+
+
+Group members and tutorial
+Ryan Zhao (UID 3036297398); Dai Yuxuan, Tim (UID 3036292116).
+Toby Lai, Group 01, Wednesday 10:00–10:50 a.m.
+
+
+Topic and motivation
+If mathematics can study infinity, what makes God’s infinity special? We chose this question to explore how a mathematical concept becomes a tool for religious reasoning about divine uniqueness, knowledge and freedom.
+
+中文: 选题与动机. 如果数学可以研究无穷, 上帝的无穷特殊在哪里? 我们选这个问题, 是要看一个数学概念怎样变成宗教推理的工具, 用来讨论神的独特性, 知识和自由.
+
+
+Main work and central theme
+Our main work is Dauben’s biography of Cantor, chapter 6, read alongside Cantor’s writings, his correspondence with Franzelin, and Gutberlet’s article. We propose that mathematical infinity supplied religious thinkers with concepts for interpreting God’s attributes, while their theological commitments shaped which implications they accepted. Distinguishing mathematical from divine infinity eased one concern without settling questions about knowledge or creation. We will develop our reading of Dauben by comparing these specific uses of infinity.
+
+中文: 主要著作与中心论点. 我们的主要著作是 Dauben 的康托尔传第 6 章, 连同康托尔本人的著作, 他与 Franzelin 的通信, 以及 Gutberlet 的文章一起读. 我们提出: 数学无穷为宗教思想者提供了用来解释上帝属性的概念, 而他们的神学承诺决定了他们接受哪些推论. 把数学无穷和神的无穷分开, 缓解了一种顾虑, 却没有解决关于知识或创造的问题. 我们将通过比较这些具体用法, 推进我们对 Dauben 的解读.
+
+意见: 这是全文最需要改的一段. 第一句文献分工清楚, Dauben 是主书, 通信和 Gutberlet 是对照文本, 这点保留. 后面三句各说一件事, 老师不容易看出中心句. "eased one concern" 没有写出顾虑是什么. 史料里 Franzelin 担心的是: 把数学无穷当成上帝, 以及从上帝的善推出必须创造. "supplied religious thinkers with concepts" 也过强. Gutberlet 更像是用上帝知道 π 的每一位来支持完成的无穷; Franzelin 是在限制推论, 不是在用超限数重新解释神的属性. 比较如果成立, 推进 Dauben 的那一步应是: 宗教上的有条件宽慰不等于承认数学为真. 这段里还看不出你们回应了 "不要讲技术细节, 不要只留在数学家圈子里". 建议改成: 不展开无穷集合的技术理论; 这个想法进入了天主教关于上帝的推理; Gutberlet 用 π 的每一位为完成的无穷辩护; Franzelin 给予有条件的宗教安全, 拒绝必然创造, 并拒绝判断数学是否为真.
+
+Course connection
+The project addresses CLO 3 through the interplay between mathematics and religious culture. It examines documented reasoning by particular Catholic thinkers, without claiming that their views represent the whole Church or transformed popular belief.
+
+中文: 与课程的联系. 本项目通过数学与宗教文化的互动对应 CLO 3. 它考察特定天主教思想者写下的推理, 并不声称他们的看法代表整个教会, 或改变了大众信仰.
+
+Proposed essay content
+We will explain Cantor’s distinction briefly, then compare Gutberlet’s argument that God knows every digit of pi with Franzelin’s defence of free creation. Franzelin’s conditional theological reassurance did not endorse mathematical truth. Our analysis will ask why knowing infinite possibilities does not entail creating them, and which conclusions depend on religious premises. The comparison will show how mathematics could articulate belief while leaving room for disagreement.
+
+中文: 拟定的论文内容. 我们将简要解释康托尔的区分, 然后比较 Gutberlet 关于上帝知道 π 的每一位的论证, 和 Franzelin 对自由创造的辩护. Franzelin 那种有条件的神学宽慰并没有为数学真理背书. 我们的分析要问: 为什么知道无限的可能性并不蕴涵创造它们, 以及哪些结论依赖宗教前提. 这一比较将表明, 数学可以表述信仰, 同时仍给分歧留出余地.
+
+意见: 这是目前最强的一段. "briefly" 直接回应老师说的技术细节, 应保留, 并可再加半句: 不证明无穷集合的理论. "did not endorse mathematical truth" 是超出复述 Dauben 的贡献, 建议升到中心论点, 不要只放在内容预告里. Franzelin 1886 年 1 月 26 日信里写的是: 照这个区分, 他暂时看不出对宗教真理的危险; 若概念为真, 从全能推出可能被创造是对的; 从善与壮美推出必须已经创造则是错的; 数学是否为真, 他不判断. 你们的英文概括站得住, 论文里要引用这个条件, 不能写成他否定了数学, 也不能写成教会批准了康托尔. Gutberlet 与 Franzelin 不是同一项工作的两面. Gutberlet 用全知支持完成的无穷可以成为知识对象; Franzelin 拦住 "因此上帝必须创造". 比较的结论是这两步之间有缺口, 不是两位神学家意见不一那么宽泛. 最后一句 "articulate belief while leaving room for disagreement" 太宽, 收成上一句的知识和创造即可.
+
+Figure 1. Thematic comparison, not a chronological sequence.
+
+中文: 图 1. 主题比较, 不是时间顺序.
+
+意见: 声明 "不是年表" 是对的, 避免画成康托尔到策梅洛的技术史. 图本身仍是三栏概念对照: 康托尔写独特性, Gutberlet 写 π 支持完成的无穷, Franzelin 写可能的创造不蕴涵必然创造, 底部问数学无穷对信仰蕴涵什么. 这个底栏问题仍是概念问题, 老师刚刚否掉的就是这种问法. 图应显示路径: 数学想法进入宗教论证, 宗教前提决定接受哪一步, 而且没有为数学的真假背书. 另外三栏的箭头方向并不相同. Gutberlet 是神学事例支持无穷; Franzelin 是神学限制数学推论的出口; 康托尔是用区分保住上帝的独特性. 不要画成同一个概念向下分成三种相同用法. 图注或 alt text 里写明二人不是在直接辩论, 这点保留.
+
+Basic references
+Dauben, J. W. (1979). Georg Cantor: His Mathematics and Philosophy of the Infinite. Harvard University Press, ch. 6. Main work.
+
+中文: Dauben, J. W. (1979). 《格奥尔格·康托尔: 他的数学与无穷哲学》. 哈佛大学出版社, 第 6 章. 主要著作.
+
+意见: 主书只锁第 6 章, 范围合适. 计划里要写明这本书承担叙事, 比较来自通信和 Gutberlet, 不要让 Dauben 代替原文. 正文用它说明你们推进了哪一句, 而不是复述 "神学家认可了康托尔".
+
+Cantor, G. (1932). Gesammelte Abhandlungen mathematischen und philosophischen Inhalts (E. Zermelo, Ed.). Springer. Grundlagen §5; correspondence, pp. 385–386, 399–400. Primary sources.
+
+中文: Cantor, G. (1932). 《数学与哲学著作全集》(E. Zermelo 编). Springer. 《基础》第 5 节; 通信, 第 385–386, 399–400 页. 一手文献.
+
+意见: 《基础》第 5 节引用得对. 那里区分绝对者与超限: 绝对者不可被规定, 属于上帝; 超限可以被规定, 并且还可以增大. 不要引回第 8 节, 那一节讲的是数的内在实在性, 不是这个区分. 第 385–386 页是 Franzelin 1886 年 1 月 26 日复信的节录, 正是 "有条件的宽慰" 和 "不判断数学是否为真" 的出处. 第 399–400 页不要和这封信混成一团, 交稿前标清各页是谁写的, 因为论点依赖的是 Franzelin 的原话, 不是康托尔的转述. 全集是德文. 计划或参考文献里最好注明实际阅读的英译, 例如通信的英译; 否则老师会默认你们细读德文原页.
+
+Gutberlet, C. (1886). Das Problem des Unendlichen. Zeitschrift für Philosophie und philosophische Kritik, 88, 179–223; especially pp. 197–198, 206–207. Primary source.
+
+中文: Gutberlet, C. (1886). 《无穷问题》. 《哲学与哲学批判杂志》, 第 88 卷, 第 179–223 页; 尤其是第 197–198, 206–207 页. 一手文献.
+
+意见: 文章和卷期页码是对的. 第 197–198 页和第 206–207 页要在动笔前分成两个用途: 哪一处是 "上帝知道 π 的每一位, 所以完成的无穷可以作为知识对象", 哪一处是 "被知道不等于被创造". 计划现在把这两处一起拿来支撑 π 与自由创造的比较, 如果其中一处只承担一句, 正文不要让两处互相代替. 这也是德文. 若只通过 Dauben 的转述使用它, 参考文献里应标明工作文本, 避免写成已经做了这两页的细读.

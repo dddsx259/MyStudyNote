@@ -1,0 +1,88 @@
+
+===== PAGE 1 =====
+MA TH 2241 INTRODUCTION TO MA THEMA TICAL ANAL YSIS
+F ALL SEMESTER 2026
+TEST 2 (SAMPLE)
+Family Name:
+Given Name:
+UID:
+Faculty:
+Instructions:
+(1) For Questions 2-5, show your steps or reasoning clearly to receive full credit. The
+clarity of presentation of your argument counts. Sothink carefully before you
+write. For Question 1, write your answers in the boxes provided.
+(2) No calculators are allowed.
+Official Use Only.
+1 2 3 4 5 Total
+===== PAGE 2 =====
+(1) For each of the following parts, choose the one best answer from options A–H below.
+The words “is” and “are” do notindicate the number of correct choices.
+A. Only (I) is correct.
+B. Only (II) is correct.
+C. Only (III) is correct.
+D. Only (I) and (II) are correct.
+E. Only (I) and (III) are correct.
+F. Only (II) and (III) are correct.
+G. All are correct.
+H. None of the above.
+(a) Let A ⊂ R, let c be a cluster point ofA, and let f : A → R. Which of the
+following statements are correct?
+(I) If limx→c f (x) = L, then for every sequence(xn) in A \ {c} such that
+xn → c, we havef (xn) → L.
+(II) If, for every sequence (xn) in A \ {c} such that xn → c, the sequence
+f (xn) is convergent, thenlimx→c f (x) exists.
+(III) If there exists one sequence (xn) in A \ {c} such that xn → c and
+f (xn) → L, then limx→c f (x) =L.
+Answer:
+(b) Which of the following statements are correct?
+(I) Every continuous functionf : [0, 1] → R is uniformly continuous.
+(II) Every uniformly continuous functionf : R → R is bounded.
+(III) Every Lipschitz continuous functionf : [0, ∞) → R is uniformly contin-
+uous on [0, ∞).
+Answer:
+(c) Determine which of the following functions are differentiable at0.
+(I) Let f1 : [−1, 1] → R be defined by
+f1(x) =
+(
+sin
+ 1
+x
+
+, if x ̸= 0,
+0, if x = 0.
+(II) Let f2 : [−1, 1] → R be defined by
+f2(x) =
+(
+x sin
+ 1
+x
+
+, if x ̸= 0,
+0, if x = 0.
+(III) Let f3 : [−1, 1] → R be defined by
+f3(x) =
+(
+x2 sin
+ 1
+x
+
+, if x ̸= 0,
+0, if x = 0.
+(A correct option means that the corresponding option in that statement is a
+valid choice.)
+===== PAGE 3 =====
+Answer:
+===== PAGE 4 =====
+(2) Let f (x) = (x − 1)(x − 2)(x − 3)(x − 4)(x − 5). Apply the bisection method
+starting with the interval[0, 7]. Which roots will be located by the bisection
+method?
+===== PAGE 5 =====
+(3) Clearly state the Maximum-Minimum theorem (Extreme Value Theorem) for
+continuous functions.
+===== PAGE 6 =====
+(4) Let f : [0, 1] → R be differentiable. Suppose that f (0) = f (1) = 2026. If
+f ′(0) < 0 and f ′(1) < 0, show that there exist two distinct pointsc1, c2 in
+(0, 1) such that f ′(c1) =f ′(c2) = 0.
+===== PAGE 7 =====
+(5) Let f : [0, ∞) → R be a continuous function. Suppose thatlimx→∞ f exists.
+Prove that f is uniformly continuous.

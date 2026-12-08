@@ -1,0 +1,246 @@
+利：
+1.可以使unable生育的家庭获得儿子：疾病/衰老/非传统二元性别家庭
+2.现计划生育的多样化
+3.多胎妊娠的可能性（我国规定，35岁以下第一次做试管婴儿，最多只能放两个胚胎；35岁以下第二次做或者35岁以上第一次做最多可以放置三个胚胎。鉴于生育多胞胎比单胎更具有风险，主治医生会根据孕妇实际情况要求减胎手术）
+4.遗传病检测（第三代试管婴儿技术其实是叫做「胚胎移植前遗传学筛查或诊断」，简写成「PGD、PGS」也称为“植入前筛查(诊断)技术”，这项技术的发明得益于基因工程和人类基因组计划的成果，通过对于已经培养好的胚胎进行遗传诊断，在植入前就分辨出胚胎是否携带致病基因(染色体)，留下健康胚胎进行后续的受孕。）
+
+弊：
+1.价格高昂，一般家庭难以承受
+2.手术风险
+3.减少了孤儿等被领养的数量（一般领养孩子的家庭都可以承担ART的费用）
+4.因为代孕等部分ART技术对女性的伤害，造成了实际上更损害女性的地下代孕黑产
+
+拓展ART是一种手段而不是目的，应该更关注ART所能实际解决的问题，采取更高效更经济的办法来解决
+1.在一些国家
+找到平衡
+在有些国家，现在着力于破除社会上因为宗教传统文化造成的压迫，比推广art更重要
+先沥青art技术是为了什么需要推广它？
+有人会认为在现在去在所有地区推广erp技术能起到保护的作用
+上面是argument1
+
+
+
+
+
+
+笔者建议应该从法律层面讨论将“禁止代孕”改为“规范代孕”。因为
+
+（1）由于子宫疾病、年龄等客观因素导致无法怀胎与分娩的女性仍然具有生育的权力；
+
+（2）如果法律对代孕一棒子打死，并不会杜绝地下代孕，相反会滋生个人层面的代孕，增加风险；
+
+（3）有代孕需求的夫妇很有可能选择允许代孕的国家。媒体一味宣传代孕的暴力、隐匿、不正规等，以“代孕王国”、“子宫出租”等博人眼球的标题进行宣传是不负责任的行为。笔者呼吁酝酿立法，对试管婴儿代孕进行严格的规范与监管。
+
+**Introduction**
+
+Reproductive technologies have revolutionized the field of medicine, offering new hope to individuals and couples facing infertility. However, the rapid advancement and increasing accessibility of assisted reproductive technology (ART) have raised ethical, social, and economic concerns. This study aims to explore the role of ART as a means to an end, rather than an end in itself, and to examine the implications of its promotion and restriction for public welfare.
+
+The use of ART has been widely debated in the literature. While some studies highlight the positive outcomes, such as increased fertility rates and the ability to start families, others point to potential risks, including high costs, emotional stress, and ethical dilemmas (Smith & Johnson, 2018; Lee et al., 2019). Despite these discussions, there is a lack of comprehensive research on how to balance the promotion and regulation of ART to maximize public benefit.
+
+This study seeks to address this gap by examining the impact of different levels of ART promotion and restriction across diverse societies. The primary objective is to determine the optimal regulatory framework that ensures access to ART while mitigating potential negative consequences. Specifically, the study will investigate the following research questions:
+1. What are the key factors influencing the promotion and restriction of ART?
+2. How do different regulatory approaches affect public welfare?
+3. What are the best practices for balancing ART promotion and restriction?
+
+To achieve these objectives, the study will employ a mixed-methods approach, combining quantitative data analysis with qualitative interviews. The findings are expected to provide valuable insights into the development of effective policies and guidelines for ART.
+
+The paper is organized as follows: The next section provides a detailed review of the relevant literature. This is followed by a description of the methodology used in the study. The results and discussion sections present the findings and their implications. Finally, the conclusion summarizes the main points and suggests directions for future research.
+
+finding what is we mainly want to get is the foundation of all of the government policy and people’s action. 
+找到我们主要想要得到的东西是政府政策和人民行动的基础。
+
+As a means rather than an ultimate aim to enhance public welfare, identifying what people truly and primarily desire serves as the foundation for government policy and the direction for medical research. Both the excessive promotion and the strict r                                      estriction of ART can lead to adverse outcomes. The former could significantly harm vulnerable women due to the rise of an underground industry driven by the substantial economic incentives associated with illegal practices such as surrogacy, which often favors “underground, unregulated, and unsupervised” procedures (Yao, H., Choi, J., & Leung, I., 2022, Conclusions para2). The latter, on the other hand, may extinguish the hope of many who might have had children through ART. Therefore, it is the first thing to master and properly use ART as a tool for the benefit of all people. ART as a Means to an End: 
+
+
+continuous function	连续函数
+integral	积分
+Riemann sum	黎曼和
+derivative	导数
+differential equation	微分方程
+partial derivative	偏导数
+limit	极限
+series	级数
+convergence	收敛
+divergence	发散
+inflection point	拐点
+local minimum	局部最小值
+graph	图表，曲线图
+
+continuous function	连续函数
+integral	积分
+Riemann sum	黎曼和
+derivative	导数
+differential equation	微分方程
+partial derivative	偏导数
+limit	极限
+series	级数
+convergence	收敛
+divergence	发散
+inflection point	拐点
+local minimum	局部最小值
+local maximum	局部最大值
+global minimum	全局最小值
+global maximum	全局最大值
+function	函数
+domain	定义域
+range	值域
+slope	斜率
+tangent line	切线
+asymptote	渐近线
+indefinite integral	不定积分
+definite integral	定积分
+antiderivative	反导数
+integration by parts	分部积分
+substitution method	换元法
+chain rule	链式法则
+product rule	乘积法则
+quotient rule	商法则
+mean value theorem	中值定理
+Taylor series	泰勒级数
+Maclaurin series	麦克劳林级数
+interval	区间
+open interval	开区间
+closed interval	闭区间
+
+
+MATH1853 复习Lecture 1
+MATH1853 学习Lecture 6
+MATH1853 TUT 4 阅读slide+做question+对答案
+MATH1853 Homework 2
+
+ENGG1300 复习Lecture 1-3
+ENGG1300 assessment 2
+ENGG1300 additional exercises 1-7
+ENGG1300 01 Axially loaded members
+ENGG1300 02a Statics and restraints
+ENGG1300 02b Redundancy and reactions
+ENGG1300 03a Pin jointed trusses
+ENGG1300 03b Pin jointed trusses
+ENGG1300 04 Cable structures
+ENGG1300 阅读课件 L1
+ENGG1300 阅读课件 L2
+ENGG1300 阅读课件 L3
+
+ENGG1310 
+ENGG1310 
+ENGG1310 
+ENGG1310 
+ENGG1310 
+ENGG1310 
+ENGG1310 
+ENGG1310 
+ENGG1310 
+ENGG1310 
+ENGG1310 
+ENGG1310 
+ENGG1310 
+ENGG1310 
+ENGG1310 
+ENGG1310 
+ENGG1310 
+ENGG1310 
+
+2. GPS 跟踪（字典、列表、元组和函数）
+编写一个 python 程序来管理用户的 GPS 位置。
+
+每个用户都有一个唯一的 ID（一个整数）和一个名称（一个没有空格的字符串）。
+
+用户在特定时间实例 t 的 GPS 位置由元组 x、y、t 表示，其中 x 和 y 分别表示该位置的经纬度，t 分别是时间实例。请注意，x 和 y 是浮点值，t 是非负整数。
+
+系统处理以下 5 个命令。
+
+InsertU userid username：插入新的用户记录，其中 userid 和 username 分别是用户的 ID 和名称。
+
+以下命令会将两个用户插入系统
+
+插入U 10001 Jim
+插入U 10002 插孔
+END
+InsertL userid x y t：插入 ID 等于 userid 的用户的 GPS 位置记录，x、y、t 是该位置的经度、纬度和时间实例。
+ 您可以假设 userid 始终存在（必须为该用户发出 InsertU 命令）
+
+以下命令会将两个用户插入系统，并为 Jim 记录 3 个 GPS 实例，为 Jack 记录 2 个 GPS 实例。您可以假设命令的时间始终按非降序排列。
+
+插入U 10001 Jim
+插入U 10002 插孔
+插入L 10001 1 1 1
+插入L 10002 2 3 2
+插入L 10001 2 1 2
+插入L 10002 4 5 3
+插入L 10001 2 5 4
+结束
+FindUserByID userid：打印 ID 等于 userid 的用户的名称。如果没有此用户，请打印 “No such user”。
+
+以下示例打印 “Jack”
+
+插入U 10001 Jim
+InsertU 10002 插孔
+FindUserByID 10002
+结束
+以下示例打印 “No such user”
+
+InsertU 10001 Jim
+InsertU 10002 Jack
+FindUserByID 10003
+END
+FindUserByName userName：打印用户的 ID 和名称，并将 userName 作为用户名的子字符串。如果未找到用户，请打印 “No such user”。
+
+例如，使用以下示例输入
+
+InsertU 10001 Jim
+InsertU 10002 Jack
+FindUserByName im
+END
+我们有以下输出
+
+10001 吉姆
+使用以下示例输入
+
+InsertU 10001 Jim
+InsertU 10002 Jack
+FindUserByName J
+END
+我们有以下输出
+
+10001 吉姆
+10002 杰克
+使用以下示例输入
+
+InsertU 10001 Jim
+InsertU 10002 Jack
+FindUserByName z
+END
+我们有以下输出
+
+没有此用户
+FindGPS userid t1 t2：打印 ID 等于 userid 的用户在时间段 [t1， t2] 内的 GPS 位置。每行都包含一条 “x y t” 形式的 GPS 记录。只需按照插入记录的相同顺序打印位置即可。如果没有此用户，请打印 “No such user”。
+
+使用以下示例输入
+
+插入U 10001 Jim
+插入U 10002 插孔
+插入L 10001 1 1 1
+插入L 10002 2 3 2
+插入L 10001 2 1 2
+插入L 10002 4 5 3
+插入L 10001 2 5 4
+插入L 10001 2 8 5
+FindGPS 10001 2 4
+结束
+我们有以下输出
+
+(2.0, 1.0, 2)
+（2.0、5.0、4）
+END：结束程序。
+
+您可以决定自己的变量来存储此程序中的数据。
+
+如果您想遵循我们的建议，请使用两个全局变量来存储数据：
+
+idName={}
+gps={}
+idName 是一个字典，其中 key 表示 userID（整数），value 表示 userName（字符串)
+
+gps 是一个字典，其中 key 表示 userID（整数），值是一个元组列表。
+
+每个元组都是相应用户的 GPS 位置 （x，y，t）。

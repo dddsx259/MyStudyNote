@@ -1,0 +1,30 @@
+1. 输入名字(仅输入一次)
+2. 根据名字改变title
+    1. change from Tic Tac Toe to Tic Tac Toe-Player: (player’s name)
+    2. the message title (located below the menu bar) should change
+        from “Enter your player name…” to “WELCOME (player’s name)”
+窗口下端是当前时间 “Current Time: XX:XX:XX”
+3. 输入名字后, 开始游戏, 玩家先手用X
+After the player makes a valid move, the message changes to: “Valid move, waiting
+for your opponent.”
+4. 判断输赢
+    1. 若有玩家赢了, 跳弹窗
+    2. 若下满棋子无人获胜, 结束这局
+5. 电脑两秒后下棋, 此后玩家才可以继续下棋
+    1. 电脑随机下在空格处
+        1. 判断输赢
+After the computer completes its move, the message changes to: “Your opponent has
+moved, now is your turn.”
+
+顶部用 JMenuBar:
+1. Control-Exit
+2. Help-Instructions-游戏信息
+
+
+You are required to write JavaDoc and JavaDoc Scope is listed as below(Required)
+1.Every non-private class or interface (file-level type).
+2.All public and protected constructors and methods, including event handlers and overridden
+methods.
+3.Include @param, @return, and @throws where applicable.
+JavaDoc for private members is optional but recommended if the logic is non-trivial. Trivial
+getters/setters do not need JavaDoc unless they contain additional logic.

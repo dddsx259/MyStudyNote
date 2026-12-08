@@ -1,0 +1,63 @@
+# COMP3230
+(exported by user 2026-10-29; Assignments+Lec+Tutorials+Exams snapshot)
+
+- [ ] PS2 Problem Set 2 [scope: Lec07–Lec09 / OSTEP Ch.26–Ch.32] @id(32ee7488-550f-48e8-8114-1a665c3a6217) @section(Assignments) @ddl(2026-10-30) @plan(2026-10-29) @priority(high) @est(150)
+  - [ ] PS2-Q1 Mutex bank deadlock [scope: Lec07–Lec08 / OSTEP Ch.28–Ch.30]
+  - [ ] PS2-Q2 Readers-Writers fairness [scope: Lec08 / OSTEP Ch.31]
+  - [ ] PS2-Q3 Deadlock trace/abort [scope: Lec09 / OSTEP Ch.32]
+  - [ ] PS2-Submit 提交 PS2 至 Moodle (slip days 共 5 天, 单次最多 3 天)
+- [ ] PA2 Jacobi multithreading [scope: Lec07 / OSTEP Ch.26–Ch.27] @id(080e7d23-8997-4ee8-99a8-29c99646e017) @section(Assignments) @ddl(2026-11-13) @plan(ddl) @priority(high) @est(480)
+  - [ ] PA2-Read seq+template 读 PA2 说明与顺序版模板 [scope: Lec07 / OSTEP Ch.26–Ch.27]
+  - [ ] PA2-parallel barrier+diff 多线程 + barrier + 收敛 diff 判定 [scope: Lec07 / OSTEP Ch.26–Ch.27]
+  - [ ] PA2-stats getrusage 统计 user/system 时间 [scope: Lec07]
+  - [ ] PA2-bench report 计时与 scaling 报告 [scope: Lec07]
+  - [ ] PA2-Submit 提交 PA2 (3230yash) [scope: Lec07 / OSTEP Ch.26–Ch.27]
+- [ ] PS3 完成 Problem Set 3 @id(ba8824a3-1203-4370-9d8b-fdd2705d83a6) @section(Assignments) @ddl(2026-11-30) @plan(ddl) @priority(med)
+- [x] PS1 Problem Set 1 (补交/确认 Moodle) @id(e8a9cf63-bc99-466c-bb5b-32d3e41a5570) @section(Assignments) @ddl(2026-10-09T00:00:00) @plan(ddl) @priority(high) @est(90)
+  - [ ] Q3 Process Control: fork/exec/zombie
+  - [ ] Q4 Scheduling: RR vs MLFQ / Lottery
+  - [ ] 检查并提交
+- [x] PA1 完成 Programming Assignment 1 (3230yash; 15 pts) [scope: Lec04 / OSTEP Ch.5] @id(af355b66-67ca-4b58-9007-a0b2022561f6) @section(Assignments) @ddl(2026-10-16) @plan(2026-10-15) @priority(high)
+  - [x] 补完前置知识
+  - [ ] 完成
+  - [ ] submit
+- [ ] Final 备考 期末考试 (2026-12-09 Wed 09:30–12:30; venue TBC; open-book 可带任意印刷/手写材料; 可计算器 approved models; scope 待课程方确认; 不设 Final-CS) [scope: 全学期至 Final] @id(7becc5ca-4da6-489e-b5b0-edee2a4d8aa2) @section(Exams) @ddl(2026-12-09) @plan(ddl) @priority(high)
+- [ ] Final-KP 复习知识点 (按 Lec/OSTEP 清单扫漏) @id(135b0588-ab52-4a3b-9606-ac0ef4cda9dc) @section(Exams) @plan(none) @priority(high)
+- [ ] Final-HW 整理 PS/PA/MiniLab 错题与官方·自解 @id(17b59018-d70a-466b-91ae-5026378d56ad) @section(Exams) @plan(none) @priority(med)
+- [ ] Final-PS 整理题集 + Tut 相关题 @id(f643801e-3835-447e-a06e-14a2b3ec5fea) @section(Exams) @plan(none) @priority(med)
+- [ ] Read:Lec06 阅读 Scheduling 讲义 @id(069c4678-00bb-4c7b-b955-db364ec42613) @section(Lec) @plan(2026-10-29) @priority(med)
+  - [ ] Read:OSTEP-Ch07 阅读 OSTEP Ch.7 Scheduling Intro @id(bea717ea-0c31-482f-a0ee-202f602a34e9) @priority(med)
+  - [ ] Read:OSTEP-Ch08 阅读 OSTEP Ch.8 MLFQ @id(d7169456-2b26-469a-895c-d790d81be798) @priority(med)
+  - [ ] Read:OSTEP-Ch09 阅读 OSTEP Ch.9 Proportional Share @id(1e76cce8-606c-486b-91c4-d7ae3518c39d) @priority(med)
+- [ ] Read:Lec07 阅读 Threads 讲义 @id(ce6fad58-5c77-421f-9759-99e52481a757) @section(Lec) @plan(2026-10-29) @priority(med)
+  - [ ] Read:OSTEP-Ch26 阅读 OSTEP Ch.26 Threads Intro @id(d5dbebf2-3cc3-4fa9-9a42-0fdfd05d3679) @priority(med)
+  - [ ] Read:OSTEP-Ch27 阅读 OSTEP Ch.27 Thread API @id(bb175b84-cbf8-4d38-901a-165dce513be8) @priority(med)
+- [ ] Read:Lec08 阅读 Synchronization 讲义 @id(4b71941d-d848-454b-967f-3d15595a5116) @section(Lec) @plan(2026-10-29) @priority(med)
+  - [ ] Read:OSTEP-Ch28 阅读 OSTEP Ch.28 Locks @id(762c67c3-5b95-4ab1-80fe-ce5d23f81e50) @priority(med)
+  - [ ] Read:OSTEP-Ch30 阅读 OSTEP Ch.30 Condition Variables @id(d7b468b5-8575-4644-8b5b-73602aeaeb93) @priority(med)
+  - [ ] Read:OSTEP-Ch31 阅读 OSTEP Ch.31 Semaphores @id(336e8fa7-0233-4d74-92e7-56ab30b84e30) @priority(low)
+- [ ] Read:Lec09 阅读 Deadlock 讲义 @id(b0692eae-69fa-4ede-887c-27713b7b0bf3) @section(Lec) @plan(2026-10-29) @priority(low)
+  - [ ] Read:OSTEP-Ch32 阅读 OSTEP Ch.32 Common Concurrency Problems @id(548930aa-6623-40de-a821-76f400b64924) @priority(low)
+- [ ] 读 OSTEP Ch.5 Process API @id(200f0288-9bec-428e-82e8-0231057a6db3) @section(Lec) @plan(none) @priority(med) @est(45)
+- [ ] 读 OSTEP Ch.6 Limited Direct Execution @id(4be5d5e2-f494-4b66-998f-0a97b32b3cb7) @section(Lec) @plan(none) @priority(med) @est(40)
+- [ ] 读 OSTEP Ch.7 Scheduling Intro @id(bea717ea-0c31-482f-a0ee-202f602a34e9) @section(Lec) @plan(none) @priority(med) @est(30)
+- [ ] 读 OSTEP Ch.8 MLFQ @id(d7169456-2b26-469a-895c-d790d81be798) @section(Lec) @plan(none) @priority(med) @est(30)
+- [ ] 读 OSTEP Ch.9 Proportional Share @id(1e76cce8-606c-486b-91c4-d7ae3518c39d) @section(Lec) @plan(none) @priority(med) @est(25)
+- [ ] 读 OSTEP Ch.26 Threads Intro @id(d5dbebf2-3cc3-4fa9-9a42-0fdfd05d3679) @section(Lec) @plan(none) @priority(med) @est(25)
+- [ ] 读 OSTEP Ch.27 Thread API @id(bb175b84-cbf8-4d38-901a-165dce513be8) @section(Lec) @plan(none) @priority(med) @est(25)
+- [ ] 读 OSTEP Ch.28 Locks @id(762c67c3-5b95-4ab1-80fe-ce5d23f81e50) @section(Lec) @plan(none) @priority(med) @est(35)
+- [ ] 读 OSTEP Ch.30 Condition Variables @id(d7b468b5-8575-4644-8b5b-73602aeaeb93) @section(Lec) @plan(none) @priority(med) @est(35)
+- [ ] 读 OSTEP Ch.31 Semaphores @id(336e8fa7-0233-4d74-92e7-56ab30b84e30) @section(Lec) @plan(none) @priority(low) @est(30)
+- [ ] 读 OSTEP Ch.32 Common Concurrency Problems @id(548930aa-6623-40de-a821-76f400b64924) @section(Lec) @plan(none) @priority(low) @est(30)
+- [x] Read:Lec01 阅读 Overview 讲义 @id(bc195257-a15a-41b9-b520-5246b7a9eca0) @section(Lec) @plan(none)
+- [x] Read:Lec02 阅读 C Programming 讲义 @id(0252fe5e-a363-48cf-a4f5-5a11541e87dd) @section(Lec) @plan(none)
+- [x] Read:Lec03 阅读 Introduction 讲义 @id(0f99027a-854f-41ca-9b1a-422ed4bb176c) @section(Lec) @plan(none)
+  - [ ] Read:OSTEP-Ch02 阅读 OSTEP Ch.2
+- [x] Read:Lec04 阅读 Process 讲义 @id(b9e9392d-b6cf-4027-86c1-47242afd1455) @section(Lec) @plan(none)
+  - [ ] Read:OSTEP-Ch04 阅读 OSTEP Ch.4
+  - [ ] Read:OSTEP-Ch05 阅读 OSTEP Ch.5 Process API @id(200f0288-9bec-428e-82e8-0231057a6db3) @priority(med)
+- [x] Read:Lec05 阅读 Virtualize CPU 讲义 @id(ed9a70eb-2e3c-443d-84d9-3f84ac93d9a3) @section(Lec) @plan(none)
+  - [ ] Read:OSTEP-Ch06 阅读 OSTEP Ch.6 Limited Direct Execution @id(4be5d5e2-f494-4b66-998f-0a97b32b3cb7) @priority(med)
+- [ ] Tut3 对照 Pthread [scope: Lec07] @id(d2fbe5d0-f352-4142-a145-527160da7690) @section(Tutorials) @plan(none) @priority(med)
+- [x] Tut1 对照 Warmup (对齐 PS1 Q1-Q2) [scope: Lec04-Lec06] @id(fa605746-dc95-468c-980d-bcc18bc76e68) @section(Tutorials) @plan(2026-10-14) @priority(med)
+- [x] Tut2 对照 Processes (对齐 PA1) [scope: Lec04 / OSTEP Ch.5] @id(5eaa80a0-db85-4608-a61f-c3069f717510) @section(Tutorials) @plan(2026-10-14) @priority(high)

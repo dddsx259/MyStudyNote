@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>COMP3230 T-F 判断题库</title>
+<style>
+@page { size: A4; }
+html { -webkit-print-color-adjust: exact; }
+body { font-family: "PingFang SC","Songti SC","Times New Roman",serif; font-size: 10.4pt; line-height: 1.55; color:#111; margin:0; }
+h1 { font-size: 17pt; line-height:1.3; margin: 0 0 12pt; padding-bottom: 6pt; border-bottom: 1.2pt solid #333; }
+h2 { font-size: 13.5pt; line-height:1.35; margin: 15pt 0 7pt; padding: 3pt 0 3pt 6pt; border-left: 4pt solid #444; background:#f3f3f3; break-after: avoid; }
+h3 { font-size: 11.4pt; margin: 11pt 0 4pt; color:#111; break-after: avoid; }
+h4 { font-size: 10.6pt; margin: 8pt 0 3pt; break-after: avoid; }
+p { margin: 2.6pt 0; text-align: left; orphans: 2; widows: 2; }
+ul, ol { margin: 2.6pt 0 2.6pt 0; padding-left: 1.35em; }
+li { margin: 1.2pt 0; }
+li > ul, li > ol { margin: 1pt 0; }
+table { width: 100%; border-collapse: collapse; margin: 5pt 0; font-size: 8.5pt; line-height: 1.34; }
+th, td { border: 0.5pt solid #8a8a8a; padding: 2.2pt 2.8pt; vertical-align: top; text-align: left; }
+th { background: #e9e9e9; font-weight: 600; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+td, th { word-break: break-word; overflow-wrap: anywhere; }
+pre { background:#f6f6f6; border:0.5pt solid #d0d0d0; padding: 4pt 5pt; font-size: 8.1pt; line-height:1.34; white-space: pre-wrap; word-break: break-word; break-inside: avoid; margin: 4pt 0; }
+code { font-family: "SF Mono","Menlo",monospace; font-size: 8.7pt; background:#f2f2f2; padding: 0 1.2pt; border-radius: 1pt; }
+pre code { background: none; padding: 0; font-size: 8.1pt; }
+blockquote { margin: 4pt 0; padding: 2.5pt 7pt; border-left: 2.5pt solid #b5b5b5; background:#fafafa; color:#2b2b2b; }
+blockquote p { margin: 1.2pt 0; }
+hr { border: none; border-top: 0.5pt solid #c8c8c8; margin: 7pt 0; }
+a { color: #143d7a; text-decoration: none; }
+.math-display { text-align: center; margin: 4pt 0; }
+.math-inline { white-space: nowrap; }
+strong { font-weight: 600; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']], processEscapes: true },
+  svg: { fontCache: 'local' },
+  options: { enableMenu: false },
+  startup: { pageReady: () => MathJax.startup.defaultPageReady().then(() => { window.__MATH_READY__ = true; }) }
+};
+</script>
+<script src="tex-svg.js"></script>
+</head><body>
+<h1>COMP3230 T-F 判断题库</h1>
+<blockquote>
+<p><strong>用法</strong>: 先遮住 <code>→</code> 后半句自测; 考场上当作「一句话事实」速查.
+2026 Final Q1 为 <strong>True/False 15 分</strong>: 先写判断, 再写一句机制/反例; 理由里要出现机制名.
+题号 <code>T-xxx</code> 便于回查; 分组按四条主线. 每条均给<strong>正确说法</strong>, 不要只记对错.</p>
+</blockquote>
+<hr />
+<h2>A. 进程 / CPU / 调度 (T-001 – T-028)</h2>
+<ul>
+<li><strong>T-001</strong> <code>fork</code> 后父子进程共享同一份变量, 父进程修改变量后子进程能看见. → <strong>False</strong>. <code>fork</code> 复制地址空间 (或 COW), 变量是<strong>副本</strong>, 虚拟地址相同但写时分离.</li>
+<li><strong>T-002</strong> <code>fork</code> 在子进程返回 0, 在父进程返回子进程 PID. → <strong>True</strong>. 失败时返回 <span class="math-inline">\(-1\)</span>.</li>
+<li><strong>T-003</strong> <code>fork</code> 失败时返回 <span class="math-inline">\(-1\)</span>, 且不创建子进程. → <strong>True</strong>.</li>
+<li><strong>T-004</strong> <code>exec</code> 成功后返回 0 给调用者. → <strong>False</strong>. 成功时<strong>不返回</strong>; 失败才返回 <span class="math-inline">\(-1\)</span>.</li>
+<li><strong>T-005</strong> <code>wait</code> 只能回收调用者的直接子进程. → <strong>True</strong>. 回收后子进程 PCB 释放.</li>
+<li><strong>T-006</strong> 僵尸进程仍占 PID/PCB, 但不占 CPU. → <strong>True</strong>. 等父进程 <code>wait</code> 后释放.</li>
+<li><strong>T-007</strong> 父进程先退出, 子进程会被 init/收养进程接管. → <strong>True</strong>. 成为孤儿进程.</li>
+<li><strong>T-008</strong> 进程可以从 blocked 直接进入 running. → <strong>False</strong>. 必须先 ready, 由调度器选中才 running.</li>
+<li><strong>T-009</strong> 系统调用完成后, CPU 返回到<strong>下一条</strong>用户指令. → <strong>True</strong>. <code>syscall</code> 本身已执行完.</li>
+<li><strong>T-010</strong> 缺页处理完成后, CPU <strong>重新执行</strong>触发缺页的那条指令. → <strong>True</strong>. 该指令从未完成.</li>
+<li><strong>T-011</strong> TLB miss 处理完成后, CPU <strong>重新执行</strong>触发 miss 的那条指令. → <strong>True</strong>. 与缺页同为「重试同一条」, 但页已在内存.</li>
+<li><strong>T-012</strong> 一次 mode switch 一定伴随一次 context switch. → <strong>False</strong>. 系统调用可只换模式不换进程.</li>
+<li><strong>T-013</strong> 一次 context switch 一定切换地址空间. → <strong>False</strong>. 同进程内线程切换不换地址空间.</li>
+<li><strong>T-014</strong> timer interrupt 是进程<strong>自愿</strong>让出 CPU 的机制. → <strong>False</strong>. 是<strong>非自愿</strong>抢占; 系统调用才是自愿交权.</li>
+<li><strong>T-015</strong> 关中断在多核上足以提供互斥. → <strong>False</strong>. 其他核仍可进临界区; 必须用原子指令/锁.</li>
+<li><strong>T-016</strong> 单核上正确的并发解法, 在多核上一定仍然正确. → <strong>False</strong>. 只靠关中断的解法会失效.</li>
+<li><strong>T-017</strong> 多核上正确的并发解法, 在单核上一定仍然正确. → <strong>True</strong>. 单核只是交错更少的一种特例.</li>
+<li><strong>T-018</strong> FIFO 可能出现护航效应 (convoy effect). → <strong>True</strong>. 长任务挡住后面短任务.</li>
+<li><strong>T-019</strong> SJF 对任意到达序列都使平均等待时间最小. → <strong>False</strong>. 「最优」需同时到达 + 非抢占 + burst 已知.</li>
+<li><strong>T-020</strong> RR 的时间片越小越好. → <strong>False</strong>. 太小则切换开销占比高; 太大退化成 FIFO.</li>
+<li><strong>T-021</strong> MLFQ 中进程必须用尽 allotment 才降级. → <strong>True</strong>. 这是防 gaming 的关键规则.</li>
+<li><strong>T-022</strong> MLFQ 中进程主动让出 CPU 会降级. → <strong>False</strong>. 主动让出不降级 (否则 I/O 密集任务被误罚).</li>
+<li><strong>T-023</strong> MLFQ 若不做 priority boost, 长任务可能饥饿. → <strong>True</strong>.</li>
+<li><strong>T-024</strong> lottery 调度在短期能精确按票数比例分配 CPU. → <strong>False</strong>. 短期随机, 长期才近似比例.</li>
+<li><strong>T-025</strong> 响应时间 = 完成时间 − 到达时间. → <strong>False</strong>. 那是周转; 响应 = <strong>首次运行</strong> − 到达.</li>
+<li><strong>T-026</strong> 周转时间 = 完成时间 − 到达时间. → <strong>True</strong>.</li>
+<li><strong>T-027</strong> 等待时间 = 周转时间 − CPU burst. → <strong>True</strong>.</li>
+<li><strong>T-028</strong> 题目里的上下文切换开销为 0 是真实假设. → <strong>False</strong>. 只是简化; 真实切换有保存/恢复与 cache 污染代价.</li>
+</ul>
+<h2>B. 并发 / 同步 (T-029 – T-060)</h2>
+<ul>
+<li><strong>T-029</strong> 临界区三要求是互斥、前进、有界等待. → <strong>True</strong>.</li>
+<li><strong>T-030</strong> 单核系统不需要锁. → <strong>False</strong>. 抢占/中断仍会造成交错, 竞态照样发生.</li>
+<li><strong>T-031</strong> Test-and-Set 是硬件提供的原子指令. → <strong>True</strong>.</li>
+<li><strong>T-032</strong> 自旋锁适合等待时间很长的临界区. → <strong>False</strong>. 长时间自旋浪费 CPU; 应阻塞.</li>
+<li><strong>T-033</strong> 条件变量会保存历史 signal. → <strong>False</strong>. 没有等待者时 signal 丢失 (Mesa 语义).</li>
+<li><strong>T-034</strong> <code>cond_signal</code> 之后等待者一定立即运行. → <strong>False</strong>. 只是移到就绪队列, 还要竞争锁与 CPU.</li>
+<li><strong>T-035</strong> 条件变量的等待必须放在 <code>while</code> 循环里. → <strong>True</strong>. 被唤醒后条件可能又被改变.</li>
+<li><strong>T-036</strong> 同一条件有多个等待者、且一次状态变化可能<strong>同时满足多个</strong>时, 应使用 <code>broadcast</code>. → <strong>True</strong>. <code>signal</code> 只唤醒一个; 若一次只可能满足一个, 用 <code>signal</code> 更好 (避免惊群).</li>
+<li><strong>T-037</strong> 信号量在没有等待者时 <code>post</code>, 计数会丢失. → <strong>False</strong>. 信号量<strong>记计数</strong>, 之后 <code>wait</code> 直接通过.</li>
+<li><strong>T-038</strong> <code>sem_wait</code> 与 <code>sem_post</code> 必须由同一个线程配对调用. → <strong>False</strong>. 信号量可跨线程/进程传递.</li>
+<li><strong>T-039</strong> 二值信号量可以当作互斥锁使用. → <strong>True</strong>.</li>
+<li><strong>T-040</strong> 信号量解有界缓冲时, <code>mutex</code> 可以省略. → <strong>False</strong>. 省略会导致 <code>put/get</code> 对缓冲区数据竞争.</li>
+<li><strong>T-041</strong> 有界缓冲信号量解的标准初值是 <code>empty=N, full=0, mutex=1</code>. → <strong>True</strong>.</li>
+<li><strong>T-042</strong> 有界缓冲信号量解满足不变式 <code>empty + full = N</code>. → <strong>True</strong>.</li>
+<li><strong>T-043</strong> 读者-写者问题允许多个写者同时写. → <strong>False</strong>. 写者必须<strong>独占</strong>.</li>
+<li><strong>T-044</strong> 读者优先的读者-写者解法可能饿死写者. → <strong>True</strong>.</li>
+<li><strong>T-045</strong> 写者优先的解法可能饿死读者. → <strong>True</strong>.</li>
+<li><strong>T-046</strong> C 语言中 <code>x++</code> 是原子操作. → <strong>False</strong>. 读-改-写三步, 可交错丢失更新.</li>
+<li><strong>T-047</strong> 竞态条件只可能发生在多核机器上. → <strong>False</strong>. 单核抢占/中断也会交错.</li>
+<li><strong>T-048</strong> 同一把锁可以保护多个不同的共享变量. → <strong>True</strong>. 只要所有访问都在同一临界区内.</li>
+<li><strong>T-049</strong> 每一把锁定义自己的临界区. → <strong>True</strong>. 不同锁之间互不排斥.</li>
+<li><strong>T-050</strong> 持有 mutex 的线程可以被抢占. → <strong>True</strong>. 锁不关抢占; 只是别人进不了同一临界区.</li>
+<li><strong>T-051</strong> 单核上关中断能防止同核抢占. → <strong>True</strong>. 但不能防其他核.</li>
+<li><strong>T-052</strong> 计数信号量的内部值可以为负. → <strong>True</strong>. 负值绝对值 = 等待者个数.</li>
+<li><strong>T-053</strong> <code>sem_wait</code> 在信号量值 <span class="math-inline">\(&gt;0\)</span> 时不会阻塞. → <strong>True</strong>. 减 1 后直接返回.</li>
+<li><strong>T-054</strong> <code>pthread_cond_wait</code> 返回时已自动重新持有 mutex. → <strong>True</strong>.</li>
+<li><strong>T-055</strong> 调用 <code>pthread_cond_signal</code> 时不持锁可能丢失唤醒. → <strong>True</strong>. 允许但危险; 通常应在持锁时 signal.</li>
+<li><strong>T-056</strong> 有界缓冲 CV 版在只有一个生产者、一个消费者时, 可以安全地用 <code>if</code> 代替 <code>while</code>. → <strong>False</strong>. Pthreads 允许虚假唤醒, Mesa 语义下被唤醒后条件可能又变假; 即使用 <code>if</code> 在 SPSC 也不可依赖, 通用必须 <code>while</code>.</li>
+<li><strong>T-057</strong> 生产者消费者中应先 <code>wait(mutex)</code> 再 <code>wait(empty)</code>. → <strong>False</strong>. 顺序反了会持锁睡眠导致死锁; 应先等资源信号量.</li>
+<li><strong>T-058</strong> 读者-写者中的读者计数变量本身也需要互斥保护. → <strong>True</strong>.</li>
+<li><strong>T-059</strong> 可用初值为 0 的信号量实现「B 在 A 之后执行」的顺序同步. → <strong>True</strong>. A 完成后 <code>post</code>, B <code>wait</code>.</li>
+<li><strong>T-060</strong> 活锁 (livelock) 中线程仍在运行但无法推进. → <strong>True</strong>. 与死锁的「阻塞不动」不同.</li>
+</ul>
+<h2>C. 死锁 (T-061 – T-075)</h2>
+<ul>
+<li><strong>T-061</strong> 四个必要条件同时成立就一定发生死锁. → <strong>False</strong>. 四条件是<strong>必要</strong>而非充分; 还需实际形成等待环等.</li>
+<li><strong>T-062</strong> 破坏四条件中的任意一个即可<strong>预防</strong>死锁. → <strong>True</strong>.</li>
+<li><strong>T-063</strong> 处于安全状态的系统一定不会死锁. → <strong>True</strong>.</li>
+<li><strong>T-064</strong> 不会死锁的系统一定处于安全状态. → <strong>False</strong>. 安全是更强的充分条件.</li>
+<li><strong>T-065</strong> 银行家算法中 <code>Need = Max − Available</code>. → <strong>False</strong>. 是 <code>Max − Allocation</code>.</li>
+<li><strong>T-066</strong> 银行家算法试分配后若状态不安全, 必须回滚并拒绝请求. → <strong>True</strong>.</li>
+<li><strong>T-067</strong> <strong>每类资源只有一个实例</strong>时, 资源分配图有环 ⇒ 一定死锁. → <strong>True</strong>. 环上每个进程都在等下一个进程持有的唯一实例.</li>
+<li><strong>T-068</strong> <strong>每类资源有多个实例</strong>时, 资源分配图有环 ⇒ 一定死锁. → <strong>False</strong>. 有环只是<strong>可能</strong>; 要用「Request ≤ Work」的可化简算法判.</li>
+<li><strong>T-069</strong> 给所有资源编号并要求按递增顺序申请, 可破坏循环等待. → <strong>True</strong>.</li>
+<li><strong>T-070</strong> 一次性申请全部所需资源, 可破坏「持有并等待」. → <strong>True</strong>. 代价是利用率低/可能饥饿.</li>
+<li><strong>T-071</strong> 允许抢占资源可破坏「不可抢占」条件. → <strong>True</strong>.</li>
+<li><strong>T-072</strong> 死锁就是饥饿. → <strong>False</strong>. 死锁是环上永久阻塞; 饥饿是长期抢不到但系统仍在推进.</li>
+<li><strong>T-073</strong> <strong>单实例</strong>资源下, 死锁检测可用 wait-for graph 找环. → <strong>True</strong>. 单实例时环即死锁; 多实例要用资源分配图 + 可化简算法.</li>
+<li><strong>T-074</strong> 银行家算法属于死锁<strong>检测</strong>. → <strong>False</strong>. 属于死锁<strong>避免</strong> (动态判安全).</li>
+<li><strong>T-075</strong> 死锁恢复可以终止进程、回滚检查点或抢占资源. → <strong>True</strong>.</li>
+</ul>
+<h2>D. 内存 (T-076 – T-105)</h2>
+<ul>
+<li><strong>T-076</strong> 分页会产生外部碎片. → <strong>False</strong>. 分页等大分配, 只有<strong>内部</strong>碎片.</li>
+<li><strong>T-077</strong> <strong>纯分段 (变长分配)</strong> 会产生内部碎片. → <strong>False</strong>. 纯分段产生<strong>外部</strong>碎片; 只有把段按固定大小块分配时才可能有内部碎片.</li>
+<li><strong>T-078</strong> 分页会产生内部碎片. → <strong>True</strong>. 最后一页可能填不满.</li>
+<li><strong>T-079</strong> 无 TLB 时, 单级分页的每次访存需要 2 次物理内存访问. → <strong>True</strong>. 一次页表, 一次数据.</li>
+<li><strong>T-080</strong> TLB 命中时仍需额外访问页表. → <strong>False</strong>. 命中直接用 PFN, 只做一次数据访存.</li>
+<li><strong>T-081</strong> TLB 项只需要 VPN 与 PFN, 不需要控制位. → <strong>False</strong>. 还需 valid/dirty/权限等, 否则命中后无法判保护.</li>
+<li><strong>T-082</strong> 多级页表使每个页表项变小. → <strong>False</strong>. 省的是<strong>未使用的子树</strong>, 每项大小不变.</li>
+<li><strong>T-083</strong> 多级页表可以避免为未使用的地址区间分配页表页. → <strong>True</strong>.</li>
+<li><strong>T-084</strong> <strong>单级</strong>页表大小 = <span class="math-inline">\(2^{\text{VPN 位数}}\times\)</span> 每个 PTE 的字节数. → <strong>True</strong>. 多级不适用此式: 应是「已分配页表页数 × 页大小」.</li>
+<li><strong>T-085</strong> 物理地址 = PFN + offset. → <strong>False</strong>. 是 <span class="math-inline">\(\text{PFN}\times 2^{d}+\text{offset}\)</span> (PFN 左移 <span class="math-inline">\(d\)</span> 位).</li>
+<li><strong>T-086</strong> 页大小 4 KiB 时, 页内偏移是 12 位. → <strong>True</strong>.</li>
+<li><strong>T-087</strong> 段的大小可变, 页的大小固定. → <strong>True</strong>.</li>
+<li><strong>T-088</strong> base &amp; bounds 方案不会产生内部碎片. → <strong>False</strong>. 堆与栈之间的空隙就是内部碎片.</li>
+<li><strong>T-089</strong> 越界访问由 OS 定期轮询发现. → <strong>False</strong>. 由 MMU/CPU 在访存时检查并 trap.</li>
+<li><strong>T-090</strong> 缺页发生时, 该页的 present 位为 0. → <strong>True</strong>.</li>
+<li><strong>T-091</strong> present 位为 0 时, PTE 中的 PFN 字段仍然有效. → <strong>False</strong>. 该字段此时存磁盘地址.</li>
+<li><strong>T-092</strong> 缺页一定意味着非法访问. → <strong>False</strong>. 按需分页下缺页是正常机制.</li>
+<li><strong>T-093</strong> 抖动时 CPU 利用率很高. → <strong>False</strong>. 进程都在等页, CPU 利用率反而下降.</li>
+<li><strong>T-094</strong> 抖动的判据是各进程工作集之和超过可用帧数. → <strong>True</strong>. <span class="math-inline">\(\sum w_i&gt;M\)</span>.</li>
+<li><strong>T-095</strong> LRU 是栈算法, 不会出现 Belady 异常. → <strong>True</strong>.</li>
+<li><strong>T-096</strong> FIFO 可能出现 Belady 异常. → <strong>True</strong>.</li>
+<li><strong>T-097</strong> LFU 平局时换最近装入的页. → <strong>False</strong>. 换<strong>最早</strong>装入的页.</li>
+<li><strong>T-098</strong> clock 算法扫到引用位为 1 的帧就直接换出. → <strong>False</strong>. 先清 0 再前进, 给二次机会.</li>
+<li><strong>T-099</strong> optimal 替换策略可以在真实系统中实现. → <strong>False</strong>. 需要未来信息, 只作基准.</li>
+<li><strong>T-100</strong> 增大页大小总能降低总代价. → <strong>False</strong>. 缺页率降, 但内部碎片与单次传输代价升.</li>
+<li><strong>T-101</strong> TLB miss 一定意味着缺页. → <strong>False</strong>. 页通常仍在内存, 只是 TLB 没缓存.</li>
+<li><strong>T-102</strong> 页表存放在磁盘上, 每次访存都读磁盘. → <strong>False</strong>. 页表在内存, PTBR 指向; 多级遍历才多次访存.</li>
+<li><strong>T-103</strong> 倒排页表的大小与虚拟页数成正比. → <strong>False</strong>. 与<strong>物理页数</strong>成正比.</li>
+<li><strong>T-104</strong> ASID 可避免进程切换时清空整个 TLB. → <strong>True</strong>.</li>
+<li><strong>T-105</strong> 48 位虚拟地址、4 KiB 页时, VPN 是 36 位. → <strong>True</strong>.</li>
+</ul>
+<h2>E. 文件系统 (T-106 – T-120)</h2>
+<ul>
+<li><strong>T-106</strong> 创建硬链接会创建一个新的 inode. → <strong>False</strong>. 共享原 inode, 只增加引用计数.</li>
+<li><strong>T-107</strong> 符号链接保存的是目标文件的路径. → <strong>True</strong>.</li>
+<li><strong>T-108</strong> 删除原文件后, 指向它的硬链接仍能读到数据. → <strong>True</strong>. inode 引用计数未到 0.</li>
+<li><strong>T-109</strong> 删除原文件后, 指向它的符号链接会悬空. → <strong>True</strong>.</li>
+<li><strong>T-110</strong> 目录本质上也是一种文件. → <strong>True</strong>.</li>
+<li><strong>T-111</strong> FAT 为每个文件保存一项. → <strong>False</strong>. 为每个<strong>磁盘块</strong>保存一项.</li>
+<li><strong>T-112</strong> bitmap 中每一位表示一个块是否空闲. → <strong>True</strong> (data bitmap).</li>
+<li><strong>T-113</strong> 32 位项时, FAT 占的空间约为 data bitmap 的 32 倍. → <strong>True</strong>. 同为每块一位/一项.</li>
+<li><strong>T-114</strong> inode 里保存文件名. → <strong>False</strong>. 文件名在目录项里; inode 存元数据与块指针.</li>
+<li><strong>T-115</strong> 一个文件可以有多个硬链接. → <strong>True</strong>.</li>
+<li><strong>T-116</strong> 符号链接可以跨文件系统. → <strong>True</strong>.</li>
+<li><strong>T-117</strong> 硬链接可以跨文件系统. → <strong>False</strong>. 硬链接共享 inode, 不能跨卷.</li>
+<li><strong>T-118</strong> 日志文件系统应先写最终位置, 再写 log. → <strong>False</strong>. 必须先写 log 并提交, 再写最终位置.</li>
+<li><strong>T-119</strong> fsck 可以恢复被覆盖的数据内容. → <strong>False</strong>. 只能修结构不一致.</li>
+<li><strong>T-120</strong> 冷缓存下 <code>open(&quot;/a/b/c&quot;)</code> 需要 <span class="math-inline">\(2L+1=7\)</span> 次磁盘读. → <strong>True</strong>. 每级目录 2 次 + 目标 inode 1 次.</li>
+</ul>
+<hr />
+<h2>盲测 20 题 (只给题号, 答案在上文)</h2>
+<p>T-005, T-010, T-013, T-015, T-019, T-022, T-025, T-033, T-037, T-040, T-046, T-055, T-061, T-065, T-068, T-078, T-085, T-092, T-098, T-118.</p>
+<blockquote>
+<p>自测标准: 20 题中 ≥18 题能同时说出<strong>判断</strong>与<strong>理由</strong>, 才达到 Q1 的要求; 错的回对应手册 §3.3.</p>
+</blockquote>
+
+</body></html>

@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>COMP3230 考前 30 分钟冲刺: 按 57 节扫一遍</title>
+<style>
+@page { size: A4; }
+html { -webkit-print-color-adjust: exact; }
+body { font-family: "PingFang SC","Songti SC","Times New Roman",serif; font-size: 10.4pt; line-height: 1.55; color:#111; margin:0; }
+h1 { font-size: 17pt; line-height:1.3; margin: 0 0 12pt; padding-bottom: 6pt; border-bottom: 1.2pt solid #333; }
+h2 { font-size: 13.5pt; line-height:1.35; margin: 15pt 0 7pt; padding: 3pt 0 3pt 6pt; border-left: 4pt solid #444; background:#f3f3f3; break-after: avoid; }
+h3 { font-size: 11.4pt; margin: 11pt 0 4pt; color:#111; break-after: avoid; }
+h4 { font-size: 10.6pt; margin: 8pt 0 3pt; break-after: avoid; }
+p { margin: 2.6pt 0; text-align: left; orphans: 2; widows: 2; }
+ul, ol { margin: 2.6pt 0 2.6pt 0; padding-left: 1.35em; }
+li { margin: 1.2pt 0; }
+li > ul, li > ol { margin: 1pt 0; }
+table { width: 100%; border-collapse: collapse; margin: 5pt 0; font-size: 8.5pt; line-height: 1.34; }
+th, td { border: 0.5pt solid #8a8a8a; padding: 2.2pt 2.8pt; vertical-align: top; text-align: left; }
+th { background: #e9e9e9; font-weight: 600; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+td, th { word-break: break-word; overflow-wrap: anywhere; }
+pre { background:#f6f6f6; border:0.5pt solid #d0d0d0; padding: 4pt 5pt; font-size: 8.1pt; line-height:1.34; white-space: pre-wrap; word-break: break-word; break-inside: avoid; margin: 4pt 0; }
+code { font-family: "SF Mono","Menlo",monospace; font-size: 8.7pt; background:#f2f2f2; padding: 0 1.2pt; border-radius: 1pt; }
+pre code { background: none; padding: 0; font-size: 8.1pt; }
+blockquote { margin: 4pt 0; padding: 2.5pt 7pt; border-left: 2.5pt solid #b5b5b5; background:#fafafa; color:#2b2b2b; }
+blockquote p { margin: 1.2pt 0; }
+hr { border: none; border-top: 0.5pt solid #c8c8c8; margin: 7pt 0; }
+a { color: #143d7a; text-decoration: none; }
+.math-display { text-align: center; margin: 4pt 0; }
+.math-inline { white-space: nowrap; }
+strong { font-weight: 600; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']], processEscapes: true },
+  svg: { fontCache: 'local' },
+  options: { enableMenu: false },
+  startup: { pageReady: () => MathJax.startup.defaultPageReady().then(() => { window.__MATH_READY__ = true; }) }
+};
+</script>
+<script src="tex-svg.js"></script>
+</head><body>
+<h1>COMP3230 考前 30 分钟冲刺: 按 57 节扫一遍</h1>
+<blockquote>
+<p>生成: final-review 叙事版 | 课程: COMP3230 | 单元: 00 冲刺 | 源: 卷1–卷4 (57 节)
+结构: 本文 1–8 节 (60 条必看 + 57 组逐节 + 20 条易错 + 8 条口径)
+最后更新: 2026-12-07
+用法: 考前 30 分钟与进场前; 每条只读破折号后的<strong>加粗结论</strong>, <code>⚠</code> 是扣分点</p>
+</blockquote>
+<p><a href="00%20%E6%80%BB%E8%A7%88%E4%B8%8E%E5%A4%8D%E4%B9%A0%E8%B7%AF%E7%BA%BF.md">← 返回 00 总览与复习路线</a></p>
+<h2>0. 30 分钟怎么用</h2>
+<table>
+<thead>
+<tr>
+<th>时段</th>
+<th>分钟</th>
+<th>只看这些</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前 10 min</td>
+<td>10</td>
+<td>本文 §1 的 60 条 (7 题各 ≥6 条), 一条一行, 不回头</td>
+</tr>
+<tr>
+<td>中 15 min</td>
+<td>15</td>
+<td>§2 卷1 4 min / §3 卷2 3 min / §4 卷3 5 min / §5 卷4 3 min, 按卷扫 57 节</td>
+</tr>
+<tr>
+<td>后 5 min</td>
+<td>5</td>
+<td>本文 §6 易错 + §7 口径</td>
+</tr>
+<tr>
+<td>进场前</td>
+<td>1</td>
+<td>本文 §8 六行清单</td>
+</tr>
+</tbody>
+</table>
+<p>读法: 每条只读破折号后的<strong>加粗结论</strong>, <code>⚠</code> 后半句是扣分点; 公式只扫一眼, 不在考场推; 时间不够就只保本文 §1 + §6 + §7. 本文 §2–§5 标题里的 <code>(N min)</code> 是扫描时间, 全卷合计 15 min.</p>
+<h2>1. 最后 10 分钟: 60 条必看</h2>
+<p><strong>Q1 T/F 与全课判断 (8 条)</strong></p>
+<ul>
+<li>§12 进内核 ≠ 换进程 — <strong><code>getpid</code> 是 2 次 mode switch / 0 次 context switch</strong>. ⚠ 只有阻塞 syscall 与 <code>exit</code> 必然换人.</li>
+<li>§9 返回地址 — <strong>fault 存本条要重做, trap 与 interrupt 存下一条</strong>. ⚠ 除零、段错误是 fault 却不重做.</li>
+<li>§4 fork 的两张账 — <strong>值独立、虚拟地址 (virtual address) 相同; 可变的共享状态只有 OFT 的偏移 (COW 页在写前仍共享只读)</strong>. ⚠ 全局变量也不共享.</li>
+<li>§5 僵尸 — <strong>PCB 与退出码留到父 <code>wait</code>, 是设计不是 bug</strong>. ⚠ <code>kill -9</code> 杀不掉僵尸.</li>
+<li>§8 双模式 — <strong>是保护的必要条件, 不是充分条件</strong>. ⚠ 还需地址空间 (address space) 隔离.</li>
+<li>§21 CV (condition variable) 不记历史 — <strong>空队列 <code>signal</code> 直接丢弃, 信号量 (semaphore) 却记计数</strong>. ⚠ 没状态变量就永远等.</li>
+<li>§20 关中断 — <strong>屏蔽位每核私有, 只在 <span class="math-inline">\(n=1\)</span> 时够用</strong>. ⚠ 它解决抢占, 不解决并行.</li>
+<li>§24 有环 — <strong>单实例有环 ⇔ 死锁 (deadlock), 多实例有环只是必要</strong>. ⚠ 四条件写成充要也错.</li>
+</ul>
+<p><strong>Q2 调度 (scheduling, 8 条)</strong></p>
+<ul>
+<li>§14 FIFO — <strong>A–E 平均周转 (turnaround) 8.6, 等待 (waiting) 与响应 (response) 4.6</strong>. ⚠ 长作业先跑时短作业平均等待 <span class="math-inline">\(\ge S-\max a_j\)</span>.</li>
+<li>§14 SJF — <strong>平均周转 7.6, 只在同时到达 + 非抢占下最优</strong>. ⚠ 有到达时间就不一定.</li>
+<li>§14 HRRN — <strong><span class="math-inline">\((w+s)/s\)</span> 随等待严格递增, 平均 8.0, 不饿死</strong>. ⚠ 写成 <span class="math-inline">\(s/(w+s)\)</span> 方向就反了.</li>
+<li>§15 STCF — <strong>平均周转 7.2 最好, 但响应 2.0 差</strong>. ⚠ 每次新到达都要按剩余时间重选.</li>
+<li>§15 RR — <strong><span class="math-inline">\(q=1\)</span> 时周转 10.8 (最差)、响应 0.8 (最好)</strong>. ⚠ 片到期与 I/O 完成谁先入队要写口径.</li>
+<li>§15 MLFQ — <strong>累计 allotment 用尽才降级, 每 <span class="math-inline">\(S\)</span> 全体 boost 并清 <code>used</code></strong>. ⚠ 旧版「片用完才降」会被 yield 钻空子.</li>
+<li>§15 MLFQ 配额 — <strong>4 级 1/2/4/8 ms, 沉底共 15 ms</strong>. ⚠ 层号方向: 最高层量子最小.</li>
+<li>§16 没有全能冠军 — <strong>周转最优 7.2 (STCF) 与响应最优 0.8 (RR) 不可兼得</strong>. ⚠ 说「某算法最好」必须先说指标.</li>
+</ul>
+<p><strong>Q3 线程 (thread) 与同步 (10 条)</strong></p>
+<ul>
+<li>§17 线程私有 — <strong>PC、寄存器、用户栈 + 内核栈、TCB</strong>. ⚠ 共享里有页表, 一条线程 <code>free</code> 后另一条的指针立刻悬空.</li>
+<li>§17 调度单位 — <strong>进程是资源分配单位, 线程是调度单位</strong>. ⚠ 线程切换不换页表, 所以不刷 TLB.</li>
+<li>§19 三条要求 — <strong>互斥 (mutual exclusion)、前进 (progress)、有界等待 (bounded waiting)</strong>. ⚠ 自旋锁 (spin lock) 只满足前两条, mutex 默认不保证 FIFO.</li>
+<li>§20 TAS — <strong>互斥 + 前进, 没有有界等待</strong>. ⚠ 通过循环只证明互斥, 不证明公平.</li>
+<li>§20 mutex — <strong>有 owner, 拿不到就阻塞; 二值信号量无 owner</strong>. ⚠ 多 <code>post</code> 一次就有两条同时进.</li>
+<li>§21 CV — <strong><code>wait</code> 三步原子, Mesa 下必须 <code>while</code> 重查</strong>. ⚠ 用 <code>if</code> 会取空.</li>
+<li>§21 信号量 — <strong>记计数、无 owner、<code>wait</code> 不放锁; 负值的绝对值 = 等待数</strong>. ⚠ 初值写错后面全错.</li>
+<li>§22 有界缓冲 — <strong>1 mutex + 2 CV, 或 <code>empty=MAX, full=0, mutex=1</code></strong>. ⚠ 先 <code>wait(mutex)</code> 再等资源 → 死锁.</li>
+<li>§23 读者优先 — <strong>新读者不看写者在等 ⇒ 写者饥饿</strong>. ⚠ turnstile 反转后可能饿死读者.</li>
+<li>§28 两类 bug — <strong>原子性违反用同一把锁包住整段; 顺序违反用状态变量 + CV</strong>. ⚠ <code>sleep</code> 只降概率.</li>
+</ul>
+<p><strong>Q4 死锁 (8 条)</strong></p>
+<ul>
+<li>§25 四条件 — <strong>互斥、持有并等待、不可抢占、循环等待, 必要不充分</strong>. ⚠ 四条齐了不一定已死锁.</li>
+<li>§25 全序 — <strong>按编号严格递增申请 ⇒ 不可能有环</strong>. ⚠ <code>m1 == m2</code> 时不加特例会自死锁.</li>
+<li>§26 三态 — <strong>安全 ⇒ 无死锁; 无死锁 ⇏ 安全; 不安全 ⇏ 死锁</strong>. ⚠ 不安全只表示无法保证全部完成.</li>
+<li>§26 安全性 — <strong><code>Work += Allocation</code>, 归还的不是 <code>Max</code></strong>. ⚠ 还错就漏判不安全.</li>
+<li>§26 请求五步 — <strong><code>&gt;Need</code> 非法, <code>&gt;Available</code> 阻塞, 试分配改三处, 不安全回滚三处</strong>. ⚠ 少改一处必错.</li>
+<li>§27 检测 — <strong>可化简比 <code>Request</code>, 银行家比 <code>Need</code></strong>. ⚠ 用 <code>Need</code> 做检测会误报.</li>
+<li>§26 银行家 — <strong>拒绝造成的是饥饿 (starvation), 不是死锁</strong>. ⚠ 回滚后要重判安全.</li>
+<li>§24 图 — <strong>分配边 <span class="math-inline">\(R\to T\)</span>, 请求边 <span class="math-inline">\(T\to R\)</span>; 等待图只对单实例有效</strong>. ⚠ 多实例硬画边不唯一.</li>
+</ul>
+<p><strong>Q5 分页与地址 (10 条)</strong></p>
+<ul>
+<li>§36 翻译 — <strong><span class="math-inline">\(\mathrm{VPN}=v\gg d\)</span>, <span class="math-inline">\(\mathrm{PA}=(\mathrm{PFN}\ll d)\mid\text{offset}\)</span></strong>. ⚠ PFN 位宽是 <span class="math-inline">\(m-d\)</span> 不是 <span class="math-inline">\(n-d\)</span>.</li>
+<li>§36 两次访存 — <strong>一次逻辑访存 = 读 PTE + 取数 = 2 次物理访存</strong>. ⚠ 地址依赖, 合并不了.</li>
+<li>§37 PTE 宽度 — <strong><span class="math-inline">\(w=(m-d)+c\)</span>, <span class="math-inline">\(e=2^{\lceil\log_2(w/8)\rceil}\)</span></strong>. ⚠ 38 位要取整到 8 B.</li>
+<li>§37 线性页表 (page table) — <strong><span class="math-inline">\(e\cdot2^{n-d}\)</span>, 与物理内存大小无关</strong>. ⚠ 32 位/4 KiB/4 B ⇒ 4 MiB.</li>
+<li>§38 TLB (translation lookaside buffer) 项宽 — <strong><span class="math-inline">\((n-d)+(m-d)+c\)</span>, 组相联再减 <span class="math-inline">\(\log_2 s\)</span></strong>. ⚠ 2023: <span class="math-inline">\(32+24+8=64\)</span> 位.</li>
+<li>§40 级数与切分 — <strong><span class="math-inline">\(k=d-\log_2 e\)</span>, <span class="math-inline">\(L=\lceil\mathrm{VPN}/k\rceil\)</span>, 余数给最高级</strong>. ⚠ 向下取整会少一级.</li>
+<li>§39 AMAT (average memory access time) — <strong><span class="math-inline">\(t_T+t_M+(1-h)L\,t_M\)</span>, miss 走 <span class="math-inline">\(L+1\)</span> 次</strong>. ⚠ 漏 <span class="math-inline">\(t_T\)</span>、漏最后取数都常见.</li>
+<li>§36 碎片 — <strong>分页消灭外部碎片, 保留内部碎片</strong>. ⚠ 大页让内部碎片与装入时间一起变大.</li>
+<li>§32 base/bounds — <strong>先比 <span class="math-inline">\(0\le VA&lt;\text{bounds}\)</span> 再加 base; bounds 是长度</strong>. ⚠ 末合法字节是 <span class="math-inline">\(\text{base}+\text{bounds}-1\)</span>.</li>
+<li>§33 分段 — <strong>消内部碎片换外部碎片; 负向段减窗口宽不是 bounds</strong>. ⚠ 段 base 绝对, 直接加 offset.</li>
+</ul>
+<p><strong>Q6 虚拟内存与页替换 (9 条, virtual memory / page replacement)</strong></p>
+<ul>
+<li>§43 缺页 (page fault) — <strong>fault 型, 必须重试同一条指令</strong>. ⚠ 返下一条这次访存效果永久丢失.</li>
+<li>§44 缺页 I/O — <strong>只能 1 次或 2 次; 脏牺牲页 +1 次写</strong>. ⚠ 固定答 2 次是错的.</li>
+<li>§45 恒等式 — <strong><span class="math-inline">\(H+F=R\)</span>, <span class="math-inline">\(h=1-F/R\)</span></strong>. ⚠ 分母是引用次数, 不是命中数或帧数.</li>
+<li>§45 AMAT — <strong><span class="math-inline">\(T_M+(1-h)T_D\)</span>, <span class="math-inline">\(T_D\)</span> 只含额外磁盘代价</strong>. ⚠ 写成 <span class="math-inline">\(hT_M+(1-h)T_D\)</span> 少一次 <span class="math-inline">\(T_M\)</span>.</li>
+<li>§46 三家 — <strong>OPT 不可实现只作基准; FIFO 有 Belady; LRU 是栈算法</strong>. ⚠ 3 帧时 LRU 10 次反而差于 FIFO 9 次.</li>
+<li>§46 反例 — <strong><span class="math-inline">\(1,2,3,4,1,2,5,1,2,3,4,5\)</span>: 3 帧 9 次, 4 帧 10 次</strong>. ⚠ 只出现在非栈算法.</li>
+<li>§47 LFU — <strong>换计数最小, 平局换最早装入; 计数按本次驻留从 1 起 (17 次)</strong>. ⚠ 按 recency 破平局就错.</li>
+<li>§47 Clock — <strong><code>use=1</code> 清 0 前进, <code>use=0</code> 换出; 命中只置 1 不推指针 (16 次)</strong>. ⚠ 扫描 <span class="math-inline">\(\le2k\)</span>, 不是 <span class="math-inline">\(k\)</span>.</li>
+<li>§47 抖动 (thrashing) — <strong>判据 <span class="math-inline">\(\sum_i w_i&gt;M\)</span></strong>. ⚠ 缺页多 ≠ 抖动, 冷启动也缺页多.</li>
+</ul>
+<p><strong>Q7 文件系统 (7 条, file system)</strong></p>
+<ul>
+<li>§53 冷 open — <strong><span class="math-inline">\(2L+1\)</span> 次读</strong>. ⚠ 目标还不存在时是 <span class="math-inline">\(2L\)</span>, 不含目标 inode.</li>
+<li>§53 写与建 — <strong>分配型 <code>write</code> 5 次 I/O, <code>create</code> 6 次</strong>. ⚠ 覆写已有块不分配.</li>
+<li>§53 删中间块 — <strong>3 写 0 读; 跨 FAT 块才 4 写</strong>. ⚠ 按盘上块数合并, 不按字段数累加.</li>
+<li>§52 FAT (file allocation table) 与位图 — <strong>FAT 每数据块一项 <span class="math-inline">\(\lceil Ne/B\rceil\)</span>; 位图 <span class="math-inline">\(\lceil N/(8B)\rceil\)</span>; 比值 <span class="math-inline">\(8e:1\)</span></strong>. ⚠ 64 GiB 例: 16384 vs 512.</li>
+<li>§50 链接 — <strong>硬链接 (hard link) 同一 inode, 符号链接 (symbolic link) 存路径名</strong>. ⚠ 2021: 硬 10 vs 软 16, 差 6.</li>
+<li>§49 fd (file descriptor) 三层 — <strong>fd 表 (下标) → OFT (偏移/模式/计数) → inode</strong>. ⚠ <code>fork</code> 共享偏移, 两次 <code>open</code> 独立.</li>
+<li>§52 容量 — <strong><span class="math-inline">\(12+P+P^2+P^3\approx4.004\)</span> TiB</strong>. ⚠ 间接块是元数据, 占块数要另加.</li>
+</ul>
+<h2>2. 卷1 (§1–16)</h2>
+<h3>§1 OS 是那个既管资源又开接口的程序 (0.2 min)</h3>
+<ul>
+<li>两个身份 — <strong>资源管理器 (高效且公平地裁决冲突请求) + 应用与硬件之间的接口</strong>. ⚠ OS ≠ kernel, shell 与 utility 在用户态.</li>
+<li>两种共享 — <strong>时间共享 (CPU 轮流) 与空间共享 (帧、磁盘块切开)</strong>; 虚拟化买到好用与隔离, 不买到更快. ⚠ 4 个 CPU-bound 共用 1 核, 完成时间约 <span class="math-inline">\(4T\)</span>, 吞吐不变.</li>
+<li>机制 vs 策略 — <strong>机制答 how (上下文切换 + timer), 策略答 which (调度算法)</strong>. ⚠ 「谁先跑」是策略, 「用锁还是关中断」是机制.</li>
+</ul>
+<h3>§2 组件放在内核还是用户态: 四种架构与虚拟机 (0.2 min)</h3>
+<ul>
+<li>四种架构 — <strong>单体直接调用 / 分层只邻层 / 微内核最小内核 + 用户态 server / 模块化全内核 + 受保护接口</strong>. ⚠ 模块化 ≠ 微内核, 判据是同一特权域.</li>
+<li>VMM — <strong>OS for OSs: Type 1 裸机, Type 2 在 host 用户态, 混合 (KVM) 并入内核</strong>; 机制 trap-and-emulate. ⚠ Type 2 在用户态.</li>
+<li>切换账 — <strong>一次文件读: 单体 2 次, 微内核 4 次, 比值 2, 多付 <span class="math-inline">\(2t\)</span></strong>. ⚠ 结构性成本消不掉; 现代 OS 是混合, macOS 不是纯微内核.</li>
+</ul>
+<h3>§3 程序怎么变成进程: 四类信息、五个状态、一张 PCB (0.3 min)</h3>
+<ul>
+<li>进程 (process) — <strong>program in execution; 保存内存、资源、执行状态、代码数据四类信息</strong>. ⚠ 不保存 cache 与 TLB.</li>
+<li>五状态六边 — <strong>blocked 只能到 ready; 到 running 的唯一入边是 ready→running</strong>. ⚠ blocked→running 非法.</li>
+<li>七状态 — <strong>suspended-blocked 事件完成只到 suspended-ready, 挂起只能由 resume 解除</strong>. ⚠ 双核必须两个 <code>Current</code>.</li>
+<li>PCB 与两张表 — <strong>进程表按 ID, ready/blocked 链表按状态; 完全终止 = 删表 + 删链两个动作</strong>. ⚠ 只删表会 use-after-free.</li>
+</ul>
+<h3>§4 <code>fork</code>: 一次调用, 两次返回 (0.3 min)</h3>
+<ul>
+<li>返回值 — <strong>子得 0, 父得子 PID, 失败 <span class="math-inline">\(-1\)</span>; 复制 PCB、地址空间、fd 表</strong>. ⚠ 父子共享文件偏移, 谁先跑不确定.</li>
+<li>COW — <strong>共享只读 → 写触发 protection fault → 复制页 → 重做写指令</strong>. ⚠ 写后必然分离, <code>&amp;a</code> 仍是同一虚拟地址.</li>
+<li>计数 — <strong>无条件 <span class="math-inline">\(n\)</span> 次 ⇒ <span class="math-inline">\(2^n\)</span>; 第 3 次写在 <code>if (rc == 0)</code> 里 ⇒ 6 (第 2 次在 <code>if</code> 内则只 3 个)</strong>. ⚠ 通法是画进程树, 不是套公式.</li>
+</ul>
+<h3>§5 <code>exec</code> 换映像, <code>wait</code> 收尸, 僵尸是被设计出来的 (0.3 min)</h3>
+<ul>
+<li>exec — <strong>保留 PID、fd (除非 <code>FD_CLOEXEC</code>)、凭证、mask 与 ignore; 重置自定义 handler; 成功不返回</strong>. ⚠ 之后那句 <code>printf</code> 只在失败时执行.</li>
+<li>wait — <strong><code>wait</code> 等任一, <code>waitpid</code> 指定, <code>WNOHANG</code> 非阻塞; <code>status</code> 要用 <code>WIFEXITED</code>/<code>WEXITSTATUS</code> 解</strong>. ⚠ 退出码在高 8 位, <code>exit(3)</code> 直接打印常见 768.</li>
+<li>僵尸 — <strong>用户态资源已放, PCB + 退出码保留到父 <code>wait</code>; 长度 <span class="math-inline">\(T_{\text{wait}}-T_{\text{exit}}\)</span></strong>. ⚠ 不被调度, <code>kill -9</code> 无效.</li>
+</ul>
+<h3>§6 信号、被打断的系统调用, 与读代码需要的 C 最小集 (0.2 min)</h3>
+<ul>
+<li>四种处置 — <strong>default / ignore / catch / mask; <code>SIGKILL</code>(9) 与 <code>SIGSTOP</code>(19) 不可捕获、阻塞、忽略</strong>. ⚠ mask 是延迟不是丢弃.</li>
+<li>EINTR — <strong>慢 syscall 被打断返回 <span class="math-inline">\(-1\)</span> 且 <code>errno == EINTR</code>, 语义是未完成, 必须重试</strong>. ⚠ <code>read</code> 返回 0 才是 EOF.</li>
+<li>C 最小集 — <strong><code>sizeof</code> 是指针 8、<code>int[10]</code> 40; 数组参数退化; <code>malloc</code> 失败 <code>NULL</code>; <code>argc</code> 含程序名</strong>. ⚠ <code>atoi</code> 区分不了「0」与「不是数字」.</li>
+</ul>
+<h3>§7 错误路径: 检查、逆序清理、上报 (0.2 min)</h3>
+<ul>
+<li>三职责 — <strong>check → clean up (按获取的相反顺序) → report</strong>. ⚠ 清理顺序与获取相同就错.</li>
+<li>goto 链 — <strong>失败于第 <span class="math-inline">\(k\)</span> 步跳到第 <span class="math-inline">\(k-1\)</span> 步标签, 靠 fall through 逐层撤销</strong>. ⚠ 编译器一条都不检查.</li>
+<li>三层作用域 — <strong>①检查判错 (<code>IS_ERR</code> 不是 <code>!base</code>) ②函数内 cleanup 不匹配 ③函数外共享状态 (漏洞)</strong>. ⚠ 第三层代价最高.</li>
+<li>已发布对象 — <strong>引用计数 / RCU 宽限期 / cancel-then-free; 超时 ≠ 取消</strong>. ⚠ 只有 cancel 不确认也危险.</li>
+</ul>
+<h3>§8 让程序直接在真 CPU 上跑: 双模式、陷阱表与系统调用号 (0.2 min)</h3>
+<ul>
+<li>LDE — <strong>机器码直接在真 CPU 上跑, OS 只在开机时装好防护; 三个机制各管保护、虚拟化、控制</strong>. ⚠ 特权指令 (关中断、改 CR3、<code>in</code>/<code>out</code>、<code>hlt</code>) 在用户态触发异常.</li>
+<li>两张表 — <strong>陷阱表按事件类型索引, 系统调用表按编号索引</strong>; 开机五步含装表、启动 timer、自陷入返回. ⚠ 用户改 timer 表项就能以内核态跳进自己的代码.</li>
+<li>系统调用 (system call) 六步 — <strong>号在 <code>RAX</code>, 参数 <code>RDI RSI RDX R10 R8 R9</code>; 只有第 2、6 步换特权级</strong>. ⚠ 第 4 参是 <code>R10</code>, 因为 <code>syscall</code> 要用 <code>RCX</code>.</li>
+</ul>
+<h3>§9 三类进门方式, 与「回来时从哪一条继续」 (0.3 min)</h3>
+<ul>
+<li>唯一判据 — <strong>这条指令的预定效果完成没有: interrupt 异步→下一条, fault 同步→本条, trap 有意→下一条</strong>. ⚠ abort 不返回.</li>
+<li>七类事件 — <strong>syscall/timer/I/O 完成→下一条; 缺页/TLB miss→重做; 除零/非法访存→不返回</strong>. ⚠ 硬件管理的 TLB miss 根本不是异常.</li>
+<li>可重启 fault — <strong>处理程序返回前必须消除故障条件, 否则无限重做 (活锁)</strong>. ⚠ 中断向量号来自中断控制器, 不来自寄存器.</li>
+</ul>
+<h3>§10 定时器: OS 唯一不依赖合作的权力 (0.3 min)</h3>
+<ul>
+<li>timer — <strong>可编程设备, 每 <span class="math-inline">\(T\)</span> ms 一次; 启停是特权指令; 连续占用上界 <span class="math-inline">\(T+D\)</span> (<span class="math-inline">\(T=4,D=0.1\)</span> ⇒ 4.1 ms)</strong>. ⚠ 只保证有界, 不保证公平.</li>
+<li>协作 vs 抢占 — <strong>协作式对纯用户态死循环完全失效; 抢占式靠 timer 强制剥夺</strong>. ⚠ 必然换人的只有阻塞 syscall 与 <code>exit</code>.</li>
+<li>替代不了 — <strong>TLB miss 无时间上界、硬件管理时不 trap、可被程序调、per-CPU 不对应进程</strong>. ⚠ 「大多数程序频繁 syscall」只是工程观察.</li>
+</ul>
+<h3>§11 换人: 两级保存与上下文切换 (0.2 min)</h3>
+<ul>
+<li>五项最小集 — <strong>PC、SP、通用寄存器、条件码、页表基址 (执行上下文, execution context)</strong>. ⚠ 少存页表基址就访问到别人的地址空间.</li>
+<li>两级保存 — <strong>硬件把用户寄存器压本进程内核栈, 软件把内核寄存器与页表基址存 PCB</strong>. ⚠ 顺序不可交换, 换栈后旧栈回不去.</li>
+<li>代价 — <strong>直接几 μs + 换 CR3 刷 TLB; 间接是 cache/TLB 冷, 一上来甚至缺页 10 ms</strong>. ⚠ 线程切换不换页表, 便宜得多.</li>
+</ul>
+<h3>§12 把一整条路走一遍: 模式切换、上下文切换与它们的价 (0.3 min)</h3>
+<ul>
+<li>定义 — <strong>mode 只改特权级; context 换 <code>current</code>、内核栈、页表基址</strong>. ⚠ context 必然含两次 mode, 反过来不成立.</li>
+<li>计数 — <strong>非阻塞 syscall 2 mode / 0 context; 阻塞 <code>read</code> (标准 13 空时间线) 4 mode / 2 context</strong>. ⚠ 模式总数必为偶数.</li>
+<li>量子的价 — <strong><span class="math-inline">\(U=q/(q+c)\)</span>; <span class="math-inline">\(c=0.1\)</span> ms 时 <span class="math-inline">\(q=1\)</span> ⇒ 0.909</strong>. ⚠ 越小越好是错的, 周转与利用率一起变差.</li>
+</ul>
+<h3>§13 调度的语言: 三级、三指标、两个前提 (0.2 min)</h3>
+<ul>
+<li>三级 — <strong>长程 (是否创建, 秒级) / 中程 (换入换出, 百 ms) / 短程 (下一个是谁, ms); 本课只考短程</strong>. ⚠ 长程与中程别和短程混为一谈.</li>
+<li>三指标 — <strong><span class="math-inline">\(T^{\text{turn}}=c-a\)</span>, <span class="math-inline">\(T^{\text{wait}}=T^{\text{turn}}-b\)</span>, <span class="math-inline">\(T^{\text{resp}}=f-a\)</span>; 平均 = 算术平均</strong>. ⚠ 响应用完成时刻算会差一个数量级.</li>
+<li>A–E 基准 — <strong>到达 0/2/4/6/8, burst 3/6/4/5/2, 总工作量 20</strong>. ⚠ <span class="math-inline">\(t\)</span> 到达者参与 <span class="math-inline">\(t\)</span> 时刻决策, 区间左闭右开.</li>
+<li>多核 — <strong>单队列 <span class="math-inline">\(\rho=k\lambda s\)</span> (4 核、<span class="math-inline">\(10^5\)</span>/s、1 μs ⇒ 0.4), 每核队列靠工作窃取补负载</strong>. ⚠ 两法各有代价.</li>
+</ul>
+<h3>§14 非抢占一族: 先到、最短、响应比、优先级 (0.2 min)</h3>
+<ul>
+<li>FIFO — <strong>平均周转 8.6, 等待 = 响应 = 4.6; 护航效应 <span class="math-inline">\(S=100\)</span> 时十个 1 ms 平均等 104.5</strong>. ⚠ 让短的先跑只要 4.5.</li>
+<li>SJF — <strong>平均周转 7.6; 三前提是同时到达、非抢占、忽略切换开销</strong>. ⚠ 交换论证的权重 <span class="math-inline">\(n-j+1\)</span> 随位置递减.</li>
+<li>HRRN — <strong><span class="math-inline">\((w+s)/s=1+w/s\)</span>, 平均 8.0; 严格递增所以不饿死</strong>. ⚠ 写成 <span class="math-inline">\(s/(w+s)\)</span> 会随等待下降.</li>
+<li>优先级 — <strong>实时 1–99 数字大者高, nice <span class="math-inline">\(-20..19\)</span> 数字小者高</strong>. ⚠ 静态优先级可饿死.</li>
+</ul>
+<h3>§15 抢占与多层: 剩余最短、轮转、多级反馈队列 (0.3 min)</h3>
+<ul>
+<li>STCF — <strong>抢占版 SJF, 比较剩余时间; 平均周转 7.2, 响应 2.0</strong>. ⚠ 用总 burst 是典型错.</li>
+<li>RR — <strong><span class="math-inline">\(q=1\)</span>: 10.8 / 0.8; <span class="math-inline">\(q=2\)</span>: 10.0 / 1.8; <span class="math-inline">\(b_i\le q\)</span> 时与 FIFO 逐时刻相同</strong>. ⚠ 响应上界 <span class="math-inline">\((n-1)(q+c)+c\)</span>, 只是上界.</li>
+<li>MLFQ 五规则 — <strong>高层先跑 / 同层 RR / 新作业进最高层 / 用满整片 allotment 才降级 (片内让出不重置) / 每 <span class="math-inline">\(S\)</span> 全体 boost 并清 <code>used</code></strong>. ⚠ 忘了清 <code>used</code> 会刚提升又立刻降级.</li>
+<li>配额与实例 — <strong>总配额 <span class="math-inline">\(q_{\min}(2^k-1)\)</span>, 4 级 1/2/4/8 ⇒ 15 ms; 2021 Q2 RR 122/126 或 113/117, MLFQ 104/106</strong>. ⚠ 无 boost 则长作业饿死.</li>
+</ul>
+<h3>§16 按比例份额: 公平份额、彩票、步长与 CFS (0.3 min)</h3>
+<ul>
+<li>FSS — <strong>按用户/组权重分份额, 组内再按 per-process 规则; 9:1 个进程 ⇒ 90%</strong>. ⚠ FSS 是目标框架, lottery/stride 是实现手段.</li>
+<li>彩票 — <strong>期望份额 <span class="math-inline">\(=t_i/T\)</span>; 75:25 抽 20 次得 16:4 在 1 个 <span class="math-inline">\(\sigma\)</span> (1.94) 内</strong>. ⚠ 短期波动是概率保证, 不是硬保证.</li>
+<li>stride — <strong><span class="math-inline">\(\mathrm{stride}=K/t_i\)</span> 与票数反比; 100:50:250 ⇒ 100:200:40, 前 8 次 C5/A2/B1</strong>. ⚠ 新进程 <code>pass=0</code> 会独占 CPU.</li>
+<li>CFS — <strong>片 <span class="math-inline">\(=\frac{w_k}{\sum w}\cdot\texttt{sched\_latency}\)</span> 再取 <code>min_granularity</code>; <span class="math-inline">\(\mathrm{vruntime}\mathrel{+}=\frac{w_0}{w_k}\text{runtime}\)</span></strong>. ⚠ 两式方向相反; 醒来设成树中最小值.</li>
+</ul>
+<h2>3. 卷2 (§17–29)</h2>
+<h3>§17 线程是进程里的一条执行流 (0.2 min)</h3>
+<ul>
+<li>私有四件 — <strong>PC、私有寄存器组、用户栈 + 内核栈、TCB (外加 mask 与 TLS)</strong>. ⚠ 共享里最容易漏的是页表.</li>
+<li>共享 — <strong>代码、全局/静态、堆、fd 表、cwd、信号处理表、页表</strong>. ⚠ 一条线程的野指针能踩坏同进程所有线程.</li>
+<li>单位与成本 — <strong>进程 = 资源分配与保护单位, 线程 = 调度与执行单位; 建线程 0.15 ms vs 进程 1.2 ms</strong>. ⚠ 1000 线程 × 8 MiB = 8 GiB 虚拟地址.</li>
+</ul>
+<h3>§18 造线程与等线程: 你以为的并行可能是假的 (0.2 min)</h3>
+<ul>
+<li>create — <strong>成功 0, 失败返回错误码, 不设 <code>errno</code>; 只能传一个 <code>void *</code></strong>. ⚠ 传 <code>&amp;i</code> 时所有线程可能都读到最后一个值.</li>
+<li>join — <strong><code>ret</code> 是二级指针, 每个可 join 线程只 join 一次; <code>pthread_exit</code> 只结束本条</strong>. ⚠ main 里 <code>return 0</code> 杀掉整个进程.</li>
+<li>假并行 — <strong><code>create–join–create–join</code> 总时间 <span class="math-inline">\(t_A+t_B\)</span>; 先全 create 再全 join</strong>. ⚠ 单核仍串行; 加速比 <span class="math-inline">\(\le1/((1-p)+p/n)\)</span>, <span class="math-inline">\(p=.9,n=4\)</span> ⇒ 3.08.</li>
+</ul>
+<h3>§19 竞态、临界区与锁: 三条要求就是判卷标准 (0.3 min)</h3>
+<ul>
+<li>竞态 (race condition) 三必要 — <strong>多执行流 + 共享可变且至少一写 + 无同步; <code>x++</code> 20 种交错只有 2 种得 12 (10%)</strong>. ⚠ <code>volatile</code> 不给原子性.</li>
+<li>三要求 — <strong>互斥、前进、有界等待</strong>. ⚠ 前进 ≠ 公平; 自旋锁缺有界等待, mutex 不保证 FIFO.</li>
+<li>锁的边界 — <strong>保护的是访问共享数据的代码, 不是变量; 同一不变量的变量用同一把锁</strong>. ⚠ 原子指令只保单条, 临界区可含任意多条.</li>
+</ul>
+<h3>§20 从关中断到 mutex: 锁的五代造法 (0.2 min)</h3>
+<ul>
+<li>关中断 — <strong>进临界区 (critical section) 前屏蔽本核中断; 屏蔽位每核私有</strong>. ⚠ 只对 <span class="math-inline">\(n=1\)</span> 有效, 用户态无权, 长关会丢中断.</li>
+<li>TAS 自旋 — <strong>通过循环的那次 TAS 原子地「看到 0 并置 1」; 单核白烧 <span class="math-inline">\((N-1)q\)</span></strong>. ⚠ 只证互斥, 不给有界等待.</li>
+<li>票据锁 — <strong><code>FAA</code> 领号, 等 <code>turn == myturn</code>; 号唯一单调 ⇒ 有界等待</strong>. ⚠ 仍是自旋, 没防优先级反转.</li>
+<li>mutex — <strong>拿不到就 blocked, 有 owner, 默认不 FIFO; <code>trylock</code> 返回 <code>EBUSY</code></strong>. ⚠ 二值信号量无 owner, 多 <code>post</code> 一次就破互斥.</li>
+</ul>
+<h3>§21 等一个条件: CV 不记历史, 信号量记计数 (0.3 min)</h3>
+<ul>
+<li>CV — <strong><code>wait</code> 三步原子: 放锁 → 入队阻塞 → 唤醒后重获锁</strong>. ⚠ 不持锁调 <code>wait</code> 是错; 空队列 <code>signal</code> 丢失.</li>
+<li>Mesa — <strong><code>signal</code> 不交锁, 醒来谓词可能已假 ⇒ 必须 <code>while</code> 重查</strong>. ⚠ <code>if</code> 会取空.</li>
+<li>信号量 — <strong><code>wait</code> 减 1 可负 (<span class="math-inline">\(|v|\)</span> = 等待数), <code>post</code> 加 1 永不阻塞; 记计数、无 owner、不放锁</strong>. ⚠ 初值: 互斥 1, 顺序 0, 资源池 <span class="math-inline">\(R\)</span>.</li>
+</ul>
+<h3>§22 有界缓冲与顺序同步: 两个 CV 或三个信号量 (0.3 min)</h3>
+<ul>
+<li>CV 版 — <strong>1 mutex + 2 CV, <code>while (count==MAX)</code> / <code>while (count==0)</code>, 检查与写同一临界区</strong>. ⚠ <code>while</code> 换 <code>if</code> 会破坏「不超容量 / 不取空」两条并丢失唤醒 (互斥仍由 mutex 保证).</li>
+<li>信号量版 — <strong><code>empty=MAX, full=0, mutex=1</code>; 顺序 <code>wait(empty)→wait(mutex)→put→post(mutex)→post(full)</code></strong>. ⚠ 先 <code>wait(mutex)</code> 就是持锁等资源, 必然可能死锁.</li>
+<li>不变式 — <strong><code>empty+full=MAX</code> 在临界区外成立, 区内那一格暂不计</strong>. ⚠ 漏 post 或多 post 立刻破.</li>
+<li>一次 <span class="math-inline">\(k\)</span> 个 — <strong>谓词 <code>count+k&gt;MAX</code> / <code>count&lt;k</code> (不能写 <code>==</code>), 必须 broadcast</strong>. ⚠ <span class="math-inline">\(k_p+k_c&gt;N\)</span> 时双方互等.</li>
+</ul>
+<h3>§23 读者-写者、哲学家、屏障与锁粒度 (0.2 min)</h3>
+<ul>
+<li>读者-写者 — <strong><code>readMutex</code> 护 <code>readcount</code>, 首读者 <code>wait(semMutex)</code>, 末读者 <code>post</code>; 写者独占</strong>. ⚠ 读者优先 ⇒ 写者饥饿, turnstile 反转又可能饿死读者.</li>
+<li>哲学家 — <strong>全先拿左叉 ⇒ 五元环; P4 反序或全序编号破环; 限 4 人并发度 <span class="math-inline">\(4/5\)</span></strong>. ⚠ 反序只保无死锁, 不保公平.</li>
+<li>屏障 — <strong>最后到达者把 <code>count</code> 归零并 <code>post</code> <span class="math-inline">\(n-1\)</span> 次; 用 <code>signal</code> 只放行一条</strong>. ⚠ 复用要 generation 计数.</li>
+<li>锁粒度 — <strong>粗粒度简单并发低, 细粒度并发高但要固定加锁顺序</strong>. ⚠ 并发 bug 三类: 原子性违反、顺序违反、死锁.</li>
+</ul>
+<h3>§24 死锁: 一圈人各握一把、各等下一把 (0.2 min)</h3>
+<ul>
+<li>定义 — <strong><span class="math-inline">\(\ge2\)</span> 条线程每条至少持一个, 且在等组内别人的, 无人能自行推进</strong>. ⚠ 等很久 ≠ 死锁, 持有者还能跑完就只是阻塞.</li>
+<li>三者 — <strong>死锁全体停、有环; 饥饿个体停、无环、别人在动; 活锁 (livelock) 全在动、无人前进</strong>. ⚠ 银行家拒绝造成的是饥饿.</li>
+<li>两张图 — <strong>分配边 <span class="math-inline">\(R\to T\)</span>, 请求边 <span class="math-inline">\(T\to R\)</span>; 等待图只对每类单实例有效</strong>. ⚠ 单实例有环 ⇔ 死锁, 多实例只是必要.</li>
+</ul>
+<h3>§25 四条件与四种预防 (0.2 min)</h3>
+<ul>
+<li>四条件 — <strong>互斥、持有并等待、不可抢占、循环等待; 缺一即不可能死锁</strong>. ⚠ 必要不充分.</li>
+<li>四种破法 — <strong>只读共享/spooling 破互斥; 一次拿全破持有等待; <code>trylock</code> 失败放全部破不可抢占; 全序破循环等待</strong>. ⚠ 细粒度锁不破互斥.</li>
+<li>全序落地 — <strong>静态编号 / 按对象地址 / 只对真会一起请求的锁定偏序</strong>. ⚠ <code>m1 == m2</code> 时按地址排会自死锁.</li>
+</ul>
+<h3>§26 避免与银行家: 只走进安全状态 (0.3 min)</h3>
+<ul>
+<li>五个量 — <strong><code>Max</code> / <code>Allocation</code> / <code>Need = Max - Allocation</code> / <code>Available = Total - ΣAllocation</code> / <code>Total</code></strong>. ⚠ <code>Need</code> 不是 <code>Max - Available</code>.</li>
+<li>安全性算法 — <strong><code>Work=Available</code>, 找 <code>Need[i] ≤ Work</code>, <code>Work += Allocation[i]</code></strong>. ⚠ 归还 <code>Allocation</code> 不是 <code>Max</code>; <span class="math-inline">\(O(n^2m)\)</span>.</li>
+<li>请求五步 — <strong><code>&gt;Need</code> 非法; <code>&gt;Available</code> 阻塞; 试分配改三处; 跑安全性; 不安全回滚三处</strong>. ⚠ 「非法」与「阻塞」理由不同.</li>
+<li>新进程 — <strong>加行 + 重算 <code>Available</code> + 旧序列作废 + 重跑</strong>. ⚠ 2023 例批准序列 <span class="math-inline">\(\langle P2,P4,P1,P3\rangle\)</span>, 不能沿用上一问状态.</li>
+</ul>
+<h3>§27 检测与恢复 (0.2 min)</h3>
+<ul>
+<li>检测 — <strong>单实例找环; 多实例可化简, 比 <code>Request</code> 与 <code>Work</code>, <span class="math-inline">\(D\neq\varnothing\)</span> 即死锁</strong>. ⚠ 用 <code>Need</code> 会误报.</li>
+<li>频率 — <strong>查得勤费 CPU, 查得稀死锁存续久, 没有最优值</strong>. ⚠ 结论只对快照那一刻成立.</li>
+<li>恢复 — <strong>终止全部 / 一次一个 / 抢占资源; 牺牲者按代价最小</strong>. ⚠ 多实例一次终止不一定消所有环; 回滚后重启前要重判安全.</li>
+</ul>
+<h3>§28 原子性违反与顺序违反 (0.2 min)</h3>
+<ul>
+<li>原子性违反 — <strong>check-then-use 两段没有同一把锁; 修法全量加锁, 含所有写者</strong>. ⚠ 只锁读者、只锁 use 都等于没锁.</li>
+<li>顺序违反 — <strong>先 create 后初始化; 修法状态变量 + CV (<code>while (flag==0) wait</code>), 置位与 <code>signal</code> 同锁</strong>. ⚠ <code>sleep</code> 只降概率, 不建立顺序.</li>
+<li>数据竞争 (data race) — <strong>四条件: 不同线程 + 内存重叠 + 至少一写 + 无同步可并发; C/C++ 下是 UB</strong>. ⚠ 两读不是 race, 两边拿不同锁不算同步.</li>
+</ul>
+<h3>§29 数据竞争: 检测与有害/良性 (0.2 min)</h3>
+<ul>
+<li>两个词 — <strong>race condition 是结果依赖时序; data race 是无同步并发访存</strong>. ⚠ 加锁消 data race, 不消逻辑竞态.</li>
+<li>MRP — <strong>四条件 + <span class="math-inline">\(|\Delta t|\le\tau\)</span>; 记 code site/调用栈/线程/地址大小/读写/时间戳; 只是候选</strong>. ⚠ <span class="math-inline">\(\tau\)</span> 不是固定常量.</li>
+<li>两阶段 — <strong>阶段 1 输入生成 (syscall pair 变异, 只留产生新 MRP 的); 阶段 2 重放状态、卡住先到者、watchpoint 确认</strong>. ⚠ 阶段 2 不是「重跑一遍」.</li>
+<li>有害/良性 — <strong>Linux 6.17 实测 187 个唯一 race = 59 有害 + 128 良性</strong>. ⚠ 判据是语义, 良性也要记录分类.</li>
+</ul>
+<h2>4. 卷3 (§30–47)</h2>
+<h3>§30 一张私有地图: 地址空间到底承诺了什么 (0.2 min)</h3>
+<ul>
+<li>布局 — <strong>text 最低 (只读) / data (含 BSS) / heap 向高 / stack 在高地址端向低长</strong>. ⚠ 「栈在高地址端」≠「栈向高长」.</li>
+<li>容量 — <strong><span class="math-inline">\(2^n\)</span> 字节, 32 位 = 4 GiB; 反推 <span class="math-inline">\(n=\lceil\log_2 S\rceil\)</span></strong>. ⚠ 与物理内存大小无关; GiB ≠ GB.</li>
+<li>两个上限 — <strong>地址空间多大由位数定, 本进程能用多少由 bounds 定</strong>. ⚠ 透明 (不知自己在哪) ≠ 隔离 (碰不到别人).</li>
+</ul>
+<h3>§31 栈、堆与 <code>malloc</code>: 指针活在两张不同的账上 (0.2 min)</h3>
+<ul>
+<li>两张账 — <strong>栈由编译器管、函数返回即失效、向低长; 堆由程序员管、向高长</strong>. ⚠ <code>int a[1&lt;&lt;30]</code> 立刻崩, <code>malloc(1&lt;&lt;30)</code> 可能成功.</li>
+<li>malloc/free — <strong>返回至少 size 字节、不清零、失败 <code>NULL</code>; <code>free</code> 只收首地址 (靠块头)</strong>. ⚠ 搜空闲块条件是 <span class="math-inline">\(b\ge N+h\)</span>.</li>
+<li>库调用 — <strong><code>malloc</code>/<code>free</code> 是 libc, 不够时才 <code>brk</code>/<code>sbrk</code>/<code>mmap</code></strong>. ⚠ <code>sizeof</code> 问不出块大小; 七类内存错误都能编译通过.</li>
+</ul>
+<h3>§32 base/bounds: 一条电路同时给出翻译与保护 (0.3 min)</h3>
+<ul>
+<li>电路 — <strong>先判 <span class="math-inline">\(0\le VA&lt;\text{bounds}\)</span>, 通过才 <span class="math-inline">\(PA=VA+\text{base}\)</span></strong>. ⚠ 末合法字节是 <span class="math-inline">\(\text{base}+\text{bounds}-1\)</span>, 取等即越界.</li>
+<li>越界四连 — <strong>不产生 PA、不发生物理访存、硬件抛异常、OS 终止并回收</strong>. ⚠ 发现者是硬件, 处置者才是 OS.</li>
+<li>特权与上下文 — <strong>写 base/bounds 是特权操作, 切换进程必须重装</strong>. ⚠ 取指也过 MMU, 三条路径共用同一套检查.</li>
+<li>内部碎片 — <strong><span class="math-inline">\(P-U\)</span> 是结构性的: 平移的像只有一个连续区间, 栈堆空洞必然占物理字节</strong>. ⚠ 碎片是现象不是技术.</li>
+</ul>
+<h3>§33 分段: 一段一对 base/bounds, 换来稀疏与共享 (0.3 min)</h3>
+<ul>
+<li>切分 — <strong>分段 (segmentation): 高 <span class="math-inline">\(k\)</span> 位段号, 低 <span class="math-inline">\(n-k\)</span> 位偏移; <span class="math-inline">\(2^k\)</span> 段, 每段 <span class="math-inline">\(\le2^{n-k}\)</span> B</strong>. ⚠ 十六进制 <code>0x20</code> 是 32.</li>
+<li>段表项 — <strong>base (绝对, 直接加 offset 不左移) / bounds / G / R,W,E / V; 项地址 = 基址 + 段号 × 项宽</strong>. ⚠ 段 base 不左移, 那是页表 PFN 的做法.</li>
+<li>负向段 — <strong><span class="math-inline">\(\text{off}=o-L\)</span> (<span class="math-inline">\(L\)</span> = 窗口宽), 合法 <span class="math-inline">\(|\text{off}|\le\text{bounds}\)</span>, <span class="math-inline">\(PA\in[b-\text{bounds},b]\)</span></strong>. ⚠ 减的是窗口宽不是 bounds; 2021: 123 ⇒ 507.</li>
+<li>共享与代价 — <strong>同一物理段可映进不同进程的不同段号; 保护位在访存前比 R/W/E</strong>. ⚠ 分段消内部碎片、换外部碎片, 且每次多查一次表.</li>
+</ul>
+<h3>§34 洞拼不起来: 外部碎片与空闲链表的两条不变量 (0.2 min)</h3>
+<ul>
+<li>判据 — <strong><span class="math-inline">\(\sum b_i\ge r\)</span> 且 <span class="math-inline">\(\max b_i&lt;r\)</span> 才是外部碎片; 总量不够是容量不足</strong>. ⚠ 判据要按合并后的链表写.</li>
+<li>合并 — <strong>释放时按地址看左右邻, 右邻起点 <span class="math-inline">\(a+h+\text{size}\)</span>; 链表不按地址排序会漏合并</strong>. ⚠ 合并只缓解, 不是解法.</li>
+<li>compaction — <strong>搬运量 <span class="math-inline">\(\le U\)</span>, 最坏 <span class="math-inline">\(U/B_c\)</span>, 必须暂停进程并改所有段寄存器</strong>. ⚠ 库层面做不了; 帧耗尽也不是碎片.</li>
+</ul>
+<h3>§35 四种 fit: 挑哪一块, 以及为什么最省的那个长期最差 (0.3 min)</h3>
+<ul>
+<li>四条规则 — <strong>best <span class="math-inline">\(=\min\{b\ge r\}\)</span>, worst <span class="math-inline">\(=\max\{b\ge r\}\)</span>, first 表头起首个, next 上次停点起首个</strong>. ⚠ <code>[16,5,30,14]</code>, <span class="math-inline">\(r=13\)</span> ⇒ 14 / 30 / 16 / 30.</li>
+<li>代价 — <strong>best/worst 必须全表 <span class="math-inline">\(\Theta(n)\)</span>; first 命中即停; next 最坏 <span class="math-inline">\(O(n)\)</span></strong>. ⚠ 四种都不能消灭外部碎片.</li>
+<li>长期最差 — <strong>best 本次剩余最小, 留下的小洞常再也用不上又不能合并</strong>. ⚠ 依赖请求分布, 不是严格定理.</li>
+<li>两条例外 — <strong>分离链表按大小分类, 固定请求近 <span class="math-inline">\(O(1)\)</span>; buddy <span class="math-inline">\(\text{buddy}(a)=a\oplus2^k\)</span>, 浪费 <span class="math-inline">\(2^k-n&lt;n\)</span></strong>. ⚠ 伙伴是异或不是加.</li>
+</ul>
+<h3>§36 等大的块: 把地址一刀切成页号与偏移 (0.3 min)</h3>
+<ul>
+<li>切分 — <strong>页 <span class="math-inline">\(2^d\)</span>, 页数 <span class="math-inline">\(2^{n-d}\)</span>, 帧数 <span class="math-inline">\(M/2^d\)</span>; VPN <span class="math-inline">\(=v\gg d\)</span>, offset <span class="math-inline">\(=v\ \&amp;\ (2^d-1)\)</span></strong>. ⚠ 掩码写死 <code>0xFFF</code> 只在 4 KiB 页对.</li>
+<li>翻译 — <strong><span class="math-inline">\(\text{PTEAddr}=\text{PTBR}+\mathrm{VPN}\times e\)</span>, <span class="math-inline">\(\mathrm{PA}=(\mathrm{PFN}\ll d)\mid\text{offset}\)</span></strong>. ⚠ 漏乘 <span class="math-inline">\(e\)</span> 读到的是第 <span class="math-inline">\(\mathrm{VPN}/e\)</span> 项.</li>
+<li>代价 — <strong>一次逻辑访存 = 2 次物理访存, 地址依赖合并不了</strong>. ⚠ 分页本身更慢; 段表绝对 base 直接加, 页表相对 PFN 要左移.</li>
+</ul>
+<h3>§37 一项有多宽: 页表项的字段、取整与 4 MiB 的来源 (0.3 min)</h3>
+<ul>
+<li>字段 — <strong>PFN / V / P / D / R / R,W,E; V 与 P 正交不可合并</strong>. ⚠ P=0 时 PFN 字段存的是磁盘地址.</li>
+<li>宽度 — <strong><span class="math-inline">\(w=(m-d)+c\)</span>, <span class="math-inline">\(e=2^{\lceil\log_2(w/8)\rceil}\)</span>; 反向 <span class="math-inline">\(d=m-(w-c)\)</span></strong>. ⚠ 38 位 ⇒ 8 B; 2023: <span class="math-inline">\(d=16\)</span> ⇒ 64 KiB.</li>
+<li>线性表 — <strong><span class="math-inline">\(e\cdot2^{n-d}\)</span>, 只由 VA 位数与页大小决定</strong>. ⚠ 32 位/4 KiB/4 B ⇒ 4 MiB = 1024 页.</li>
+</ul>
+<h3>§38 小便签: TLB 用几十项买下整张页表 (0.3 min)</h3>
+<ul>
+<li>TLB — <strong>MMU 内 32/64/128 项, 通常全相联, 查找不访存</strong>. ⚠ 页表是权威, 改 PTE 后必须失效; 命中仍查保护位.</li>
+<li>项宽 — <strong><span class="math-inline">\(W=(n-d)+(m-d)+c\)</span>; 组相联再减 <span class="math-inline">\(\log_2 s\)</span></strong>. ⚠ 2023: <span class="math-inline">\(32+24+8=64\)</span> 位.</li>
+<li>局部性 — <strong><span class="math-inline">\(k\)</span> 页各访问 <span class="math-inline">\(m\)</span> 次 ⇒ 命中率 <span class="math-inline">\(1-1/m\)</span>; 覆盖 <span class="math-inline">\(C=E\cdot2^d\)</span></strong>. ⚠ 64 项 × 4 KiB = 256 KiB; 覆盖是上界不是命中率.</li>
+</ul>
+<h3>§39 两本账: 不命中的 <span class="math-inline">\(L+1\)</span> 次访存与 AMAT (0.3 min)</h3>
+<ul>
+<li>两本账 — <strong>命中 1 次访存, miss <span class="math-inline">\(L+1\)</span> 次; miss 后重执行同一条</strong>. ⚠ 跳下一条会丢这次读写.</li>
+<li>AMAT — <strong><span class="math-inline">\(t_T+t_M+(1-h)L\,t_M\)</span>; <span class="math-inline">\(5+80=85\)</span> ns, miss <span class="math-inline">\(405\)</span> ns, <span class="math-inline">\(h=.9\)</span> ⇒ 117 ns</strong>. ⚠ 漏 <span class="math-inline">\(t_T\)</span>、用 <span class="math-inline">\(L\)</span> 代 <span class="math-inline">\(L+1\)</span> 都常见.</li>
+<li>ASID 与击落 — <strong>ASID <span class="math-inline">\(2^a\)</span> 个, 复用前必须失效; 8 核 shootdown 发 7 个 IPI</strong>. ⚠ 只改 PTBR 不 flush 又无 ASID ⇒ 误命中.</li>
+</ul>
+<h3>§40 切不开就再分一级: 多级页表与那条 8 步链 (0.3 min)</h3>
+<ul>
+<li>每级位数 — <strong><span class="math-inline">\(k=\log_2(2^d/e)=d-\log_2 e\)</span>; 多切一位那级就要两页</strong>. ⚠ 把页大小取 <span class="math-inline">\(\log_2\)</span> 当 <span class="math-inline">\(k\)</span> 是错的.</li>
+<li>级数 — <strong><span class="math-inline">\(L=\lceil\mathrm{VPN}/k\rceil\)</span>, 余数给最高级; 自检各级和 <span class="math-inline">\(+d=n\)</span></strong>. ⚠ 向下取整会少一级.</li>
+<li>占用 — <strong>已分配页表页数 × <span class="math-inline">\(2^d\)</span>, 含各级目录</strong>. ⚠ 全有效时反而多一页; 32 位 1 页进程占 2 帧, 用满 1025 帧.</li>
+</ul>
+<h3>§41 换自变量: 大页把项数除下去, 倒排把索引换过来 (0.3 min)</h3>
+<ul>
+<li>大页 — <strong>页表 <span class="math-inline">\(\propto2^{-d}\)</span>, 覆盖 <span class="math-inline">\(\propto2^d\)</span>; 页翻倍则页表减半、覆盖翻倍</strong>. ⚠ 代价是内部碎片、装入慢、需连续物理块.</li>
+<li>倒排 — <strong>按 PFN 索引, 每帧一行, 项数 <span class="math-inline">\(M/2^d\)</span> 与 <span class="math-inline">\(n\)</span>、进程数无关</strong>. ⚠ 查找靠哈希 (<span class="math-inline">\(1+\alpha/2\)</span>), 共享页难表示.</li>
+<li>不能互替 — <strong>一个减项数, 一个减分配量; 真实系统是三件套</strong>. ⚠ 2021 1 GiB 页: PFN=10, <span class="math-inline">\(w=20\)</span> ⇒ 4 B, <span class="math-inline">\(2^{22}\times4=16\)</span> MiB.</li>
+</ul>
+<h3>§42 把磁盘当成备用页库 (0.2 min)</h3>
+<ul>
+<li>swap — <strong>磁盘上连续区按页切槽, 不经文件管理; 匿名页换出必写, 干净文件页直接丢弃</strong>. ⚠ 换出 ≠ 一定写盘.</li>
+<li>容量 — <strong><span class="math-inline">\(F\)</span> 帧 + <span class="math-inline">\(S\)</span> 槽: 驻留 <span class="math-inline">\(\le F\)</span>, 有效 <span class="math-inline">\(\le F+S\)</span></strong>. ⚠ 别把 <span class="math-inline">\(F+S\)</span> 当驻留数; 代码页不占槽.</li>
+<li>代价 — <strong>一次访存最坏从 100 ns 拉到 10 ms, 差 <span class="math-inline">\(10^5\)</span> 倍</strong>. ⚠ 超售把硬限制变软限制.</li>
+</ul>
+<h3>§43 present=0 的那一瞬间 (0.3 min)</h3>
+<ul>
+<li>三位 — <strong>present=1 帧号可信, 0 不在内存; valid=0 段错误; 权限不符保护错误</strong>. ⚠ 用 valid=0 触发缺页是错的.</li>
+<li>字段复用 — <strong>PFN 那几位在 P=0 时改存磁盘地址 (swap 槽)</strong>. ⚠ 读成帧号会拼出荒谬物理地址.</li>
+<li>重试 — <strong>缺页是 fault, 指令未完成, 必须回原指令</strong>. ⚠ 返下一条效果永久丢失.</li>
+</ul>
+<h3>§44 缺页处理: 从空闲帧到重试 (0.3 min)</h3>
+<ul>
+<li>四步 — <strong>取空闲帧 → 满则选牺牲页 (脏写回/干净丢) → 读入 (blocked) → 置 present 与 PFN → 重试</strong>. ⚠ 不能先改页表再读盘.</li>
+<li>I/O 计数 — <strong>1 次读必付; 脏牺牲页 +1 写 ⇒ 只能 1 或 2 次</strong>. ⚠ 有空闲帧时一定是 1 次.</li>
+<li>水位 — <strong>低水位唤醒 swap daemon, 换到高水位才睡, <span class="math-inline">\(LW&lt;HW\)</span></strong>. ⚠ 聚簇省寻道不减字节.</li>
+</ul>
+<h3>§45 给策略打分: 参考串、命中率与 AMAT (0.3 min)</h3>
+<ul>
+<li>参考串 — <strong><span class="math-inline">\(2,3,2,1,5,2,4,5,3,2,5,2\)</span> 共 12 次; 默认 3 帧、初始全空, 前 <span class="math-inline">\(k\)</span> 次必缺页</strong>. ⚠ 结果只对该串.</li>
+<li>恒等式 — <strong><span class="math-inline">\(H+F=R\)</span>, <span class="math-inline">\(h=1-F/R\)</span>; 12 次 <span class="math-inline">\(F=6/7/8/9\)</span> ↔ 50%/41.7%/33.3%/25%</strong>. ⚠ 分母用引用次数.</li>
+<li>AMAT — <strong><span class="math-inline">\(T_M+(1-h)T_D\)</span>, <span class="math-inline">\(T_D\)</span> 只含额外磁盘代价</strong>. ⚠ 100 ns / 10 ms, <span class="math-inline">\(h=.99\)</span> ⇒ 约 100 μs.</li>
+<li>预取 — <strong>阈值 <span class="math-inline">\(q&gt;c_p/c_f\)</span>; 10 ms / 0.1 ms ⇒ 1%</strong>. ⚠ 猜错比按需更差, 还占帧.</li>
+</ul>
+<h3>§46 OPT、FIFO 与 LRU: 谁最该走 (0.3 min)</h3>
+<ul>
+<li>OPT — <strong>换将来最久才用者, 永不再用记 <span class="math-inline">\(+\infty\)</span>; 全局最优但需未来, 只作基准</strong>. ⚠ 平局任选并注明.</li>
+<li>FIFO — <strong>换最早装入者, 命中不改队列</strong>. ⚠ 命中若移队尾就变成 LRU.</li>
+<li>LRU — <strong>换最久未被引用者, 命中要更新 recency</strong>. ⚠ 精确实现贵; 3 帧 10 次反而差于 FIFO 9 次.</li>
+<li>Belady — <strong>反例 <span class="math-inline">\(1,2,3,4,1,2,5,1,2,3,4,5\)</span>: 3 帧 9 次, 4 帧 10 次</strong>. ⚠ 只出现在非栈算法, LRU/OPT 永不出现.</li>
+</ul>
+<h3>§47 LFU 与时钟: 便宜的近似, 以及抖动 (0.3 min)</h3>
+<ul>
+<li>LFU — <strong>换计数最小者, 平局换最早装入; 计数按本次驻留从 1 起 (2023: 17 次)</strong>. ⚠ 平局按 recency 破就错.</li>
+<li>use bit — <strong>硬件在装入与再访问时置 1, 从不主动清 0; OS 定期清</strong>. ⚠ 说硬件清位错; <span class="math-inline">\(T\)</span> 越大越粗.</li>
+<li>Clock — <strong><code>use=1</code> 清 0 前进, <code>use=0</code> 换出; 命中只置 1 不推指针</strong>. ⚠ 扫描 <span class="math-inline">\(\le2k\)</span> (紧 <span class="math-inline">\(k+1\)</span>); 2023: 16 次.</li>
+<li>工作集与抖动 — <strong>最近 <span class="math-inline">\(\Delta\)</span> 次引用的不同页; 判据 <span class="math-inline">\(\sum_i w_i&gt;M\)</span></strong>. ⚠ 缺页多 ≠ 抖动; 循环 <span class="math-inline">\(N-1\)</span> 帧时命中率 0%.</li>
+</ul>
+<h2>5. 卷4 (§48–57)</h2>
+<h3>§48 盘只会数块, 文件却要名字 (0.3 min)</h3>
+<ul>
+<li>盘 — <strong>一维逻辑块数组, 逻辑块常 4 KiB, 扇区 512 B; 平均旋转延迟 <span class="math-inline">\(30/R\)</span></strong>. ⚠ 逻辑块 ≠ 扇区; 柱面是不同盘面同半径磁道的集合.</li>
+<li>文件 (file) — <strong>有名字节数组 + 低级标识 (inode 号); 名字在目录项, 元数据在 inode</strong>. ⚠ inode 里没有名字.</li>
+<li>量级 — <strong>1 GiB / 4 KiB ⇒ <span class="math-inline">\(N=2^{18}=262\,144\)</span> 块; 偏移 10000 = 第 2 块第 1808 字节</strong>. ⚠ 100 B 文件也独占 1 块 + 1 inode.</li>
+</ul>
+<h3>§49 从 open 到 read: 句柄、偏移与缓存 (0.3 min)</h3>
+<ul>
+<li>三层 — <strong>fd 表 (下标) → OFT (inode/偏移/模式/引用计数) → inode</strong>. ⚠ <code>fork</code> 共享 OFT ⇒ 共享偏移; 两次 <code>open</code> 独立.</li>
+<li>零 I/O 动作 — <strong><code>close</code> 0 次, <code>lseek</code> 只改整数 0 次; <code>read</code> 返回 <span class="math-inline">\(\max(0,\min(n,S-o))\)</span></strong>. ⚠ 管道/终端会短读, 要循环.</li>
+<li>capability — <strong>权限只在 <code>open</code> 查一次, 之后固化; 只读打开写不进去; <code>rm</code> 后仍可经 fd 读写</strong>. ⚠ 缓存不消除写, 要持久只能 <code>fsync</code>.</li>
+</ul>
+<h3>§50 名字怎么走, 名字怎么多重 (0.3 min)</h3>
+<ul>
+<li>目录 (directory) — <strong>也是文件, 内容是名字 → 低级标识; 必有 <code>.</code> 与 <code>..</code>; 内核禁止应用直接 write</strong>. ⚠ <code>nlink = 2 + 子目录数</code>, 空目录为 2.</li>
+<li>目录项 — <strong><code>inum</code> (0 = 空槽) / <code>reclen</code> / <code>strlen</code> / <code>name</code>; <span class="math-inline">\(reclen=8+4\lceil strlen/4\rceil\)</span></strong>. ⚠ <code>reclen</code> ≠ 名字长度.</li>
+<li>路径解析 — <strong>冷缓存 <span class="math-inline">\(2L+1\)</span>; 找不到 <code>ENOENT</code>, 不是目录 <code>ENOTDIR</code></strong>. ⚠ <span class="math-inline">\(L\)</span> 不含根、含目标文件; 根 <code>..</code> 指自己.</li>
+<li>两种链接 — <strong>硬链接同一 inode, <code>rc±1</code>, 不能指目录/跨分区; 符号链接存路径, <code>size</code> = 路径长, 会悬空</strong>. ⚠ 2021: 硬 10 vs 软 16, 差 6.</li>
+</ul>
+<h3>§51 盘上的五块地: 布局、inode 与两张座位表 (0.3 min)</h3>
+<ul>
+<li>布局 — <strong>superblock / inode 位图 / 数据位图 / inode 表 / 数据区; vsfs 64 块例 0/1/2/3–7/8–63</strong>. ⚠ inode 表大小固定, 决定最大文件数.</li>
+<li>inode 定位 — <strong>号即表下标, 块号 <span class="math-inline">\(b_I+\lfloor is/B\rfloor\)</span> (<span class="math-inline">\(b_I\)</span> = inode 表起始块), 容量 <span class="math-inline">\(\lfloor(\text{inode 表块数})\,B/s\rfloor\)</span></strong>. ⚠ 用 inode 数 <span class="math-inline">\(M_I\)</span> 算表块, 不用数据块数 <span class="math-inline">\(N\)</span>.</li>
+<li>位图 — <strong>位数 <span class="math-inline">\(M\)</span> ⇒ 块 <span class="math-inline">\(\lceil M/(8B)\rceil\)</span>; 4 KiB 块覆盖 32768 对象 = 128 MiB 卷</strong>. ⚠ 位 → 字节忘除 8.</li>
+<li>空闲管理 — <strong>空闲链表摘一个 <span class="math-inline">\(O(1)\)</span> 但至少 1 读; 分组一块 1023 个块号 + next</strong>. ⚠ 分组牺牲连续性.</li>
+</ul>
+<h3>§52 第 k 块在哪: 五种记法与它们的代价 (0.3 min)</h3>
+<ul>
+<li>五种 — <strong>连续 (起块 + <span class="math-inline">\(k\)</span>, 外部碎片) / 链式 (next, 读第 <span class="math-inline">\(n\)</span> 块 <span class="math-inline">\(n+1\)</span> 次) / FAT (每数据块一项) / 多级索引 (12 直接 + 1/2/3 级) / extent</strong>. ⚠ FAT 不是每文件一项.</li>
+<li>容量 — <strong><span class="math-inline">\(12+P+P^2+P^3=1\,074\,791\,436\)</span> 块 ≈ 4.004 TiB; 无三级只 1 049 612 块 ≈ 4.004 GiB</strong>. ⚠ 间接块是元数据, 占块数要另加.</li>
+<li>访问代价 — <strong><span class="math-inline">\(n\le11\)</span>: 1; <span class="math-inline">\(\le1035\)</span>: 2; <span class="math-inline">\(\le1\,049\,611\)</span>: 3; 更大 4; inode 不在内存各 +1</strong>. ⚠ 直接段答 0 次是漏数据块.</li>
+</ul>
+<h3>§53 一次操作碰几个块, 改到一半掉电怎么办 (0.3 min)</h3>
+<ul>
+<li>计数口径 — <strong>冷 open <span class="math-inline">\(2L+1\)</span>; 分配型 write 5; create 6; 删中间块 3 写 0 读 (跨 FAT 块 4)</strong>. ⚠ 按盘上块数合并, 不按字段数累加.</li>
+<li>读路径 — <strong>读一块 = inode (若不在缓存) + 数据 + 写 inode (atime) = 3 次</strong>. ⚠ 读不碰分配结构; <code>close</code> 0 次.</li>
+<li>日志 — <strong>先写 log, committed = 日志写全, completed = 最终位置落地; 重放 committed 未 completed, 幂等</strong>. ⚠ 只保原子性, 不保内容不丢.</li>
+<li>fsck — <strong>superblock → inode 状态 → 块位图 → inode 位图</strong>. ⚠ 备份管丢失, fsck 管结构, 日志管原子性.</li>
+</ul>
+<h3>§54 十三个环: 每一环在卷面上长什么样 (0.3 min)</h3>
+<ul>
+<li>13 环 — <strong>每环一个「上一环留下什么」的问题, 任一题必落一环</strong>. ⚠ 按节背找不到入口, 按环才找得到.</li>
+<li>分值分布 — <strong>47 小问按 Part 是 2/8/5/4/4/7/9/8; 环 13 独占 8 行, <span class="math-inline">\(15+15+2=32\)</span> 分 ≈ 1/3</strong>. ⚠ 时间按行数分配, 不按章数平均.</li>
+<li>取舍 — <strong>只有环 10–13 (24 小问) 要条件反射, 前 9 环靠理解</strong>. ⚠ 只剩两小时就按 §50→§52→§53→§56→§57 读.</li>
+</ul>
+<h3>§55 公式墙: 量级、位数链与必须带数字的结论 (0.3 min)</h3>
+<ul>
+<li>量级 — <strong><span class="math-inline">\(2^{10}=1024\)</span>, <span class="math-inline">\(2^{12}=4096\)</span> (4 KiB ⇔ <span class="math-inline">\(d=12\)</span>), <span class="math-inline">\(2^{20}=1\,048\,576\)</span>, <span class="math-inline">\(2^{30}=1\)</span> GiB, <span class="math-inline">\(2^{40}=1\)</span> TiB</strong>. ⚠ 写成十进制量级就全错.</li>
+<li>位数五步 — <strong><span class="math-inline">\(d\)</span> → VPN/PFN → <span class="math-inline">\(w\)</span> 与 <span class="math-inline">\(e\)</span> → <span class="math-inline">\(k,L,r\)</span> → <span class="math-inline">\(L+1\)</span> 与表大小</strong>. ⚠ 四个回填: 各级和 <span class="math-inline">\(=n-d\)</span>、<span class="math-inline">\(e\)</span> 是 2 的幂、<span class="math-inline">\(1\le r\le k\)</span>、表大于内存必须分级.</li>
+<li>九条秒答 — <strong><span class="math-inline">\(2^n\)</span>、<span class="math-inline">\(U=q/(q+c)\)</span>、MLFQ 15 ms、TLB AMAT、缺页 AMAT、I/O <span class="math-inline">\(\in\{1,2\}\)</span>、<span class="math-inline">\(\sum w_i&gt;M\)</span>、Clock <span class="math-inline">\(\le2k\)</span>、栈算法</strong>. ⚠ 说不出反例或边界就等于没背.</li>
+</ul>
+<h3>§56 十五对易混, 与三处必须自己写口径的地方 (0.3 min)</h3>
+<ul>
+<li>前七对 — <strong>mode/context、page fault/TLB miss、内部/外部碎片、分页/分段、死锁/饥饿/活锁、mutex/二值信号量、CV/信号量</strong>. ⚠ 每对只差一个限定词.</li>
+<li>后八对 — <strong>硬/符号链接、FAT/bitmap/inode、按需/预取、race condition/data race、error/bug、TLB/页表、FIFO/LRU、throughput/turnaround</strong>. ⚠ 比较题先给维度再给结论.</li>
+<li>三处口径 — <strong>RR 入队、MLFQ allotment、LFU 平局与计数</strong>. ⚠ 写在答案第一行, 第二行再动笔.</li>
+</ul>
+<h3>§57 考场交付: 六条模板、十二句英文、180 分钟 (0.3 min)</h3>
+<ul>
+<li>六模板 — <strong>T/F 三行 / 计算五步 / 改代码四步 / 简答三步 / 比较维度 + 代价 / 交卷 60 秒清单</strong>. ⚠ 每题至少一行结论句.</li>
+<li>时间 — <strong>180 min 按 5/12/18/20/22/25/28/30/20 铺开; 有效答题约 1.6 min/分 (180/100 = 1.8, 扣读卷与复查)</strong>. ⚠ 15 分题约 24 min, 留 20 min 复查.</li>
+<li>交付 — <strong>口径 → 公式 → 代入 → 单位 → 结论; 能画表就画表</strong>. ⚠ 十二句英文挑六句背熟即可覆盖 7 题.</li>
+</ul>
+<h2>6. 易错 20 条</h2>
+<ol>
+<li>进内核 = 换进程 — <strong><code>getpid</code> 是 2 mode / 0 context</strong>. ⚠ 阻塞 <code>read</code> 才 4 mode / 2 context.</li>
+<li>阻塞与时钟中断混为一谈 — <strong>必然换人的只有阻塞 syscall 与 <code>exit</code></strong>. ⚠ 时钟中断只给调度器机会.</li>
+<li>fault 一定重做 — <strong>除零、段错误是 fault 却不重做, 软件决定终止</strong>. ⚠ CPU 只会 trap, 不会自己杀进程.</li>
+<li>TLB miss 就是缺页 — <strong>硬件管理时 page walk 后照常完成, 0 次磁盘 I/O</strong>. ⚠ 缺页是 present=0.</li>
+<li>fork 后父子共享变量 — <strong>值独立、虚拟地址相同</strong>. ⚠ 可变的共享状态只有 OFT 的偏移 (COW 页在写前仍共享只读).</li>
+<li>fork 次数直接套 <span class="math-inline">\(2^n\)</span> — <strong>有 <code>if</code> 过滤或 <code>exec</code> 时必须画进程树</strong>. ⚠ 无脑套是最高频错.</li>
+<li>僵尸是 bug / <code>kill -9</code> 能清 — <strong>僵尸是设计, 只能父 <code>wait</code> 或父死</strong>. ⚠ 它不被调度, 也不占 CPU.</li>
+<li>自旋锁满足三要求 — <strong>只满足互斥与前进, 缺有界等待</strong>. ⚠ 票据锁才有.</li>
+<li>关中断可推广到多核 — <strong>屏蔽位每核私有, <span class="math-inline">\(n\ge2\)</span> 不足</strong>. ⚠ 它解决抢占不解决并行.</li>
+<li>CV 会记住 <code>signal</code> — <strong>空队列 <code>signal</code> 直接丢</strong>. ⚠ 必须配状态变量 + <code>while</code>.</li>
+<li>先拿 mutex 再等资源信号量 — <strong><code>sem_wait</code> 不放锁, 必然可能死锁</strong>. ⚠ 与 <code>cond_wait</code> 相反.</li>
+<li>四条件充要 / 有环即死锁 — <strong>必要不充分; 有环 ⇔ 死锁只在单实例</strong>. ⚠ 多实例要可化简.</li>
+<li>不安全 = 已死锁 — <strong>不安全只表示无法保证全部完成</strong>. ⚠ 银行家拒绝造成的是饥饿.</li>
+<li>安全性归还 <code>Max</code> — <strong>必须归还 <code>Allocation</code></strong>. ⚠ 否则 <code>Work</code> 偏大, 把不安全误判成安全.</li>
+<li>多级页表一定省内存 — <strong>省的是未用子树, 全有效时反而多一页</strong>. ⚠ 线性页表大小与物理内存无关.</li>
+<li>PTE 宽度直接当字节数 — <strong>要向上取整到 2 的幂字节</strong>. ⚠ 38 位 ⇒ 8 B.</li>
+<li>页越大越好 / 分页没有碎片 — <strong>大页省页表但内部碎片与装入变慢</strong>. ⚠ 分页只消灭外部碎片.</li>
+<li>缺页处理完执行下一条 — <strong>必须重试同一条</strong>. ⚠ 否则这次访存效果永久丢失.</li>
+<li>AMAT <span class="math-inline">\(=hT_M+(1-h)T_D\)</span> — <strong>正解 <span class="math-inline">\(T_M+(1-h)T_D\)</span></strong>. ⚠ <span class="math-inline">\(T_D\)</span> 只含额外磁盘代价.</li>
+<li>硬链接是复制 / 符号链接指向 inode — <strong>硬链接是同一 inode 的另一个名字, 符号链接存路径名</strong>. ⚠ 前者不能跨分区.</li>
+</ol>
+<h2>7. 口径 8 条</h2>
+<ul>
+<li><strong>RR 入队</strong> — 新到达不打断当前片; 片到期与 I/O 完成同毫秒撞车时, 片到期先入队 ⇒ <span class="math-inline">\(122/126\)</span>, I/O 完成先入队 ⇒ <span class="math-inline">\(113/117\)</span>. ⚠ 答卷先写用哪种.</li>
+<li><strong>MLFQ allotment</strong> — 题面未给时: 早期「片内让出既不重置也不降级」⇒ <span class="math-inline">\(104/106\)</span>; 累计 allotment ⇒ 上移到 120–160 ms 量级. ⚠ 两种都要写.</li>
+<li><strong>LFU 平局</strong> — 换最早装入; 计数按本次驻留从 1 起, 重装清零 (2023 口径 17 次). ⚠ 跨驻留累计会变 15 次.</li>
+<li><strong>Clock 指针</strong> — 命中只置 1 不推指针; 装入置 1 并前移; <code>use=1</code> 清 0 前进; 全 1 时绕一圈 (2023 口径 16 次). ⚠ 扫到 1 直接换出是错.</li>
+<li><strong>块数不扣元数据</strong> — 文件占块 = 数据块 + 全部间接块; 删除按盘上块数合并 (3 写), 跨 FAT 块才 4 写. ⚠ inode 表块数用 inode 数, 不用数据块数.</li>
+<li><strong>bit / Byte</strong> — 位数 <span class="math-inline">\(\lceil M/8\rceil\)</span> 字节, 再 <span class="math-inline">\(\lceil M/(8B)\rceil\)</span> 块; FAT 与位图比值 <span class="math-inline">\(8e:1\)</span> (32 位项 ⇒ 32:1). ⚠ 忘除 8 差 8 倍.</li>
+<li><strong>GiB</strong> — <span class="math-inline">\(1\)</span> GiB <span class="math-inline">\(=2^{30}\)</span> B, <span class="math-inline">\(4\)</span> GiB <span class="math-inline">\(=2^{32}\)</span> B, <span class="math-inline">\(1\)</span> TiB <span class="math-inline">\(=2^{40}\)</span> B. ⚠ 4.004 TiB 与 4.004 GiB 只差一个数量级词, 别写混.</li>
+<li><strong>脏页 / AMAT</strong> — 脏页换出多 1 次写 ⇒ 单次缺页 I/O <span class="math-inline">\(\in\{1,2\}\)</span>; 缺页 AMAT <span class="math-inline">\(=T_M+(1-h)T_D\)</span>; TLB AMAT <span class="math-inline">\(=t_T+t_M+(1-h)L\,t_M\)</span>. ⚠ 两个 <span class="math-inline">\(T_D\)</span>/<span class="math-inline">\(t_M\)</span> 含义不同.</li>
+</ul>
+<h2>8. 进考场前 60 秒</h2>
+<ol>
+<li>先写<strong>假设与口径</strong>: 初始全空、平局规则、LFU 计数口径、RR 入队次序、缓存状态.</li>
+<li>公式只写三张脸: 调度三指标、分页位数链 <span class="math-inline">\(k/L\)</span>/AMAT、文件 <span class="math-inline">\(2L+1\)</span> 与 5/6/3.</li>
+<li>判断题先找<strong>反例</strong>: 多核、抢占、缓存、取等边界是四大来源.</li>
+<li>数值统一到 2 的幂 (GiB <span class="math-inline">\(=2^{30}\)</span>), 算完用恒等式自查 <span class="math-inline">\(H+F=R\)</span>、各级索引和 <span class="math-inline">\(+d=n\)</span>、FAT:bitmap <span class="math-inline">\(=32:1\)</span>.</li>
+<li>死锁题先问三句: 单实例还是多实例? 比 <code>Request</code> 还是 <code>Need</code>? 授予后要不要回滚?</li>
+<li>最后 10 秒: 每问是否回答了「问的是什么」, 单位是否写, 假设是否声明.</li>
+</ol>
+<h2>附录: 覆盖对照</h2>
+<table>
+<thead>
+<tr>
+<th>卷</th>
+<th>节数</th>
+<th>本文件组数</th>
+<th>条数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>卷1 (§1–§16)</td>
+<td>16</td>
+<td>16</td>
+<td>54</td>
+</tr>
+<tr>
+<td>卷2 (§17–§29)</td>
+<td>13</td>
+<td>13</td>
+<td>44</td>
+</tr>
+<tr>
+<td>卷3 (§30–§47)</td>
+<td>18</td>
+<td>18</td>
+<td>60</td>
+</tr>
+<tr>
+<td>卷4 (§48–§57)</td>
+<td>10</td>
+<td>10</td>
+<td>33</td>
+</tr>
+<tr>
+<td>合计</td>
+<td>57</td>
+<td>57</td>
+<td>191</td>
+</tr>
+</tbody>
+</table>
+<p>逐节核对: <strong>57/57 节都有独立 <code>### §n</code> 标题与 2–4 条结论</strong>, 本文 §1 的 60 条覆盖 Q1–Q7 各 <span class="math-inline">\(\ge6\)</span> 条; 全文件无待办标记、无转义竖线; 数字与口径逐条对照 <code>卷1–卷4</code>; 每组条数合计 191.</p>
+
+</body></html>

@@ -1,0 +1,267 @@
+
+
+===== PAGE 1/6 =====
+MATH2241 Introduction to Mathematical Analysis
+Review Session 2: Practice Problems and Solutions
+STA: Xue Yingcong
+Nov 16, 2026
+Problem 1.Prove or disprove: Iff: [a, b]→Rtakes on every value betweenf(a) andf(b), thenfis
+continuous on [a, b].
+Answer.F alse.Definef: [0,1]→Rby
+f(x) =
+
+
+
+2x x∈[0, 1
+2 ]
+2x−1x∈( 1
+2 ,1].
+Heref(0) = 0 andf(1) = 1. On [0, 1
+2 ] alone,f(x) = 2xalready takeseveryvalue in [0,1] asx
+ranges over [0, 1
+2 ]. Softakes on every value betweenf(0) = 0 andf(1) = 1.
+Butfis discontinuous atx= 1
+2 :f( 1
+2 ) = 1, while lim x→ 1
+2
++ f(x) = 2( 1
+2 )−1 = 0̸= 1.
+So the hypothesis holds butfis not continuous on [0,1]. The statement is false.
+Problem 2.Letf, g:R→R. Supposef(x+y) =f(x) +f(y) for allx, y∈R, andg(x+y) =g(x)g(y)
+for allx, y∈R. Show that:
+(a) Iffis continuous at some pointx 0, thenfis continuous at every point inR.
+(b) Ifgis continuous atx= 0, thengis continuous at every point inR.
+Answer.
+(a)Step 1 (f(0) = 0):f(0) =f(0 + 0) =f(0) +f(0), sof(0) = 0.
+Step 2 (Key identity): For anyx, c∈R, additivity givesf(x) =f((x−c) +c) =f(x−c) +
+f(c), so
+f(x)−f(c) =f(x−c).
+Step 3 (Continuity at0): Asx→0,x+x 0 →x 0. By additivity,f(x+x 0) =f(x) +f(x 0),
+so
+f(x) =f(x+x 0)−f(x 0).
+Sincefis continuous atx 0,f(x+x 0)→f(x 0) asx→0. Hencef(x)→f(x 0)−f(x 0) = 0 =
+f(0), sofis continuous at 0.
+Step 4 (Continuity everywhere): Fix anyc∈R. Asx→c,x−c→0. By Step 2,
+f(x)−f(c) =f(x−c). By Step 3,f(x−c)→f(0) = 0 asx−c→0. Hence
+f(x)−f(c)→0,i.e.f(x)→f(c).
+1
+
+===== PAGE 2/6 =====
+MATH2241 Review Session 2: Practice Problems and Solutions
+Sofis continuous atc. Sincec∈Rwas arbitrary,fis continuous on all ofR.
+(b) We first show thatg(0)∈ {0,1}. Note thatg(0) =g(0 + 0) =g(0) 2, sog(0)
+
+g(0)−1
+
+= 0,
+givingg(0) = 0 org(0) = 1.
+Ifg(0) = 0, then for anyx∈Rwe haveg(x) =g(x+ 0) =g(x)g(0) = 0, sogis the constant
+zero function and is trivially continuous everywhere.
+Ifg(0) = 1, we first fix ac∈R. By multiplicativity,g(x) =g((x−c) +c) =g(x−c)g(c), so
+g(x)−g(c) =g(c)
+
+g(x−c)−1
+
+.
+Asx→c,x−c→0, and continuity ofgat 0 givesg(x−c)→g(0) = 1. Hence
+g(x)−g(c)→g(c)(1−1) = 0,i.e.g(x)→g(c).
+In either case,gis continuous at everyc∈R.
+Problem 3.Letg: [0,1]→Rbe given by
+g(x) =
+
+
+
+1xis rational
+0xis irrational.
+Determine if there exists a differentiable functionf: [0,1]→Rsuch thatf ′(x) =g(x) for allx∈[0,1].
+Explain your answer.
+Answer.No suchfexists.We argue by contradiction using Darboux’s Theorem.
+Suppose such a differentiablefexists, sof ′ =gon [0,1].
+SinceQand the irrationals are both dense in [0,1], we can finda, b∈[0,1] withairrational and
+brational, so that
+f ′(a) =g(a) = 0 andf ′(b) =g(b) = 1.
+By Darboux’s Theorem, sincefis differentiable on [0,1], for everykbetweenf ′(a) = 0 and
+f ′(b) = 1, there must exist some pointc(betweenaandb) withf ′(c) =k.
+In particular, takingk= 1
+2 ∈(0,1), there should existc∈[0,1] such that
+f ′(c) = 1
+2 .
+Butf ′(c) =g(c), andgonly ever takes the values 0 or 1, so it never equals 1
+2 , for anyc∈[0,1].
+This is a contradiction. Hence, no differentiable functionf: [0,1]→Rsatisfiesf ′ =gon [0,1].
+(Remark: whenever a function takes only finitely many values but is not constant, it fails the
+intermediate value property of Darboux’s theorem, so it cannot be a derivative.)
+Problem 4.Letf: [0,1]→Rbe a differentiable function. Supposef(0) =f(1) = 2025. Iff ′(0)<0
+andf ′(1)<0, show that there exist two distinct pointsc 1, c2 in (0,1) such thatf ′(c1) =f ′(c2) = 0.
+Answer.Step 1 (Usef ′(0)<0): By definition,
+f ′(0) = lim
+x→0+
+f(x)−f(0)
+x−0 <0.
+2
+
+===== PAGE 3/6 =====
+MATH2241 Review Session 2: Practice Problems and Solutions
+So there existsa∈(0,1) (close to 0) with f(a)−f(0)
+a−0 <0. Sincea >0, this gives
+f(a)< f(0) = 2025.
+Step 2 (Usef ′(1)<0): Similarly,
+f ′(1) = lim
+x→1−
+f(x)−f(1)
+x−1 <0.
+So there existsb∈(0,1) (close to 1) with f(b)−f(1)
+b−1 <0. Sinceb−1<0, this forcesf(b)−f(1)>0,
+i.e.
+f(b)> f(1) = 2025.
+Step 3 (Apply the Maximum–Minimum Theorem):fis continuous on the closed bounded
+interval [0,1] (asfis differentiable), sofattains an absolute minimum at somec 1 ∈[0,1] and an
+absolute maximum at somec 2 ∈[0,1].
+Sincef(a)<2025 =f(0) =f(1), the minimum value offis≤f(a)< f(0) =f(1). So the
+minimum is not attained at 0 or 1; hencec 1 ∈(0,1) is an interior point.
+Sincef(b)>2025 =f(0) =f(1), the maximum value offis≥f(b)> f(0) =f(1). So the
+maximum is not attained at 0 or 1; hencec 2 ∈(0,1) is also an interior point.
+Moreover,f(c 1)≤f(a)<2025< f(b)≤f(c 2), sof(c 1)̸=f(c 2), and in particularc 1 ̸=c 2.
+Step 4 (Apply the Interior Extremum Theorem):c 1, c2 are interior points of [0,1] at
+whichfhas a relative extremum (absolute min/max⇒relative extremum), andfis differentiable
+atc 1, c2. By the Interior Extremum Theorem, this forces
+f ′(c1) = 0 andf ′(c2) = 0.
+Sincec 1 ̸=c 2, we have found two distinct points in (0,1) wheref ′ vanishes, as required.
+Problem 5.
+(a) Letf, g: [a, b]→Rbe differentiable functions withf ′(x)> g ′(x)>0 for anyx∈(a, b), and
+f(a) =g(a). Prove or disprove:f(x)> g(x) for anyx∈(a, b).
+(b) Letf, g:R→Rbe differentiable functions withf ′(x)> g ′(x)>0 for anyx∈R. Prove or
+disprove:f(x)> g(x) for anyx∈R.
+Answer.
+(a)T rue.Leth(x) =f(x)−g(x) on [a, b]. Thenhis differentiable (so continuous) on [a, b], and
+h(a) =f(a)−g(a) = 0, h ′(x) =f ′(x)−g ′(x)>0 forx∈(a, b).
+Fixx∈(a, b). By the Mean Value Theorem applied tohon [a, x], there existsc∈(a, x) such
+that
+h(x)−h(a) =h ′(c)(x−a).
+Sinceh ′(c)>0 andx−a >0, we geth(x)−h(a)>0, i.e.h(x)> h(a) = 0. Hence
+f(x)−g(x) =h(x)>0, i.e.f(x)> g(x), for everyx∈(a, b).
+3
+
+===== PAGE 4/6 =====
+MATH2241 Review Session 2: Practice Problems and Solutions
+(b)F alse.Take
+g(x) =x, f(x) =x−e −x, x∈R.
+Theng ′(x) = 1, andf ′(x) = 1 +e −x. Sincee −x >0 for allx∈R,
+f ′(x) = 1 +e −x >1 =g ′(x)>0 for everyx∈R,
+so the hypothesisf ′(x)> g′(x)>0 holds for allx∈R.
+But
+f(x)−g(x) =−e −x <0 for everyx∈R,
+sof(x)< g(x) for allx∈R— the complete opposite of part (a)’s conclusion.
+(Remark: without an anchor point likef(a) =g(a), the Mean Value Theorem argument in
+part (a) gives no starting inequality to propagate. Hereh=f−g=−e −x is still strictly
+increasing (consistent withh ′ >0), but it increases from−∞up towards 0 without ever
+reaching 0, so it stays negative forever.)
+Problem 6.Letf, g: (a, b)→Randc∈(a, b). Prove or disprove each of the following:
+(a) Iffis differentiable on (a, b) andgis not differentiable atc, thenf(x)g(x) is not differentiable at
+c.
+(b) Iff, gare distinct functions and are not differentiable atc, thenf(x)g(x) is not differentiable atc.
+(c) Supposeg◦fis well-defined on (a, b). Iffis differentiable atcandgis not differentiable atf(c),
+theng◦fis not differentiable atc.
+Answer.
+(a)F alse.Takef≡0 (differentiable everywhere) andg(x) =|x−c|(not differentiable atc).
+Then (f g)(x) = 0· |x−c|= 0 for allx, which is differentiable atc.
+(b)F alse.Takef(x) =|x−c|andg(x) =−|x−c|. They are distinct and both not differentiable
+atc. But (f g)(x) =−|x−c| 2 =−(x−c) 2, which is differentiable atc.
+(c)F alse.Takef≡0 (sof(c) = 0 for allc), and letg(y) =|y|(not differentiable at 0 =f(c)).
+Then (g◦f)(x) =g(0) = 0 for allx, which is differentiable atc.
+Problem 7.Assume thatf:R→Ris differentiable at 0. Prove or disprove that there exists a
+neighbourhood (−δ, δ) on whichfis differentiable.
+Answer.F alse.Define
+f(x) =
+
+
+
+x2 x∈Q
+0x /∈Q.
+Differentiable at0: Since|f(x)−f(0)|=|f(x)| ≤x 2 for allx, we have
+
+f(x)−0
+x−0
+ ≤ |x| →0 asx→0
+by the Squeeze Theorem, sof ′(0) = 0 exists.
+Not differentiable at anyc̸= 0: Using density ofQand the irrationals, one finds sequences
+givingf(x n)→c 2 ̸= 0 along rationals andf(y n)→0 along irrationals asx n, yn →c; sofis
+4
+
+===== PAGE 5/6 =====
+MATH2241 Review Session 2: Practice Problems and Solutions
+discontinuous at everyc̸= 0, hence not differentiable there.
+So no neighbourhood of 0 consists entirely of points wherefis differentiable.
+Problem 8.Assumef, g:R→Rare differentiable. Furthermore assume thatf ′(x)g(x)̸=f(x)g ′(x)
+for allx∈R. Prove that between any two roots offthere is a root ofg.
+Answer.Leta < bbe two roots off, i.e.f(a) =f(b) = 0.
+We first show thatf, gshare no common root. Iff(x 0) =g(x 0) = 0 for somex 0, then
+f ′(x0)g(x0)−f(x 0)g′(x0) = 0−0 = 0, contradicting the hypothesis. So in particularg(a)̸= 0
+andg(b)̸= 0.
+Assume for contradiction thatghas no root in (a, b). Theng(x)̸= 0 for allx∈[a, b].
+Leth:=f /g. Sincegis non-zero on [a, b],his well-defined and differentiable on [a, b], with
+h(a) = f(a)
+g(a) = 0 = f(b)
+g(b) =h(b).
+By Rolle’s Theorem, there existsc∈(a, b) such thath ′(c) = 0. But
+h′(x) = f ′(x)g(x)−f(x)g ′(x)
+g(x)2 ,
+soh ′(c) = 0 gives
+f ′(c)g(c)−f(c)g ′(c) = 0,i.e.f ′(c)g(c) =f(c)g ′(c).
+This contradicts the hypothesis thatf ′(x)g(x)̸=f(x)g ′(x) for allx∈R.
+Thereforegmust have a root in (a, b).
+Problem 9.Recall:f: (a, b)→Ris Lipschitz continuous on (a, b) if there existsM >0 such that
+|f(x)−f(y)| ≤M|x−y|for anyx, y∈(a, b).
+(a) Prove that iffis Lipschitz continuous and differentiable on (a, b), thenf ′ is bounded on (a, b).
+(b) Prove that iffis differentiable on (a, b) andf ′ is bounded on (a, b), thenfis Lipschitz continuous
+on (a, b).
+Answer.
+(a) Forc∈(a, b) andx̸=c,
+
+f(x)−f(c)
+x−c
+ ≤M. Takingx→c,
+|f ′(c)|= lim
+x→c
+
+f(x)−f(c)
+x−c
+ ≤M.
+Sof ′ is bounded byMon (a, b).
+(b) Let|f ′| ≤Mon (a, b). Forx̸=yin (a, b), the Mean Value Theorem givescbetweenx, ywith
+f(x)−f(y) =f ′(c)(x−y). So
+|f(x)−f(y)|=|f ′(c)||x−y| ≤M|x−y|.
+Hencefis Lipschitz on (a, b) with constantM.
+Bonus Problem (an interesting question to think about).Find a differentiable functionf:R→
+Rsuch thatf ′ is not continuous onR. Justify your answer.
+5
+
+===== PAGE 6/6 =====
+MATH2241 Review Session 2: Practice Problems and Solutions
+Answer.Let
+f(x) =
+
+
+
+x2 sin(1/x)x̸= 0
+0x= 0.
+Differentiable atc̸= 0:fis a product/composition of differentiable functions, so by the
+product and chain rules,
+f ′(c) = 2csin(1/c)−cos(1/c).
+Differentiable at0: Using the definition,
+f ′(0) = lim
+x→0
+x2 sin(1/x)−0
+x−0 = lim
+x→0
+xsin(1/x) = 0,
+where the last limit is 0 by the Squeeze Theorem, since−|x| ≤xsin(1/x)≤ |x|. Sofis differentiable
+on all ofR, withf ′(0) = 0.
+f ′ is not continuous at0: We must check whether lim x→0 f ′(x) =f ′(0) = 0. Take the
+sequencex n = 1
+2nπ →0. Then
+f ′(xn) = 2xn sin(1/xn)−cos(1/x n)
+= 2xn sin(2nπ)−cos(2nπ) = 0−1 =−1.
+Sof ′(xn)→ −1̸= 0 =f ′(0). By the sequential criterion, lim x→0 f ′(x)̸=f ′(0), sof ′ is
+discontinuous at 0.
+6

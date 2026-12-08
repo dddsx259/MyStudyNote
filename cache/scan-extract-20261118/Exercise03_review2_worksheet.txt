@@ -1,0 +1,51 @@
+
+
+===== PAGE 1/2 =====
+MATH2241 Introduction to Mathematical Analysis
+Review Session 2: Practice Problems
+STA: Xue Yingcong
+Nov 16, 2026
+Problem 1.Prove or disprove: Iff: [a, b]→Rtakes on every value betweenf(a) andf(b), thenfis
+continuous on [a, b].
+Problem 2.Letf, g:R→R. Supposef(x+y) =f(x) +f(y) for allx, y∈R, andg(x+y) =g(x)g(y)
+for allx, y∈R. Show that:
+(a) Iffis continuous at some pointx 0, thenfis continuous at every point inR.
+(b) Ifgis continuous atx= 0, thengis continuous at every point inR.
+Problem 3.Letg: [0,1]→Rbe given by
+g(x) =
+
+
+
+1xis rational
+0xis irrational.
+Determine if there exists a differentiable functionf: [0,1]→Rsuch thatf ′(x) =g(x) for allx∈[0,1].
+Explain your answer.
+Problem 4.Letf: [0,1]→Rbe a differentiable function. Supposef(0) =f(1) = 2025. Iff ′(0)<0
+andf ′(1)<0, show that there exist two distinct pointsc 1, c2 in (0,1) such thatf ′(c1) =f ′(c2) = 0.
+Problem 5.
+(a) Letf, g: [a, b]→Rbe differentiable functions withf ′(x)> g ′(x)>0 for anyx∈(a, b), and
+f(a) =g(a). Prove or disprove:f(x)> g(x) for anyx∈(a, b).
+(b) Letf, g:R→Rbe differentiable functions withf ′(x)> g ′(x)>0 for anyx∈R. Prove or
+disprove:f(x)> g(x) for anyx∈R.
+Problem 6.Letf, g: (a, b)→Randc∈(a, b). Prove or disprove each of the following:
+(a) Iffis differentiable on (a, b) andgis not differentiable atc, thenf(x)g(x) is not differentiable at
+c.
+(b) Iff, gare distinct functions and are not differentiable atc, thenf(x)g(x) is not differentiable atc.
+(c) Supposeg◦fis well-defined on (a, b). Iffis differentiable atcandgis not differentiable atf(c),
+theng◦fis not differentiable atc.
+1
+
+===== PAGE 2/2 =====
+MATH2241 Review Session 2: Practice Problems
+Problem 7.Assume thatf:R→Ris differentiable at 0. Prove or disprove that there exists a
+neighbourhood (−δ, δ) on whichfis differentiable.
+Problem 8.Assumef, g:R→Rare differentiable. Furthermore assume thatf ′(x)g(x)̸=f(x)g ′(x)
+for allx∈R. Prove that between any two roots offthere is a root ofg.
+Problem 9.Recall:f: (a, b)→RisLipschitz continuouson (a, b) if there existsM >0 such that
+|f(x)−f(y)| ≤M|x−y|for anyx, y∈(a, b).
+(a) Prove that iffis Lipschitz continuous and differentiable on (a, b), thenf ′ is bounded on (a, b).
+(b) Prove that iffis differentiable on (a, b) andf ′ is bounded on (a, b), thenfis Lipschitz continuous
+on (a, b).
+Bonus Problem (an interesting question to think about).Find a differentiable functionf:R→
+Rsuch thatf ′ is not continuous onR. Justify your answer.
+2

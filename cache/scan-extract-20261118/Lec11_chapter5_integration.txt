@@ -1,0 +1,774 @@
+
+
+===== PAGE 1/14 =====
+MA TH 2241 INTRODUCTION TO MA THEMA TICAL ANAL YSIS,
+F ALL SEMESTER 2026
+CHAPTER 5: INTEGRA TION
+K.Y. CHAN
+Goals of this section:
+(1) Riemann Integrals and examples
+(2) Basic properties of Riemann integrable functions (algebraic operations and
+boundedness property)
+(3) Classes of Riemann integrable functions
+(4) Fundamental Theorems of Calculus (if time permits)
+Reference books:
+• Robert G. Bartle, Donald R. Sherbert: Introduction to Real Analysis (Wiley,
+2011, Fourth Edition)
+• Kenneth A. Ross: Elementary Analysis: The Theory of Calculus (Springer,
+2013, Second Edition)
+1. Riemann Integrals
+1.1. Motivations. What do we mean by the Riemann integral? Let y = f (x) be
+a continuous function. Let a < b. If f (x) > 0 for x ∈ [a, b], then the 'integral'
+Z b
+a
+f,
+Z b
+a
+f (x),
+Z b
+a
+f dx
+means the area under the curve.
+Roughly speaking, Riemann integration is a method for approximating areas
+under curves.
+1.2. Partitions and Riemann sums.
+Denition 1.1. (1) Let I = [a, b] be a closed bounded interval. A partition of
+[a, b] is a nite ordered set {x0, x1, . . . , xn} of numbers in I satisfying:
+a = x0 < x1 < . . . < xn−1 < xn = b.
+We now obtain subintervals
+I1 := [x0, x1], I2 := [x1, x2], . . . , In := [xn−1, xn]
+
+===== PAGE 2/14 =====
+MATH 2241 MATHEMATICAL ANALYSIS
+We shall also write the partition as P = {[xi−1, xi]}n
+i=1.
+(2) Dene the norm of a partition P to be:
+||P|| := max{x1 − x0, . . . , xn − xn−1} .
+(3) For i = 1, . . . , n, we pick a point ti ∈ Ii. Those ti are called tags of the
+intervals Ii. We shall call the set of ordered pairs:
+˙P := {([xi−1, xi], ti)}n
+i=1
+a tagged partition of I. We also dene:
+|| ˙P|| = ||P||.
+(4) Let f : I → R be a function. The Riemann sum of f corresponding to ˙P is
+the number
+S(f, ˙P) :=
+nX
+i=1
+f (ti)(xi − xi−1).
+Exercise 1.2. Draw a diagram to interpret the meaning of S(f, ˙P).
+Example 1.3. Let I = [0, 5]. Let the partitions
+(a) P1 = {[0, 1], [1, 3], [3, 5]}
+(b) P2 = {[0, 1.5], [1.5, 5]}
+Then,
+||P1|| = 2, ||P2|| = 3.5
+Example 1.4. Let I = [0, 5]. Let f (x) =x2.
+(a) Let ˙P = {([0, 1], 0.5), ([1, 3], 2), ([3, 5], 4)}. Then
+S(f, ˙P) = (0.5)2(1 − 0) + 22(3 − 1) + 42(5 − 3)
+(b) Let ˙P = {([0, 3], 3), ([3, 5], 3)}. Then
+S(f, ˙P) = 32(3 − 0) + 32(5 − 3)
+1.3. Riemann integrable.
+Denition 1.5. A function f : [a, b] → R is said to be Riemann integrable on [a, b]
+if there exists a number L ∈ R such that for any ϵ >0, there exists δ >0 such that
+for any tagged partition ˙P of [a, b] satisfying || ˙P|| < δ,
+|S(f ; ˙P) − L| < ϵ.
+The set of all Riemann integrable functions on [a, b] is denoted by R[a, b]. For
+f ∈ R[a, b], we write
+L =
+Z b
+a
+f or L =
+Z b
+a
+f (x) dx.
+
+===== PAGE 3/14 =====
+MATH 2241 MATHEMATICAL ANALYSIS
+Example 1.6. Let f : [a, b] → R be a constant function f (x) = k. Let ˙P be any
+tagged partition of [a, b]. Then
+S(f, ˙P) =
+nX
+i=1
+f (ti)(xi − xi−1) =
+nX
+i=1
+k(xi − xi−1) =k(b − a).
+In other words, any Riemann sum of f is k(b − a) (independent of ϵ). Hence, f is
+Riemann-integrable (why?) and so
+Z b
+a
+f (x) dx = k(b − a).
+Exercise 1.7. Let c ∈ [a, b]. Let k ∈ R with k ̸= 0. Let f : [a, b] → R be dened
+by
+f (x) =
+
+k x ̸= c
+0 x = c
+What do you expect Z b
+a
+f =?
+Exercise 1.8. (Sequential criterion)
+(1) Let f : [a, b] → R be a function. Then f is Riemann integrable andR b
+a f dx = L if and only if for any sequence of tagged partitions ˙Pn such
+that limn→∞ || ˙Pn|| = 0, limn→∞ S(f, ˙Pn) =L.
+(2) Let f : [a, b] → R be a function. Suppose there exist two sequences of tagged
+partitions ˙P and ˙Q such that limn→∞ || ˙Pn|| = 0and limn→∞ || ˙Qn|| = 0, but
+limn→∞ S(f, ˙Pn) ̸= limn→∞ S(f, ˙Qn). Then f is not Riemann integrable.
+Exercise 1.9. The value L in the Riemann integrable is unique.
+Proof: Let L and L′ be two such values. Let ˙Pn be tagged partitions of [a, b] such
+that limn→∞ || ˙Pn|| = 0. Then
+|L − L′| = |L − S(f, ˙Pn) +S(f, ˙Pn) − L′| ≤ |L − S(f, ˙Pn)| + |S(f, ˙Pn) − L′|
+Now, taking the limit on the inequality, one has L = L′.
+1.4. More Examples.
+Example 1.10. Let f : [0, 1] → R be given by f (x) =x2. We have not showen that
+f is Riemann-integrable (we shall show that any continuous function on [a, b] is in
+R[a, b]. (Strong students should try to work out that f is Riemann-integrable from
+the ϵ − δ denition.) Assume we know that, and consider the problem of nding
+Z 1
+0
+f dx.
+
+===== PAGE 4/14 =====
+MATH 2241 MATHEMATICAL ANALYSIS
+Let Pn be the partition with the length of each interval equal to 1
+n . We have
+Pn =
+
+[0, 1
+n ], [ 1
+n , 2
+n ], . . . ,[ n − 1
+n , 1]
+
+.
+For each interval [ i−1
+n , i
+n ], we choose the tag
+ti = i
+n .
+to obtain the tagged partition Pn. Note that ||Pn|| = 1
+n and so limn→∞ ||Pn|| = 0.
+Then
+S(f, ˙Pn) =
+nX
+i=1
+i2
+n2 · 1
+n = n(n + 1)(2n + 1)
+6n3
+and so, by the sequential criterion,
+Z 1
+0
+f dx= lim
+n→∞
+S(f, ˙Pn) = lim
+n→∞
+n(n + 1)(2n + 1)
+6n3 = 1
+3 .
+Exercise 1.11. Repeat the above example for f : [0, π] → R with f (x) = sin(x).
+Example 1.12. Let
+f (x) =
+ 1
+n if x = 1
+n for some n ∈ N
+0 otherwise
+Let ϵ >0. Let
+E =
+n
+x : f (x) ≥ ϵ
+2
+o
+.
+Let p be the number of elements in E (Why E is nite?).
+We now pick
+δ = ϵ
+4p .
+We have to show that for any tagged partition ˙P such that || ˙P|| < δ,
+|S(f, ˙P)| < ϵ,(1.1)
+which implies that f is Riemann-integrable and
+Z 1
+0
+f dx= 0.
+To complete the example, we have to show (1.1) in the following exercise:
+Exercise 1.13. Let ˙P0 be the subset of ˙P with tags ti /∈ E. Let ˙P1 be the subset
+of ˙P with tags ti ∈ E.
+(a) What is the maximum possible number of intervals Ii in ˙P such that Ii
+contains an element in E?
+(b) Show that |S(f, ˙P1)| < (2p)δ
+(c) Show that |S(f, ˙P0)| < ϵ
+2
+(d) Use above to show that |S(f, ˙P)| < ϵ.
+
+===== PAGE 5/14 =====
+MATH 2241 MATHEMATICAL ANALYSIS
+Exercise 1.14. Let f : [0, 1] → R given by:
+f (x) =
+
+1 if x is rational
+0 if x is irrational
+Determine if f is Riemann-integrable.
+2. Some basic properties of Riemann integrable functions
+2.1. Boundedness Property.
+Theorem 2.1. Suppose f ∈ R[a, b]. Then f is bounded on [a, b].
+Proof. (Sketchy) Suppose f is unbounded to derive a contradiction. For any par-
+tition P, f must be unbounded on some interval I ′ of P. One chooses a tag t′ on
+I ′ such that |f (t′)| is very large, and so the corresponding Riemann sum S(f, ˙P) is
+very large. Then S(f, ˙P) cannot approach a xed value. □
+Example 2.2. Dene f : [0, π
+2 ] → R by
+f (x) =
+
+tan(x) if x ̸= π
+2
+0 if x = π
+2
+Since f is unbounded, f is not Riemann-integrable.
+Example 2.3. Dene g : [0, 1] → R by
+g(x) =
+ 1√x x ̸= 0
+0 x = 0
+Since g is unbounded, g is not Riemann-integrable. (Note that in this example, the
+area under g is nite and equal to 2.)
+2.2. Algebraic operations.
+Theorem 2.4. Let f, g∈ R[a, b]. Then
+(a) If k ∈ R, then kf ∈ R[a, b] and
+Z b
+a
+kf dx = k
+Z b
+a
+f dx.
+(b) f + g ∈ R[a, b] and
+Z b
+a
+(f + g) dx =
+Z b
+a
+f dx+
+Z b
+a
+g dx.
+(c) If f ≤ g for all x ∈ [a, b],
+Z b
+a
+f dx≤
+Z b
+a
+g dx
+
+===== PAGE 6/14 =====
+MATH 2241 MATHEMATICAL ANALYSIS
+Proof. Let ˙Pn be a sequence of tagged partitions such that
+lim
+n→∞
+|| ˙Pn|| = 0.
+Then (a), (b) and (c) follow from taking the limit of the following Riemann sums
+and using the sequential criterion:
+• S(kf, ˙Pn) =kS(f, ˙Pn);
+• S(f + g, ˙Pn) =S(f, ˙Pn) +S(g, ˙Pn);
+• S(f, ˙Pn) ≤ S(g, ˙Pn).
+□
+Exercise 2.5. (a) Let f : [a, b] → R. Suppose there are only nitely many
+points x in [a, b] such that f (x) ̸= 0. Show that f is Riemann integrable
+and Z b
+a
+f dx= 0.
+(b) Let f ∈ R[a, b]. Let g : [a, b] → R. If f (x) =g(x) except for nitely many
+x in [a, b], then g ∈ R[a, b] and
+R b
+a f =
+R b
+a g.
+2.3. Additivity properties.
+Theorem 2.6. Let f : [a, b] → R. Let c ∈ (a, b). If f is Riemann-integrable, then
+its restrictions to [a, c] and [c, b] are also Riemann-integrable i.e. f |[a,c] ∈ R[a, c]
+and f |[c,b] ∈ R[c, b]. Moreover,
+Z b
+a
+f dx=
+Z c
+a
+f dx+
+Z b
+c
+f dx.
+Exercise 2.7. (Optional) We only outline how to prove Theorem 2.6. Let ˙Pn be a
+tagged partition of [a, c] such that || ˙Pn|| →0, and let ˙Qn be a tagged partition of
+[c, b] such that || ˙Qn|| →0.
+(i) Let S(f, ˙Pnk ) be a convergent subsequence of S(f, ˙Pn) and let S(f, ˙Qmk ) be
+a convergent subsequence of S(f, ˙Qn). Show that
+lim
+k→∞
+(S(f, ˙Pnk ) +S(f, ˙Qmk )) =
+Z b
+a
+f
+(ii) Explain why there exists a convergent subsequence S(f, ˙Pnk ) of S(f, ˙Pn);
+and there exists a convergent subsequence S(f, ˙Qmk ) of (S(f, ˙Qn)).
+(iii) Using (i) and (ii), or otherwise, show that
+lim
+n→∞
+S(f, ˙Pn)
+exists.
+(iv) Show that limn→∞ S(f, ˙Qn) also exists, and then nish the proof of Theorem
+2.6.
+
+===== PAGE 7/14 =====
+MATH 2241 MATHEMATICAL ANALYSIS
+Exercise 2.8. Let f ∈ R[a, b]. Let c, d∈ (a, b) with c < d. Show that the restriction
+of f to [c, d] is Riemann-integrable.
+Theorem 2.9. Let a < c < b. Let f ∈ R[a, c] and let g ∈ R[c, b]. Dene
+h+(x) =
+
+f (x) if x ∈ [a, c)
+g(x) if x ∈ [c, b]
+or
+h−(x) =
+
+f (x) if x ∈ [a, c]
+g(x) if x ∈ (c, b]
+Then h+, h− ∈ R[a, b].
+We shall not prove above theorem. The interested student can work out as an
+exercise (it is not dicult).
+Exercise 2.10. Use Theorem 2.9 to deduce the converse of Theorem 2.6.
+Example 2.11. Let ⌊x⌋ be the largest integer less than or equal to x. Then ⌊x⌋
+restricted to any closed bounded interval [a, b] is in R[a, b].
+3. Classes of Riemann integrable functions
+3.1. Squeeze Theorem.
+Theorem 3.1. (Squeeze Theorem) Let f : [a, b] → R. Suppose there exist sequences
+of functions αn, ωn ∈ R[a, b] such that
+αn(x) ≤ f (x) ≤ ωn(x)
+for all x ∈ [a, b], and
+lim
+n→∞
+Z b
+a
+αn = lim
+n→∞
+Z b
+a
+ωn.
+Then f ∈ R[a, b] and Z b
+a
+f = lim
+n→∞
+Z b
+a
+αn
+Proof. For each xed n, taking lim infand lim supas m → ∞gives
+Z b
+a
+αn ≤ lim inf
+m→∞
+S(f, ˙Pm) ≤ lim sup
+m→∞
+S(f, ˙Pm) ≤
+Z b
+a
+ωn.
+Letting n → ∞, and using the hypothesis that
+lim
+n→∞
+Z b
+a
+αn = lim
+n→∞
+Z b
+a
+ωn = L,
+we obtain
+lim inf
+m→∞
+S(f, ˙Pm) = lim sup
+m→∞
+S(f, ˙Pm) =L.
+Hence
+lim
+m→∞
+S(f, ˙Pm) =L.
+
+===== PAGE 8/14 =====
+MATH 2241 MATHEMATICAL ANALYSIS
+By the sequential criterion, f ∈ R[a, b] and
+Z b
+a
+f = L.
+□
+Example 3.2. Let f : [0, 1] → R given by:
+f (x) =
+
+0 if x = 1
+n for some n ∈ N
+1 otherwise
+Let ω : [0, 1] → R be the constant function ω(x) ≡ 1. We showed that ω ∈ R[0, 1].
+For n ∈ N, let αn : [0, 1] → R given by:
+αn(x) =
+
+f (x) if x >1
+n
+0 if x ≤ 1
+n
+Note that αn ∈ R[0, 1]. (Why?)
+Then, αn(x) ≤ f (x) ≤ ω(x) for all x ∈ [0, 1] and for all n ∈ N. Now, one uses
+the squeeze theorem to check that f ∈ R[0, 1].
+3.2. Step functions. We shall now introduce a class of Riemann-integrable func-
+tions in order to apply the squeeze theorem to obtain new classes of Riemann-
+integrable functions.
+Denition 3.3. A function ϕ : [a, b] → R is a step function if there is a nite
+number of non-overlapping (possibly open, closed or half-open) intervals I1, . . . , Ir
+such that ϕ is constant on each interval Ik.
+Example 3.4. Dene ϕ : [3, 7] → R to be:
+ϕ(x) :=
+
+
+
+0 if 3 ≤ x <4
+5 if 4 ≤ x ≤ 5
+−1 if 5 < x <5.5
+−3 if 5.5 ≤ x ≤ 7
+Theorem 3.5. Any step function ϕ : [a, b] → R is in R[a, b].
+Proof. It follows from Theorems 2.6 and 2.9. □
+Example 3.6. In Example 3.4,
+Z 7
+3
+ϕ =
+Z 4
+3
+0 dx +
+Z 5
+4
+5 dx +
+Z 5.5
+5
+(−1) dx +
+Z 7
+5.5
+(−3) dx
+= (0)(1) + (5)(1) + (−1)(0.5) + (−3)(1.5)
+
+===== PAGE 9/14 =====
+MATH 2241 MATHEMATICAL ANALYSIS
+3.3. Continuous functions.
+Theorem 3.7. If f : [a, b] → R is continuous on [a, b], then f ∈ R[a, b].
+Exercise 3.8. We only outline the statement for f : [0, 1] → R.
+(a) Let n ∈ N. Explain why there exists m such that for any x, y∈ [0, 1], if
+|x − y| ≤1
+m , then |f (x) − f (y)| < 1
+n .
+(b) Consider intervals of [a, b] with size equal to 1
+m . Let
+pi = max
+
+f (x) :x ∈ [ i − 1
+m , i
+m ]
+
+,
+qi = min
+
+f (x) :x ∈ [ i − 1
+m , i
+m ]
+
+.
+Show that pi − qi < 1
+n .
+(c) Let ωn : [0, 1] → R given by
+ωn(x) =
+
+pi if x ∈ [ i−1
+m , i
+m ), and i = 1, . . . , m− 1
+pm if x ∈ [ m−1
+m , 1]
+Let αn : [0, 1] → R given by
+αn(x) =
+
+qi if x ∈ [ i−1
+m , i
+m ), and i = 1, . . . , m− 1
+qm if x ∈ [ m−1
+m , 1]
+Show that Z 1
+0
+(ωn − αn) ≤ 1
+n
+(d) Show that f ∈ R[0, 1] by the squeeze theorem.
+Corollary 3.9. Let f : [a, b] → R be continuous on [a, b]. Let ˙Pn be a tagged
+partition with || ˙Pn|| →0. Then
+Z b
+a
+f = lim
+n→∞
+S(f, ˙Pn).
+Proof. This follows from the sequential criterion. □
+Example 3.10. The functions in Example 1.10 and Exercise 1.11 are continuous
+and so one can use Corollary 3.9 to evaluate
+R b
+a f .
+Example 3.11. Let f (x) =ex. Use the Riemann sum denition to nd
+Z 1
+0
+f dx.
+Example 3.12. Let f (x) = sin(x2 + 2). Then f ∈ R[−1, 1]. In principle one may
+approximate
+R 1
+−1 sin(x2 + 2)by nding the Riemann sum:
+2nX
+i=1
+1
+n sin((−1 + i
+n )2 + 2)
+
+===== PAGE 10/14 =====
+MATH 2241 MATHEMATICAL ANALYSIS
+for very large n. (In practice, it is better to ask computers to help.)
+Example 3.13. Let f : [a, b] → R be continuous. Then the function h(x) =|f (x)|
+is in R[a, b].
+3.4. Monotone functions.
+Theorem 3.14. Let f : [a, b] → R be monotone. Then f ∈ R[a, b].
+Example 3.15. Let f : [a, b] → R and let g : [a, b] → R be increasing functions.
+Let h(x) = max{f (x), g(x)}. Then h is in R[a, b].
+Example 3.16. Let f (x) = sin(x). Dene h : [0, 2π] → R:
+h(x) = inf{f (y) : 0≤ y ≤ x}
+Then h is a decreasing function and so is in R[0, 2π]. (Indeed h is also continuous
+and so one may use Theorem 3.7.)
+Exercise 3.17. We shall outline how to prove Theorem 3.14. We only consider
+f : [0, 1] → R to be increasing. Let ωn : [0, 1] → R given by: for x ∈ [ i−1
+n , i
+n )
+ωn(x) =f ( i
+n )
+and ωn(1) =f (1). Let αn : [0, 1] → R given by: for x ∈
+ i−1
+n , i
+n
+
+αn(x) =f ( i − 1
+n )
+and αn(1) =f (1).
+(i) Show that Z 1
+0
+(ωn − αn) = 1
+n (f (1) − f (0))
+(ii) Use (i) and squeeze theorem, or otherwise, show that f ∈ R[a, b].
+4. Fundamental Theorem
+We want to relate dierentiation and integration. For convenience, if f ∈ R[a, b],
+for b < a, we dene Z b
+a
+f dx= −
+Z a
+b
+f dx
+4.1. First F orm.
+Theorem 4.1. (First Form of Fundamental Theorem) Suppose there is a nite set
+E in [a, b] and functions in f, F: [a, b] → R such that
+(i) F is continuous on [a, b];
+(ii) F ′(x) =f (x) for all x ∈ [a, b] \ E;
+
+===== PAGE 11/14 =====
+MATH 2241 MATHEMATICAL ANALYSIS
+(iii) f is in R[a, b].
+Then we have: Z b
+a
+f = F (b) − F (a)
+Such F is usually called the anti-derivative or primitive of f on [a, b].
+Example 4.2. The upshot is that one can compute the Riemann integrals from
+dierentiation (as what you learnt in Calculus). Here we give some examples:
+(1) Find
+R 7
+2 x2 dx.
+(2) Find
+R 9
+1
+1
+1+x2 dx
+Explain how the rst form of the fundamental theorem is used.
+Exercise 4.3. (Uniqueness of antiderivatives) Suppose F1 : [a, b] → R and F2 :
+[a, b] → R be two antiderivatives of f . Show that F1 − F2 is a constant function.
+Exercise 4.4. We sketch a proof for Theorem 4.1. The key of the proof is to use
+the Mean Value Theorem to nd a Riemann sum to approximate the integral.
+(a) Explain how to reduce to E = {a, b}.
+(b) Let ϵ >0. Explain why there exists δ >0 such that for any tagged partition
+˙P such that || ˙P|| < δ,
+|S(f, ˙P) −
+Z b
+a
+f | < ϵ.
+(c) Let P be any partition of [a, b] such that ||P|| < δ. Let [xi−1, xi] (i =
+1, . . . , n) be the subintervals in P. For i = 1, . . . , n, show that there exists
+ui ∈ (xi−1, xi) such that
+F (xi) − F (xi−1) =f (ui)(xi − xi−1).
+(d) Let ˙P = {([xi−1, xi], ui)}. Show that
+F (b) − F (a) =S(f, ˙P)
+(e) Use above, or otherwise, show that
+Z b
+a
+f = F (b) − F (a).
+Exercise 4.5. (a) If E = ∅, explain why condition (i) in Theorem 4.1 can be
+dropped.
+(b) Give an example to explain why the condition (i) in Theorem 4.1 cannot be
+dropped. You may consider f : [0, 1] → R given by
+f (x) =
+
+1 if x ̸= 1
+2
+0 if x = 1
+2
+(c) Give an example to explain why the condition (iii) cannot be dropped.
+
+===== PAGE 12/14 =====
+MATH 2241 MATHEMATICAL ANALYSIS
+4.2. F undamental Theorem (Second F orm). For a given f ∈ R[a, b], one may
+ask how to nd such F : [a, b] → R in Theorem 4.1.
+Denition 4.6. Let f ∈ R[a, b]. The function F : [a, b] → R given by:
+(4.2) F (z) =
+Z z
+a
+f
+for z ∈ [a, b], is called the indenite integral of f with basepoint a.
+Example 4.7. We have many classical examples:
+(1)
+R z
+a x2 dx = 1
+3 z3 − 1
+3 a3
+(2)
+R z
+a sin(x) dx = − cos(z) + cos(a).
+We rst show some properties
+Theorem 4.8. Let f ∈ R[a, b]. Then the indenite integral F (z) =
+R z
+a f is contin-
+uous.
+Exercise 4.9. We sketch a proof of Theorem 4.8:
+(a) Show that there exists M >0 such that |f (x)| < Mfor all x ∈ [a, b].
+(b) Let z, w∈ [a, b] with w < z. Show that
+−M (z − w) ≤
+Z w
+z
+f ≤ M (z − w)
+(c) |F (z) − F (w)| ≤M |z − w|.
+(d) Show that F is continuous.
+Theorem 4.10. (Second form of fundamental theorem) Let f ∈ R[a, b] and let f
+be continuous at a point c ∈ [a, b]. Then the indenite integral
+F (z) =
+Z z
+a
+f
+is dierentiable at c and F ′(c) =f (c).
+Exercise 4.11. We sketch a proof of Theorem 4.10: We shall prove by the ϵ − δ
+denition: Let c ∈ [a, b). Let ϵ >0.
+(a) Explain why there exists δ > 0 such that for any x ∈ (a, b) such that
+|x − c| < δ,
+|f (x) − f (c)| < ϵ
+(b) Show that for any δ > h >0
+h(f (c) − ϵ) ≤ F (c + h) − F (c) ≤ h(f (c) +ϵ)
+(c) Use (b), or otherwise, show that
+lim
+h→0+
+F (c + h) − F (c)
+h = f (c).
+
+===== PAGE 13/14 =====
+MATH 2241 MATHEMATICAL ANALYSIS
+(d) Show that the left-hand limit also exists.
+Corollary 4.12. Let f : [a, b] → R be continuous. Then the indenite integral
+F (z) =
+Z z
+a
+f
+is dierentiable on [a, b] and F ′(z) =f (z) for any z ∈ [a, b].
+Example 4.13. Let
+(i) F : [0, 1] → R given by F (z) =
+R z2
+0
+1
+(1+x3) dx
+(ii) G : [0, 1] → R given by G(z) =
+R z
+z2
+√
+1 +x2 dx.
+Explain why F, Gare dierentiable on [0, 1]. Find F ′(z) and G′(z).
+Example 4.14. (Example that f is not continuous at c and F is not dierentiable
+at c) Let f : [0, 2] → R given by:
+f (x) =
+
+1 x ∈ [0, 1]
+2 x ∈ (1, 2]
+(i) Explain why there does not exist a dierentiable function F : [0, 2] → R
+such that F ′(x) =f (x).
+(ii) Find a continuous function F : [0, 2] → R such that F ′(x) = f (x) for
+x ∈ [0, 1) ∪ (1, 2].
+Exercise 4.15. In general, suppose f ∈ R[a, b], but f is not continuous at some
+c ∈ [a, b]. Then even F ′(c) exists, F ′(c) may not be equal to f (c). Given an example
+of this.
+Exercise 4.16. (Mean Value Theorem for integrals) Let f : [a, b] → R be a contin-
+uous function. Then there exists c ∈ (a, b) such that
+f (c) = 1
+b − a
+Z b
+a
+f dx
+5. Lebesgue's integrability criterion (Optional)
+5.1. Null set. We have shown in Theorem 3.7 that a continuous function is in
+R[a, b]. If f is a continuous function on [a, b] except one point, is f also Riemann
+integrable? No, because
+f (x) =
+ 1
+x x ̸= 0
+0 x = 0
+is unbounded. How about if we add the condition bounded? We shall answer the
+question in the next section.
+Denition 5.1. A subset Z ⊂ R is said to be a null set if for every ϵ >0, there
+exists a countable collection {(ak, bk)}∞
+k=1 such that
+
+===== PAGE 14/14 =====
+MATH 2241 MATHEMATICAL ANALYSIS
+(a) Z ⊂ ∪∞
+k=1(ak, bk); and
+(b) P∞
+k=1(bk − ak) < ϵ.
+Example 5.2. Any nite set Z is a null set.
+Proof: Let N be the number of points in Z. Let Z = {x1, . . . , xN }. Let ϵ >0. For
+each i = 1, . . . , N, we consider
+(xi − ϵ
+2(N + 1), xi + ϵ
+2(N + 1))
+Note that
+(1) Z ⊂ ∪N
+i=1(xi − ϵ
+2(N +1) , xi + ϵ
+2(N +1) );
+(2) Sum of the lengths of the intervals is equal to N ϵ
+N +1 < ϵ.
+Thus, Z is a null set.
+Exercise 5.3. Show that any countable set is a null set.
+5.2. Lebesgue's integrability criterion.
+Theorem 5.4. (Lebesgue's integrability criterion) A bounded function f : [a, b] → R
+is Reimann-integrable if and only if there exists a null set Z ⊂ [a, b] such that f is
+continuous at all points in [a, b] − Z.
+We shall not prove the theorem, but simply give a few examples on how to use
+the theorem.
+Example 5.5. Let f : [0, 1] → R given by:
+f (x) =
+
+sin
+  1
+x
+
+if x ̸= 0
+0 if x = 0.
+Then f is Riemann-integrable.
+Example 5.6. Let f : [a, b] → R. Suppose f is bounded and continuous except on
+countably many points in [a, b]. Then f is in R[a, b].
+Example 5.7. Let f : [0, 1] → R given by
+f (x) =
+ 1
+2n if x = p
+2n for some integer n ≥ 0 and some odd integer p ≥ 0
+0 otherwise
+Then f is in R[0, 1].

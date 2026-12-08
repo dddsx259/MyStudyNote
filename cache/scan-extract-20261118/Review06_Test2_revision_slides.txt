@@ -1,0 +1,759 @@
+
+
+===== PAGE 1/54 =====
+MATH2241
+Introduction to Mathematical Analysis
+Review Session 2
+STA: Xue Yingcong
+The University of Hong Kong
+xuesue0415@connect.hku.hk
+Nov 16, 2026
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 1 / 54
+
+===== PAGE 2/54 =====
+Overview
+1 Basic Information
+2 Chapter 3: Limits and Continuity
+3 Chapter 4: Differentiation
+4 Summary
+5 Practice Questions
+6 An Interesting Question to Think About
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 2 / 54
+
+===== PAGE 3/54 =====
+Basic Information
+• This is the second review session for MATH2241, covering the
+material forTest 2.
+• Scope:
+• Chapter 3: Limits and Continuity
+• Chapter 4: Differentiation (Up to Darboux Theorem; Taylor Series will
+not be included)
+• We will go through some Key Concepts, then work through some
+Practice Questions.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 3 / 54
+
+===== PAGE 4/54 =====
+Key Concepts: Cluster Points
+Definition (Cluster point)
+LetA⊂R. A pointc∈Ris a cluster point ofAif for everyδ >0, there
+existsx∈Awithx̸=csuch that|x−c|<δ.
+Remarks
+• A cluster point ofAneed not belong toA.
+• A finite set has no cluster points.
+Theorem
+cis a cluster point ofAif and only ifthere exists a sequence(a n)inA
+witha n̸=cfor allnandlima n =c.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 4 / 54
+
+===== PAGE 5/54 =====
+Key Concepts: Limit of a Function (ϵ–δ)
+Definition
+Letcbe a cluster point ofA, andf:A→R. We sayLis the limit off
+atc, writtenlim x→cf(x) =L, if for everyϵ>0there existsδ >0such
+that for allx∈Awith0<|x−c|<δ,|f(x)−L|<ϵ.
+Theorem (Uniqueness)
+If a limit offatcexists, it is unique.
+Theorem (Boundedness)
+Iffhas a limit atc, thenfis bounded on some punctured neighbourhood
+{x∈A: 0<|x−c|<δ}.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 5 / 54
+
+===== PAGE 6/54 =====
+Key Concepts: Sequential Criterion
+Theorem (Sequential criterion for limits)
+limx→cf(x) =Lif and only iffor every sequence(x n)inA−{c}with
+xn→c, we havef(x n)→L.
+Divergence criterion
+fdoes not have limitLatcif and only ifthere exists a sequence(x n)in
+A−{c}withx n→cbutf(x n)̸→L.
+Typical use
+Find two sequencesx n→c,y n→cwithf(x n)→L 1̸=L 2←f(y n)to
+showlim x→cfdoes not exist (e.g.sin(1/x)atc= 0).
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 6 / 54
+
+===== PAGE 7/54 =====
+Key Concepts: Algebra of Limits and Squeeze Theorem
+Supposelim x→cf=Landlim x→cg=M. Then
+• limx→c(f±g) =L±M,lim x→c(bf) =bLforb∈R;
+• limx→c(fg) =LM;
+• Ifg̸= 0onAandM̸= 0,lim x→c(f/g) =L/M.
+Theorem (Squeeze Theorem)
+Iff(x)≤g(x)≤h(x)forx̸=candlim x→cf= lim x→ch=L, then
+limx→cg=L.
+Example
+limx→0x2 sin(1/x) = 0since−x 2≤x 2 sin(1/x)≤x 2.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 7 / 54
+
+===== PAGE 8/54 =====
+Key Concepts: One-sided Limits and Limits at Infinity
+Definition
+limx→c+f=Lif for everyϵ>0there isδ >0such that
+0<x−c<δ=⇒ |f(x)−L|<ϵ; similarly forlim x→c−f=Lwith
+0<c−x<δ.
+Theorem
+limx→cf=Lif and only iflim x→c+f= lim x→c−f=L.
+Definition
+limx→∞f(x) =Lif for everyϵ>0there existsK >0such that for all
+x>K,|f(x)−L|<ϵ.
+Example
+sgn(x)haslim x→0+ = 1̸=−1 = lim x→0−, solim x→0 sgn(x)does not
+exist.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 8 / 54
+
+===== PAGE 9/54 =====
+Key Concepts: Continuity
+Definition
+Letc∈A.fis continuous atcif for everyϵ>0there existsδ >0such
+that for allx∈Awith|x−c|<δ,|f(x)−f(c)|<ϵ.
+Remarks
+• Ifcis a cluster point ofA:fcontinuous atc⇐⇒
+limx→cf(x) =f(c).
+• Ifcis an isolated point ofA(not a cluster point),fis automatically
+continuous atc.
+Theorem (Sequential criterion)
+fis continuous atcif and only iffor every sequencex n→cinA,
+f(x n)→f(c).
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 9 / 54
+
+===== PAGE 10/54 =====
+Examples: Types of Discontinuity at a Point
+Letc= 0. Compare the one-sided limitslim x→0+fandlim x→0−f:
+(a) Left- and right-hand limits exist but differ
+f(x) = sgn(x):lim x→0+f= 1̸=−1 = lim x→0−f. Solim x→0fdoes not
+exist, andfis discontinuous at0.
+(b) Left- and right-hand limits agree, but̸=f(0)
+f(x) = 1forx̸= 0,f(0) = 0:lim x→0+f= lim x→0−f= 1̸= 0 =f(0).
+The limitlim x→0f= 1exists but does not equalf(0), sofis
+(removably) discontinuous at0.
+(c) Neither one-sided limit exists
+f(x) = sin(1/x)forx̸= 0(any value at0): bothlim x→0+fand
+limx→0−ffail to exist, sincefoscillates between−1and1infinitely often
+asx→0.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 10 / 54
+
+===== PAGE 11/54 =====
+Key Concepts: Constructing Continuous Functions
+Theorem
+Iff,gare continuous atc, thenf±g,bf,fgare continuous atc; and
+f/gis continuous atcifg(c)̸= 0.
+Theorem (Composition)
+Iffis continuous atcandgis continuous atf(c), theng◦fis
+continuous atc.
+Key facts
+• Polynomials,sin,cos,|x|are continuous onR; rational functions
+p(x)/q(x)are continuous whereverq̸= 0.
+• A discontinuousfmay still have|f|continuous everywhere.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 11 / 54
+
+===== PAGE 12/54 =====
+Key Concepts: Boundedness and Extreme Value Theorem
+Theorem
+A continuous function on a closed bounded intervalIis bounded onI.
+Theorem (Maximum–Minimum Theorem)
+A continuous function on a closed bounded intervalIattains an absolute
+maximum and an absolute minimum onI.
+Remarks
+• Both results can fail if the interval is not closed or not bounded (e.g.
+(0,1)or[a,∞)).
+• Idea of proof: unbounded⇒an unbounded sequence⇒
+(Bolzano–Weierstrass) convergent subsequence⇒contradiction via
+continuity.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 12 / 54
+
+===== PAGE 13/54 =====
+Key Concepts: Intermediate Value Theorem
+Theorem (Bolzano’s IVT)
+Letfbe continuous on an intervalI, anda,b∈Iwithf(a)<f(b). For
+anyk∈(f(a),f(b)), there existscbetweena,bwithf(c) =k.
+Consequences
+• (Root-finding) Iff(a)<0<f(b), there exists a rootc∈(a,b)off;
+proved via the bisection method.
+• Every odd-degree polynomial with real coefficients has a real root.
+• (Corollary)fcontinuous on an intervalI=⇒f(I)is also an
+interval.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 13 / 54
+
+===== PAGE 14/54 =====
+Key Concepts: Uniform Continuity
+Definition
+f:A→Ris uniformly continuous if for everyϵ>0there existsδ >0
+such that forallx,y∈Awith|x−y|<δ,|f(x)−f(y)|<ϵ.
+Difference from continuity
+Hereδdepends only onϵ, not on the pointx.
+Theorem (Sequential/non-uniform criterion)
+fis not uniformly continuous onAif and only ifthere existϵ 0>0and
+sequences(x n),(y n)inAwithlim(x n−y n) = 0but|f(x n)−f(y n)|≥ϵ 0
+for alln.
+Example
+f(x) =x 2 onRis not uniformly continuous (takex= 1/δ,
+y= 1/δ+δ/2).
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 14 / 54
+
+===== PAGE 15/54 =====
+Key Concepts: Uniform Continuity Theorems
+Theorem
+IfIis a closed bounded interval andf:I→Ris continuous, thenfis
+uniformly continuous onI.
+Definition (Lipschitz)
+fis Lipschitz if there existsK >0with|f(x)−f(y)|≤K|x−y|for all
+x,y∈A.
+Key facts
+• Lipschitz=⇒uniformly continuous (converse false: √xon[0,2]).
+• Uniformly continuous=⇒maps Cauchy sequences to Cauchy
+sequences.
+• fcontinuous on(a,b)is uniformly continuousif and only if
+limx→a+fandlim x→b−fboth exist.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 15 / 54
+
+===== PAGE 16/54 =====
+Key Concepts: Definition of the Derivative
+Definition
+LetIbe an interval,f:I→R,c∈I.fis differentiable atcwith
+f′(c) =Lif
+L= limx→c
+f(x)−f(c)
+x−c
+exists.
+Theorem
+Iffis differentiable atc, thenfis continuous atc.
+Remark
+The converse is false:f(x) =|x|is continuous but not differentiable at0.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 16 / 54
+
+===== PAGE 17/54 =====
+Key Concepts: Basic Properties and Chain rule
+Supposef,gare differentiable atc. Then
+• (αf)′(c) =αf ′(c),(f+g) ′(c) =f ′(c) +g′(c);
+• (Product rule)(fg) ′(c) =f(c)g ′(c) +f′(c)g(c);
+• (Quotient rule) Ifg(c)̸= 0,
+(f
+g
+)′
+(c) = f′(c)g(c)−f(c)g ′(c)
+g(c)2 .
+Theorem (Chain Rule)
+Supposef(I)⊂J. Iffis differentiable atcandgis differentiable atf(c),
+theng◦fis differentiable atcand
+(g◦f) ′(c) =g ′(f(c))f′(c).
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 17 / 54
+
+===== PAGE 18/54 =====
+Key Concepts: Relative Extrema
+Definition
+fhas a relative maximum (resp. minimum) atc∈Iif there existsδ >0
+withf(x)≤f(c)(resp.≥) for allx∈I∩(c−δ,c+δ).
+Theorem (Interior extremum theorem)
+Iffhas a relative extremum at an interior pointcandfis differentiable at
+c, thenf ′(c) = 0.
+Remarks
+• The converse is false:f(x) =x 3 hasf ′(0) = 0but no extremum at0.
+• Endpoint extrema need not have derivative0there.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 18 / 54
+
+===== PAGE 19/54 =====
+Key Concepts: Rolle’s Theorem and the MVT
+Theorem (Rolle’s Theorem)
+Letfbe continuous on[a,b]and differentiable on(a,b). Iff(a) =f(b),
+then there existsc∈(a,b)withf ′(c) = 0.
+Theorem (Mean Value Theorem)
+Letfbe continuous on[a,b]and differentiable on(a,b). Then there exists
+c∈(a,b)such that
+f(b)−f(a) =f ′(c)(b−a).
+Idea
+Apply Rolle’s Theorem toψ(x) =f(x)−f(a)− f(b)−f(a)
+b−a (x−a).
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 19 / 54
+
+===== PAGE 20/54 =====
+Key Concepts: Applications of the MVT
+Theorem
+Iffis continuous on[a,b], differentiable on(a,b), andf ′(x) = 0for all
+x∈(a,b), thenfis constant on[a,b].
+Corollary
+Iff ′(c) =g ′(c)for allc∈(a,b), thenf=g+Cfor some constantC.
+Typical inequality applications
+•|sinx−siny|≤|x−y|for allx,y∈R.
+• tan(x)/x>1forx∈(0,π/2).
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 20 / 54
+
+===== PAGE 21/54 =====
+Key Concepts: Monotone Functions
+Theorem
+Letfbe continuous on[a,b]and differentiable on(a,b). Then
+• fis increasing on[a,b]if and only iff ′(x)≥0for allx∈(a,b);
+• fis decreasing on[a,b]if and only iff ′(x)≤0for allx∈(a,b).
+Remark
+f′(c)>0does not implyfis increasing on a neighbourhood ofc(needs
+f′ continuous nearc; counterexample usesx+ 2x 2 sin(1/x)).
+Theorem (First Derivative Test)
+Iff ′≥0just left ofcandf ′≤0just right ofc, thenfhas a relative
+maximum atc(similarly for a relative minimum).
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 21 / 54
+
+===== PAGE 22/54 =====
+Key Concepts: Darboux’s Theorem
+Theorem (Darboux’s Theorem)
+Letfbe differentiable on[a,b]. For anykbetweenf ′(a)andf ′(b), there
+existsc∈(a,b)withf ′(c) =k.
+Key point
+This is an intermediate value property for derivatives, even thoughf ′ itself
+need not be continuous.
+Example
+g(x) = 1forx≥0,g(x) =−1forx<0is not the derivative of any
+differentiable function onR(it has a jump, violating Darboux’s theorem).
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 22 / 54
+
+===== PAGE 23/54 =====
+Key Counterexamples to Remember
+Chapter 3
+• sgn(x): one-sided limits exist but
+differ⇒no limit at0.
+• f(x) = 1(x̸= 0),f(0) = 0: limit
+exists but̸=f(0)⇒discontinuous.
+• sin(1/x): neither one-sided limit
+exists at0.
+• f(x) = 1/xon(0,1): continuous,
+bounded fails, no max/min
+(interval not closed).
+• f(x) =x 2 onR: continuous but
+not uniformly continuous.
+• f(x) =√xon[0,2]: uniformly
+continuous but not Lipschitz.
+Chapter 4
+• f(x) =|x|: continuous but not
+differentiable at0.
+• f(x) =x 3:f ′(0) = 0but0is not
+a relative extremum (converse of
+interior extremum thm fails).
+• f(x) =x+ 2x 2 sin(1/x)
+(f(0) = 0):f ′(0)>0butfis not
+increasing on any neighbourhood of
+0(f ′ discontinuous at0).
+• g(x) = 1(x≥0),−1(x<0): not
+the derivative of any function onR
+(violates Darboux).
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 23 / 54
+
+===== PAGE 24/54 =====
+Key Takeaways
+• Chapter 3: Limits viaϵ–δand the sequential criterion (use two
+sequences to disprove); continuity ties the limit to the valuef(c); on
+closed bounded intervals continuous functions are bounded, attain
+max/min, and are uniformly continuous; IVT lets you locate roots and
+showsf(I)is an interval.
+• Chapter 4: Differentiability⇒continuity (not conversely); interior
+extrema forcef ′ = 0; Rolle’s Theorem and the Mean Value Theorem
+are important for monotonicity, inequalities, and constant-function
+arguments; Darboux’s theorem gives an IVT for derivatives.
+• Exam strategy: Identify which theorem is being tested; use the
+sequential criterion with two sequences to disprove a limit/continuity;
+remember the converse of a theorem often fails and know a
+counterexample for each.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 24 / 54
+
+===== PAGE 25/54 =====
+Practice Question 1
+Question
+Prove or disprove: Iff: [a,b]→Rtakes on every value betweenf(a)and
+f(b), thenfis continuous on[a,b].
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 25 / 54
+
+===== PAGE 26/54 =====
+Suggested Solution 1
+Answer: False
+Counterexample: Definef: [0,1]→Rby
+f(x) =
+{
+2x x∈[0, 1
+2 ]
+2x−1x∈( 1
+2,1].
+Heref(0) = 0,f(1) = 1. On[0, 1
+2 ]alone,f(x) = 2xalready takesevery
+value in[0,1]asxranges over[0, 1
+2 ]. Softakes on every value between
+f(0) = 0andf(1) = 1.
+Butfis discontinuous atx= 1
+2:f( 1
+2 ) = 1, while
+limx→ 1
+2
++f(x) = 2( 1
+2 )−1 = 0̸= 1.
+So the hypothesis holds butfis not continuous on[0,1]. The statement
+is false.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 26 / 54
+
+===== PAGE 27/54 =====
+Practice Question 2
+Question
+Letf,g:R→R. Supposef(x+y) =f(x) +f(y)for allx,y∈R, and
+g(x+y) =g(x)g(y)for allx,y∈R. Show that:
+(a) Iffis continuous at some pointx 0, thenfis continuous at every
+point inR.
+(b) Ifgis continuous atx= 0, thengis continuous at every point inR.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 27 / 54
+
+===== PAGE 28/54 =====
+Suggested Solution 2(a)
+Answer
+Step 1 (f(0) = 0):f(0) =f(0 + 0) =f(0) +f(0), sof(0) = 0.
+Step 2 (Key identity): For anyx,c∈R, additivity gives
+f(x) =f((x−c) +c) =f(x−c) +f(c), so
+f(x)−f(c) =f(x−c).
+Step 3 (Continuity at0): Asx→0,x+x 0→x 0. By additivity,
+f(x+x 0) =f(x) +f(x 0), so
+f(x) =f(x+x 0)−f(x 0).
+Sincefis continuous atx 0,f(x+x 0)→f(x 0)asx→0. Hence
+f(x)→f(x 0)−f(x 0) = 0 =f(0), sofis continuous at0.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 28 / 54
+
+===== PAGE 29/54 =====
+Suggested Solution 2(a) (continued)
+Answer
+Step 4 (Continuity everywhere): Fix anyc∈R. Asx→c,x−c→0.
+By Step 2,f(x)−f(c) =f(x−c). By Step 3,f(x−c)→f(0) = 0as
+x−c→0. Hence
+f(x)−f(c)→0,i.e.f(x)→f(c).
+Sofis continuous atc. Sincec∈Rwas arbitrary,fis continuous on all
+ofR.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 29 / 54
+
+===== PAGE 30/54 =====
+Suggested Solution 2(b)
+Answer
+We first show thatg(0)∈{0,1}. Note thatg(0) =g(0 + 0) =g(0) 2, so
+g(0)
+(
+g(0)−1
+)
+= 0, givingg(0) = 0org(0) = 1.
+Ifg(0) = 0, then for anyx∈Rwe haveg(x) =g(x+ 0) =g(x)g(0) = 0, sogis
+the constant zero function and is trivially continuous everywhere.
+Ifg(0) = 1, we first fix ac∈R. By multiplicativity,
+g(x) =g((x−c) +c) =g(x−c)g(c), so
+g(x)−g(c) =g(c)
+[
+g(x−c)−1
+]
+.
+Asx→c,x−c→0, and continuity ofgat0givesg(x−c)→g(0) = 1. Hence
+g(x)−g(c)→g(c)(1−1) = 0,i.e.g(x)→g(c).
+In either case,gis continuous at everyc∈R.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 30 / 54
+
+===== PAGE 31/54 =====
+Practice Question 3
+Question
+Letg: [0,1]→Rbe given by
+g(x) =
+{
+1xis rational
+0xis irrational.
+Determine if there exists a differentiable functionf: [0,1]→Rsuch that
+f′(x) =g(x)for allx∈[0,1]. Explain your answer.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 31 / 54
+
+===== PAGE 32/54 =====
+Suggested Solution 3
+Answer
+No suchfexists.We argue by contradiction using Darboux’s Theorem.
+Suppose such a differentiablefexists, sof ′ =gon[0,1].
+SinceQand the irrationals are both dense in[0,1], we can find
+a,b∈[0,1]withairrational andbrational, so that
+f′(a) =g(a) = 0andf ′(b) =g(b) = 1.
+By Darboux’s Theorem, sincefis differentiable on[0,1], foreveryk
+betweenf ′(a) = 0andf ′(b) = 1, there must exist some pointc(between
+aandb) withf ′(c) =k.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 32 / 54
+
+===== PAGE 33/54 =====
+Suggested Solution 3 (continued)
+Answer
+In particular, takingk= 1
+2∈(0,1), there should existc∈[0,1]such that
+f ′(c) = 1
+2.
+Butf ′(c) =g(c), andgonly ever takes the values0or1so it never equals 1
+2 , for
+anyc∈[0,1].
+This is a contradiction. Hence, no differentiable functionf: [0,1]→Rsatisfies
+f ′ =gon[0,1].
+Remark: This is exactly the same idea as the earlier exampleg(x) = sgn(x)-type
+function failing to be a derivative. Whenever a function takes only finitely many
+values but is not constant, it fails the intermediate value property of Darboux’s
+theorem, so it cannot be a derivative.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 33 / 54
+
+===== PAGE 34/54 =====
+Practice Question 4
+Question
+Letf: [0,1]→Rbe a differentiable function. Suppose
+f(0) =f(1) = 2025. Iff ′(0)<0andf ′(1)<0, show that there exist two
+distinct pointsc 1,c 2 in(0,1)such thatf ′(c1) =f ′(c2) = 0.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 34 / 54
+
+===== PAGE 35/54 =====
+Suggested Solution 4
+Answer
+Step 1 (Usef ′(0)<0): By definition,
+f′(0) = lim
+x→0+
+f(x)−f(0)
+x−0 <0.
+So there existsa∈(0,1)(close to0) with f(a)−f(0)
+a−0 <0. Sincea>0,
+this gives
+f(a)<f(0) = 2025.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 35 / 54
+
+===== PAGE 36/54 =====
+Suggested Solution 4 (continued)
+Answer
+Step 2 (Usef ′(1)<0): Similarly,
+f′(1) = lim
+x→1−
+f(x)−f(1)
+x−1 <0.
+So there existsb∈(0,1)(close to1) with f(b)−f(1)
+b−1 <0. Since
+b−1<0, this forcesf(b)−f(1)>0, i.e.
+f(b)>f(1) = 2025.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 36 / 54
+
+===== PAGE 37/54 =====
+Suggested Solution 4 (continued)
+Answer
+Step 3 (Apply the Maximum–Minimum Theorem):fis continuous on
+the closed bounded interval[0,1](asfis differentiable), sofattains an
+absolute minimum at somec 1∈[0,1]and an absolute maximum at some
+c2∈[0,1].
+Sincef(a)<2025 =f(0) =f(1), the minimum value offis
+≤f(a)<f(0) =f(1). So the minimum is not attained at0or1; hence
+c1∈(0,1)is an interior point.
+Sincef(b)>2025 =f(0) =f(1), the maximum value offis
+≥f(b)>f(0) =f(1). So the maximum is not attained at0or1; hence
+c2∈(0,1)is also an interior point.
+Moreover,f(c 1)≤f(a)<2025<f(b)≤f(c 2), sof(c 1)̸=f(c 2), and in
+particularc 1̸=c 2.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 37 / 54
+
+===== PAGE 38/54 =====
+Suggested Solution 4 (continued)
+Answer
+Step 4 (Apply the Interior Extremum Theorem):c 1,c 2 are interior
+points of[0,1]at whichfhas a relative extremum (absolute min/max⇒
+relative extremum), andfis differentiable atc 1,c 2.
+By the Interior Extremum Theorem, this forces
+f′(c1) = 0andf ′(c2) = 0.
+Sincec 1̸=c 2, we have found two distinct points in(0,1)wheref ′
+vanishes, as required.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 38 / 54
+
+===== PAGE 39/54 =====
+Practice Question 5
+Question
+(a) Letf,g: [a,b]→Rbe differentiable functions withf ′(x)>g ′(x)>0
+for anyx∈(a,b), andf(a) =g(a). Prove or disprove:f(x)>g(x)
+for anyx∈(a,b).
+(b) Letf,g:R→Rbe differentiable functions withf ′(x)>g ′(x)>0
+for anyx∈R. Prove or disprove:f(x)>g(x)for anyx∈R.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 39 / 54
+
+===== PAGE 40/54 =====
+Suggested Solution 5(a)
+Answer: True
+Leth(x) =f(x)−g(x)on[a,b]. Thenhis differentiable (so continuous)
+on[a,b], and
+h(a) =f(a)−g(a) = 0, h ′(x) =f ′(x)−g ′(x)>0forx∈(a,b).
+Fixx∈(a,b). By the Mean Value Theorem applied tohon[a,x], there
+existsc∈(a,x)such that
+h(x)−h(a) =h ′(c)(x−a).
+Sinceh′(c)>0andx−a>0, we geth(x)−h(a)>0, i.e.
+h(x)>h(a) = 0.
+Hencef(x)−g(x) =h(x)>0, i.e.f(x)>g(x), for everyx∈(a,b).
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 40 / 54
+
+===== PAGE 41/54 =====
+Suggested Solution 5(b)
+Answer: False
+Counterexample: Take
+g(x) =x, f(x) =x−e −x, x∈R.
+Theng′(x) = 1, andf ′(x) = 1 +e −x. Sincee −x>0for allx∈R,
+f′(x) = 1 +e −x>1 =g ′(x)>0for everyx∈R.
+So the hypothesisf ′(x)>g ′(x)>0holds for allx∈R.
+But
+f(x)−g(x) =−e −x<0for everyx∈R,
+sof(x)<g(x)forallx∈R.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 41 / 54
+
+===== PAGE 42/54 =====
+Practice Question 6
+Question
+Letf,g: (a,b)→Randc∈(a,b). Prove or disprove each of the
+following:
+(a) Iffis differentiable on(a,b)andgis not differentiable atc, then
+f(x)g(x)is not differentiable atc.
+(b) Iff,gare distinct functions and are not differentiable atc, then
+f(x)g(x)is not differentiable atc.
+(c) Supposeg◦fis well-defined on(a,b). Iffis differentiable atcandg
+is not differentiable atf(c), theng◦fis not differentiable atc.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 42 / 54
+
+===== PAGE 43/54 =====
+Suggested Solution 6
+(a) False
+Takef≡0(differentiable everywhere) andg(x) =|x−c|(not
+differentiable atc). Then(fg)(x) = 0·|x−c|= 0for allx, which is
+differentiable atc.
+(b) False
+Takef(x) =|x−c|andg(x) =−|x−c|. They are distinct and both not
+differentiable atc. But(fg)(x) =−|x−c| 2 =−(x−c) 2, which is
+differentiable atc.
+(c) False
+Takef≡0(sof(c) = 0for allc), and letg(y) =|y|(not differentiable at
+0 =f(c)). Then(g◦f)(x) =g(0) = 0for allx, which is differentiable at
+c.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 43 / 54
+
+===== PAGE 44/54 =====
+Practice Question 7
+Question
+Assume thatf:R→Ris differentiable at0. Prove or disprove that there
+exists a neighbourhood(−δ,δ)on whichfis differentiable.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 44 / 54
+
+===== PAGE 45/54 =====
+Suggested Solution 7
+Answer: False
+Counterexample: Define
+f(x) =
+{
+x2 x∈Q
+0x /∈Q.
+Differentiable at0: Since|f(x)−f(0)|=|f(x)|≤x 2 for allx, we have
+⏐⏐⏐⏐
+f(x)−0
+x−0
+⏐⏐⏐⏐≤|x|→0asx→0
+by Squeeze theorem, sof ′(0) = 0exists.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 45 / 54
+
+===== PAGE 46/54 =====
+Suggested Solution 7 (continued)
+Answer: False
+Not differentiable at anyc̸= 0: Using density ofQand the irrationals,
+one finds sequences givingf(x n)→c 2̸= 0along rationals andf(y n)→0
+along irrationals asx n,y n→c; sofis discontinuous at everyc̸= 0, hence
+not differentiable there.
+So no neighbourhood of0consists entirely of points wherefis
+differentiable.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 46 / 54
+
+===== PAGE 47/54 =====
+Practice Question 8
+Question
+Assumef,g:R→Rare differentiable. Furthermore assume that
+f′(x)g(x)̸=f(x)g ′(x)for allx∈R. Prove that between any two roots of
+fthere is a root ofg.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 47 / 54
+
+===== PAGE 48/54 =====
+Suggested Solution 8
+Answer
+Leta<bbe two roots off, i.e.f(a) =f(b) = 0.
+We first show thatf,gshare no common root. Iff(x 0) =g(x 0) = 0for
+somex 0, thenf ′(x0)g(x0)−f(x 0)g′(x0) = 0−0 = 0, contradicting the
+hypothesis. So in particularg(a)̸= 0andg(b)̸= 0.
+Assume for contradiction thatghas no root in(a,b). Theng(x)̸= 0for
+allx∈[a,b].
+Leth:=f/g. Sincegis non-zero on[a,b],his well-defined and
+differentiable on[a,b], withh(a) = f(a)
+g(a) = 0 = f(b)
+g(b) =h(b).
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 48 / 54
+
+===== PAGE 49/54 =====
+Suggested Solution 8 (continued)
+Answer
+By Rolle’s Theorem, there existsc∈(a,b)such thath ′(c) = 0. But
+h′(x) = f′(x)g(x)−f(x)g ′(x)
+g(x)2 ,
+soh′(c) = 0gives
+f′(c)g(c)−f(c)g ′(c) = 0,i.e.f ′(c)g(c) =f(c)g ′(c).
+This contradicts the hypothesis thatf ′(x)g(x)̸=f(x)g ′(x)for allx∈R.
+Thereforegmust have a root in(a,b).
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 49 / 54
+
+===== PAGE 50/54 =====
+Practice Question 9
+Question
+Recall:f: (a,b)→Ris Lipschitz continuous on(a,b)if there exists
+M >0such that|f(x)−f(y)|≤M|x−y|for anyx,y∈(a,b).
+(a) Prove that iffis Lipschitz continuous and differentiable on(a,b),
+thenf ′ is bounded on(a,b).
+(b) Prove that iffis differentiable on(a,b)andf ′ is bounded on(a,b),
+thenfis Lipschitz continuous on(a,b).
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 50 / 54
+
+===== PAGE 51/54 =====
+Suggested Solution 9
+(a) Lipschitz + differentiable⇒f ′ bounded
+Forc∈(a,b)andx̸=c,
+⏐⏐⏐⏐
+f(x)−f(c)
+x−c
+⏐⏐⏐⏐≤M. Takingx→c,
+|f′(c)|= limx→c
+⏐⏐⏐⏐
+f(x)−f(c)
+x−c
+⏐⏐⏐⏐≤M.
+Sof ′ is bounded byMon(a,b).
+(b)f ′ bounded⇒Lipschitz
+Let|f ′|≤Mon(a,b). Forx̸=yin(a,b), the MVT givescbetweenx,y
+withf(x)−f(y) =f ′(c)(x−y). So
+|f(x)−f(y)|=|f ′(c)||x−y|≤M|x−y|.
+Hencefis Lipschitz on(a,b)with constantM.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 51 / 54
+
+===== PAGE 52/54 =====
+An Interesting Question to Think About
+Question
+Find a differentiable functionf:R→Rsuch thatf ′ is not continuous on
+R. Justify your answer.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 52 / 54
+
+===== PAGE 53/54 =====
+Suggested Solution
+Answer
+Let
+f(x) =
+{
+x2 sin(1/x)x̸= 0
+0x= 0.
+Differentiable atc̸= 0:fis a product/composition of differentiable functions,
+so by the product and chain rules,
+f ′(c) = 2csin(1/c)−cos(1/c).
+Differentiable at0: Using the definition,
+f ′(0) = lim
+x→0
+x2 sin(1/x)−0
+x−0 = lim
+x→0
+xsin(1/x) = 0,
+where the last limit is0by the Squeeze Theorem, since−|x|≤xsin(1/x)≤|x|.
+Sofis differentiable on all ofR, withf ′(0) = 0.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 53 / 54
+
+===== PAGE 54/54 =====
+Suggested Solution (continued)
+Answer
+f ′ is not continuous at0: We must check whetherlim x→0f ′(x) =f ′(0) = 0.
+Take the sequencex n = 1
+2nπ→0. Then
+f ′(xn) = 2x n sin(1/xn)−cos(1/x n)
+= 2x n sin(2nπ)−cos(2nπ) = 0−1 =−1.
+Sof ′(xn)→−1̸= 0 =f ′(0). By the sequential criterion,lim x→0f ′(x)̸=f ′(0),
+sof ′ is discontinuous at0.
+Xue Yingcong (HKU) MATH2241 Review Session 2 Nov 16, 2026 54 / 54

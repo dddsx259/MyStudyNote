@@ -1,0 +1,48 @@
+﻿CCST5037 GROUP PROJECT PLAN
+
+TENTATIVE TITLE
+Beyond Elegance: Mathematical Beauty and Understanding
+
+中文: 暂定标题: 优雅之外: 数学美与理解.
+
+TOPIC AND MOTIVATION
+Polished proofs can make mathematical discovery look effortless. This prompted us to ask whether elegant presentation reliably indicates deeper understanding.
+
+中文: 打磨过的证明会让数学发现显得毫不费力. 这促使我们追问: 优雅的呈现是否可靠地标示着更深的理解.
+
+GROUP MEMBERS AND TUTORIAL
+Ryan Zhao (UID 3036297398); Dai Yuxuan, Tim (UID 3036292116).
+Toby Lai, Group 01, Wednesday 10:00–10:50 a.m.
+
+中文: 组员: Ryan Zhao (UID 3036297398); Dai Yuxuan, Tim (UID 3036292116). Tutorial: Toby Lai, Group 01, 周三 10:00–10:50.
+
+MAIN WORK AND REFERENCES
+Main work: Rota, G.-C. (1997). “The Phenomenology of Mathematical Beauty.” Synthese, 111, 171–182.
+Comparative work: Hardy, G. H. (1940). A Mathematician’s Apology. Cambridge University Press, §§10–18.
+Supporting sources:
+Tymoczko, T. (1979). “The Four-Color Problem and Its Philosophical Significance.” The Journal of Philosophy, 76(2), 57–83.
+OpenAI. (2026). Planar Point Sets with Many Unit Distances.
+Alon, N., et al. (2026). Remarks on the Disproof of the Unit Distance Conjecture.
+
+中文: 主文献: Rota (1997)《数学美的现象学》. 对照文献: Hardy (1940)《一个数学家的辩白》§§10–18. 支撑文献: Tymoczko (1979) 四色问题; OpenAI (2026) 单位距离点集; Alon 等 (2026) 对单位距离猜想反证的评论.
+
+PROPOSED CENTRAL THEME AND ESSAY CONTENT
+Our question is: Is elegance a reliable guide to mathematical understanding? We argue that elegance can support understanding when it reveals significant connections, but brevity or surprise alone cannot establish a proof’s explanatory value. We distinguish a result’s contribution, its presentation, and the understanding it provides.
+
+中文: 我们的问题是: 优雅是否可靠地指引数学理解? 我们主张: 当优雅揭示出重要联系时, 它可以支持理解; 但仅有简短或惊奇, 并不足以确立证明的解释价值. 我们区分成果的贡献, 呈现方式, 以及它带来的理解.
+
+Rota distinguishes elegance from mathematical beauty and connects beauty with enlightenment. Hardy offers a complementary and potentially competing perspective: he emphasises beauty while discussing significance, economy and unexpectedness. His standards concern substance as well as style. We will examine Rota’s explicit criticism of Hardy’s account of surprise, asking where their views differ and where they converge.
+
+中文: Rota 区分优雅与数学美, 并把美与启发联系起来. Hardy 提供互补且可能对立的视角: 他强调美, 同时讨论重要性, 经济性与出人意料. 他的标准既关实质, 也关风格. 我们将检视 Rota 对 Hardy「惊奇」说法的明确批评, 追问两人何处分歧, 何处汇合.
+
+Our interpretation is that both writers value meaningful mathematical structure, while differing over how aesthetic experience identifies it. Their disagreement therefore helps us examine the limits of judging mathematics by immediate impressions.
+
+中文: 我们的解读是: 两位作者都重视有意义的数学结构, 但对审美经验如何识别这种结构意见不同. 因此, 他们的分歧有助于我们审视凭即时印象评判数学的限度.
+
+Two brief cases will test this comparison. The four-colour theorem raises questions about accepting a proof and understanding it; its verification controversy is not itself evidence about beauty. The AI-generated unit-distance result and accompanying mathematical commentary allow us to examine whether subsequent simplification improves presentation, reveals connections, or both. Technical detail will remain light.
+
+中文: 两个简短案例将检验这一对照. 四色定理引出「接受证明」与「理解证明」的问题; 其核验争议本身不是关于美的证据. AI 生成的单位距离结果及随之而来的数学评论, 让我们检视后续简化是改进了呈现, 揭示了联系, 还是两者兼有. 技术细节将保持轻量.
+
+The project addresses CLO 1 through the relationship between mathematical beauty and understanding, and CLO 2 through mathematicians’ practices of evaluating, explaining and refining mathematical work.
+
+中文: 本项目通过数学美与理解的关系对应 CLO 1; 通过数学家评价, 解释与改写数学工作的实践对应 CLO 2.

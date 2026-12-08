@@ -1,0 +1,97 @@
+algebraic multiplicity	代数重数：一个特征值在特征多项式中出现的次数，用来描述特征值在方阵中的重要性和出现的频率。
+algorithm	运算法则
+ambiguity	模棱两可
+antiderivative	不定积分
+cardinality	集合元素个数
+chain rule	链式法则
+characteristic equation	特征方程
+characteristic polynomial	特征多项式
+cofactor	代数余子式
+complement	补集
+component	组成部分
+compute	计算，估算
+coordinate	坐标
+Cramer's Rule	卡默尔法则
+curve	曲线
+definite integral	定积分
+derivative	导数
+determinant	行列式
+diagonalization	对角化
+diagonalized	对角化：在数学中，将一个矩阵转换为对角矩阵的过程，通常用于简化矩阵的计算。
+difference equation	差分方程
+differentiating	微分
+distinct	互不相同的
+eigenpair	特征对
+eigenspace	特征空间，本征空间
+eigenvalue	特征值
+eigenvector	特征向量，本征向量
+elementary matrix	初等矩阵，是从单位矩阵通过执行一次初等行变换或初等列变换得到的矩阵
+elementary row  operation	初等行运算
+enclose	包含
+Gaussian elimination	高斯消元法
+geometric multiplicity	几何重数
+integer	整数
+intersection	交集
+interval	区间
+inverse	逆，倒数
+invertible	可逆的
+multiplication	乘法
+multiplication	乘法
+noninvertible	不可逆的
+nonsingular matrix	非奇异矩阵
+operation	操作
+oval	椭圆的
+probability	概率
+product	乘积
+product rule	乘积法则
+property 	性质
+quotient	商
+quotient rule	商法则
+scalar	标量
+series	级数
+singular matrix	奇异矩阵
+slope	斜率
+submatrix	子矩阵
+subset	子集
+symmetric	对称的
+tangent	相切的，切线
+tangent line	切线
+Taylor's series	泰勒级数（泰勒展开）
+transpose	转换，翻转
+triangular matrix	三角矩阵
+uncountable	不可数的
+union	并集
+universal set	全集
+Venn diagram	韦恩图
+well-defined	定义明确的
+well-definedness	明确性
+imaginary	虚数的
+dummy	假设的
+conjugate	共轭
+arithmetic	算数的
+polynomial operation	多项式操作
+correspondence	对应
+vice versa	反之亦然
+versa	反之亦然
+complex plane	复平面
+argand diagram	阿甘图，一种用于表示复数的平面图，其中横轴表示实部，纵轴表示虚部
+modulus	模长
+polar form	极坐标
+hyperbolic functions	双曲函数
+primitive root of unity	本原单位根
+coefficient	系数
+elementary row operation	初等行变换：矩阵论中的一种操作，包括交换矩阵的两行、用一个非零常数乘以一行、将一行加上另一行的若干倍。
+augmented matrix	增广矩阵：一个矩阵，其元素是一组同时线性方程的系数，方程的常数项输入到一个额外的列中。
+pivot	主元
+echelon form	梯形式：线性代数中的一种形式，包括行梯形式和列梯形式。
+free variable	自由变量：在数学和计算机科学中，表示一个尚未赋值的变量，通常用于表示函数或表达式中的未知数
+weight	权重
+iff	当且应当，if and only if
+span	生成空间或张成空间，是指由一组向量通过线性组合所能表示的所有向量的集合
+solution set	解集：满足方程的一组值的集合，也可以称为“truth set”。
+trivial solution	平凡解
+rank	矩阵的秩：矩阵中可以通过任意选择相同数量的行和列来形成的最高阶非零行列式的阶数。
+full rank	满秩：在线性代数中，满秩是指矩阵的列秩和行秩相等，即矩阵的列向量生成的最大线性无关组的向量个数等于矩阵的线性无关的横行的个数。
+inner product	内积
+orthogonal	正交的
+Quadratic forms	二次型

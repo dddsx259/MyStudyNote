@@ -1,0 +1,220 @@
+Beyond Elegance
+What an Elegant Proof Helps Us Understand
+
+CCST5037 Mathematics A Cultural Heritage
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+说明：
+  · Sections 1、2、5：保留 zqy 原文，每段下方附中文翻译（【中文】）和逐处修改意见（【修改意见】）。
+  · Sections 3、4：完整成品正文；每段下方附中文翻译（【中文】），无修改意见。
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+════════════════════════════════════════════════════
+1. What the square shows
+════════════════════════════════════════════════════
+fig: 十六块瓷砖
+
+Sixteen tiles can show why the first four odd numbers add up to a square. Place one tile in a corner, then wrap three around it to make a two-by-two square. A border of five makes the next square, and a border of seven completes the fourth. How many tiles will the next border need? Four fit along each of the two exposed sides, and one fills the corner where they meet. The answer is nine. More generally, whenever the side grows by one, each arm of the new border gains a tile. The borders therefore run through the odd numbers in order. A reader can now explain why the pattern continues beyond the sixteen tiles on the page.
+
+【中文】十六块瓷砖可以直观地说明为什么前四个奇数之和等于一个完全平方数。在角落放一块，然后用三块围住它，构成一个二乘二的正方形。再用五块构成下一层边框，七块完成第四层。下一层边框需要多少块？沿两条外露边各铺四块，再加一块填补它们相交的角落，答案是九。更一般地说，每当边长增加一，新边框的每条臂就多一块瓷砖。因此边框依次历经所有奇数。读者现在可以解释为什么这个规律在这十六块瓷砖之外仍然成立。
+
+【修改意见】段落结构清晰，从具体操作到一般规律的推进十分有效。建议："More generally, whenever the side grows by one…"是整段的逻辑枢纽，可在它之前加一句引导性短语（如"The pattern is not accidental:"），以显式标记从"举例"到"原理"的转变，让读者不会错过这个核心步骤。
+
+────────────────────────────────────────────────────
+
+Colour those same tiles like a chessboard and the square looks just as orderly. Its alternating colours draw attention to which tiles are neighbours. The L-shaped borders draw attention to when each tile was added. Either arrangement might please the eye. For a reader trying to explain a sum of odd numbers, the borders have a particular merit. They preserve the history of a calculation in a picture of its result.
+
+【中文】给同样的瓷砖染上棋盘色，正方形看起来同样整齐。交替的颜色让人注意到哪些瓷砖彼此相邻。L 形边框则让人注意到每块瓷砖是何时添加进来的。两种排列方式都可能赏心悦目。但对于试图解释奇数之和的读者而言，边框有一种特别的优点：它把一次计算的历史保存在了结果的图像之中。
+
+【修改意见】对比有效，但"Either arrangement might please the eye"停留在审美层面，恰好是本文要超越的地方。建议将这句改为"Either arrangement is aesthetically satisfying, but they serve different cognitive purposes."——直接在此引出"呈现 vs. 理解"的核心区分，使第三段的论点水到渠成，而不只是突然出现。
+
+────────────────────────────────────────────────────
+
+We argue that elegant presentation can aid understanding, but it is not a sufficient basis for judging mathematical value. By elegant presentation we mean an economical, well-organised account of an argument. Its effect on understanding can be quite concrete. A reader can predict the next case, explain a step, or recognise a connection that was previously obscure. The mathematical value at issue here lies in what a result establishes and what its proof allows us to do elsewhere. These distinctions matter whenever a teacher selects a proof to teach or a researcher judges a first solution to a difficult problem. G. H. Hardy and Gian-Carlo Rota give different accounts of what such readers have reason to admire.
+
+【中文】我们的论点是：优雅的呈现有助于理解，但它不是评判数学价值的充分依据。所谓"优雅的呈现"，我们指的是对一个论证的简洁、组织良好的陈述。它对理解的促进可以相当具体：读者可以预测下一个情形，解释某个步骤，或者识别出之前不明显的联系。这里所讨论的"数学价值"在于一个结果确立了什么，以及其证明允许我们在其他地方做什么。每当教师选择一个证明来讲授，或研究者评判一个难题的初步解决方案时，这些区分便至关重要。G. H. 哈代和吉安-卡洛·罗塔对这样的读者有理由欣赏什么，给出了不同的诠释。
+
+【修改意见】论点清晰，措辞精准。一处扩展建议："what a result establishes and what its proof allows us to do elsewhere"目前只涵盖两个维度（结论 + 应用）。可补入第三个维度："what structural connections it makes visible"——即证明揭示了哪些结构性联系。这三个维度（确立、联系、应用）对应后文 Euler、Ramanujan 和 AI 案例各自的贡献，提前埋下伏笔，使结构更紧凑。
+
+
+════════════════════════════════════════════════════
+2. What Hardy praises and what Rota asks us to explain
+════════════════════════════════════════════════════
+
+In A Mathematician's Apology, Hardy writes that "Beauty is the first test" (1940, §10). His account of Euclid's primes gives some substance to that demanding judgement. Suppose someone claims to have listed every prime. Multiply all the primes on the list and add one. Each listed prime divides the product exactly, so dividing the new number by any of them leaves one over. Yet every integer greater than one has a prime divisor. At least one prime must therefore have escaped the list. The new number might itself be composite. What Euclid's construction guarantees is a missing prime divisor, and it does so for any finite list one might propose (Hardy, 1940, §12).
+
+【中文】在《一位数学家的辩白》中，哈代写道"美是首要的检验"（1940 年，第 10 节）。他对欧几里得素数证明的阐释，给这个苛刻的判断赋予了一些实质内容。假设有人声称已经列出了所有素数。将列表上所有素数相乘，再加一。列表上每个素数都能整除那个乘积，因此用它除以这个新数，余数为一。然而，每个大于一的整数都有一个素因子。因此，至少有一个素数没有出现在列表中。这个新数本身可能是合数。欧几里得构造所保证的，是一个被遗漏的素因子——而且对于任何人可能提出的有限列表，这一点都成立（哈代，1940 年，第 12 节）。
+
+【修改意见】事实精确，特别是"The new number might itself be composite"这一澄清避免了教材中的常见错误（即误称 N 必定是素数），值得保留。建议在段末加一句显式命名其优雅之处："The construction achieves its result with a single added integer, using nothing beyond the definition of a prime divisor."这样第二段讨论"economy"时有更具体的锚点。
+
+────────────────────────────────────────────────────
+
+Hardy finds "unexpectedness," "inevitability" and "economy" in such arguments (1940, §18). At first there seems little reason to add one. A moment later, once we have considered the remainder, it is difficult to imagine a more economical move. The same one takes care of every prime on the list, however long the list becomes. This suggests a distinction within our own use of the word elegance. Hardy is praising the economy of the mathematical reasoning. An editor could make its presentation shorter still by cutting the sentence about remainders. For a beginner that cut might obscure the very feature Hardy admires. Sometimes it takes an extra sentence to let the reader see how little mathematical machinery a proof requires.
+
+【中文】哈代在这类论证中找到了"出人意料性""必然性"和"简洁性"（1940 年，第 18 节）。起初，加一似乎没什么道理。片刻之后，一旦我们考虑了余数，便很难想象还有更简洁的做法。同一个"加一"照顾了列表上的每一个素数，无论列表有多长。这暗示了我们对"优雅"这个词在自身使用中的一种区分：哈代赞美的是数学推理的简洁性。编辑可以通过删去关于余数的那句话，使呈现更加简短。但对于初学者而言，这种删减可能会遮蔽哈代所欣赏的那个特质。有时，需要一个额外的句子，才能让读者看清一个证明所需要的数学机制有多少。
+
+【修改意见】这是全文最有原创性的概念动作——区分"推理的简洁性"与"呈现的简洁性"。建议在段末用一句话显式标记这个区分，以便后文可以复用："The first is a property of the mathematics itself; the second is a property of how it is communicated."后续 Section 3 和 4 对比不同证法时，可直接回指这组术语。
+
+────────────────────────────────────────────────────
+
+Rota takes up the corresponding problem from the lecturer's side of the blackboard. He singles out Hermann Weyl's proof of the equidistribution theorem as a beautiful proof that can be delivered with quite different degrees of elegance (1997, pp. 177–178). Imagine hearing it twice, once from a lecturer who introduces every symbol at the outset and once from a lecturer who introduces each symbol just as it becomes useful. A listener might follow the second lecture more readily. What has changed is the listener's access to Weyl's reasoning. Both lecturers have proved the same result by the same route. Rota's example gives us a way of holding the mathematical contribution steady while varying the quality of its exposition.
+
+【中文】罗塔从讲台的角度处理了相对应的问题。他特别提到赫尔曼·韦尔的等分布定理证明，认为这是一个美丽的证明，但可以以截然不同的优雅程度来呈现（1997 年，第 177–178 页）。设想听到两次这个证明：一次由一位在开头就引入每个符号的讲师讲授，另一次由一位在每个符号变得有用时才引入的讲师讲授。听第二次课的听众可能更容易跟上。改变的是听众进入韦尔推理的通道。两位讲师都证明了同一个结论，走的是同一条路。罗塔的例子给了我们一种方法：在保持数学贡献不变的同时，改变其表述质量。
+
+【修改意见】最后一句是全文核心方法论，务必保留原文。建议在它之前加一句，使罗塔与哈代的分工更清晰："What Rota is testing is whether a change in exposition produces a change in what the listener understands—a question that Hardy's focus on the mathematics itself does not directly address."这使两人的框架分工在此处就已经清楚，不必等到后文才显现。
+
+────────────────────────────────────────────────────
+
+Rota imagines a mathematician who has checked an argument and still asks, "What is this good for?" (1997, p. 181). The question can be answered within mathematics itself. A reader might want to know which earlier result the theorem explains, or why two problems that look quite different admit the same solution. Rota calls this gain in understanding enlightenment. He also observes how readily an experienced mathematician remembers a moment of insight while forgetting the work that made it possible (1997, pp. 179–180). This matters in a classroom. What looks immediately compelling to the lecturer may become compelling to a student only after a second example supplies the missing connection.
+
+【中文】罗塔想象一位数学家核验完一个论证后，仍然追问："这有什么用？"（1997 年，第 181 页）。这个问题可以在数学内部得到回答。读者可能想知道这个定理解释了哪个更早的结论，或者为什么两个看起来截然不同的问题有着相同的解法。罗塔把这种理解上的收获称为"启迪"。他还观察到，一位有经验的数学家多么容易记住一个顿悟的时刻，却忘了使之成为可能的那些工作（1997 年，第 179–180 页）。这在课堂上很重要：对讲师来说立竿见影的说服力，对学生来说可能要在第二个例子提供了缺失的联系之后，才能变得有说服力。
+
+【修改意见】"enlightenment"在此引入但定义稍显简略，后文会大量依赖它。建议加一个括号式补充说明："enlightenment—by which Rota means recognising why a result is true and what it connects to, not merely confirming that it is true."这能防止读者把"启迪"与哈代的"必然性（inevitability）"混淆。
+
+────────────────────────────────────────────────────
+
+The authors also disagree. Rota expressly challenges Hardy's emphasis on surprise, observing that a result can surprise a mathematician who finds little beauty in it (1997, p. 172). Yet Hardy himself grants surprise and ingenuity to chess problems. What distinguishes Euclid's proof, on his account, is partly how much else depends on the primes, the building blocks of arithmetic (1940, §§14, 18). We take the disagreement to turn on the weight a reader may give an aesthetic response. The surprise of adding one directs attention to an idea worth examining. To say what makes that idea valuable, the reader must still explain what it achieves. This leaves room for a less immediately appealing proof to reward attention in a different way.
+
+【中文】两位作者也存在分歧。罗塔明确挑战哈代对"惊喜感"的强调，指出一个结论可以令数学家感到惊讶，但他却从中找不到美（1997 年，第 172 页）。然而哈代本人也承认棋题有惊喜感和独创性。在他看来，区分欧几里得证明的，部分在于有多少其他东西依赖于素数——算术的基本构件（1940 年，第 14、18 节）。我们认为，这一分歧归结于读者可以给美学反应赋予多少权重。加一的惊喜感，把注意力引向了一个值得审视的思想。要说明这个思想的价值，读者仍然必须解释它实现了什么。这就为一个初看不那么吸引人的证明留下了以另一种方式得到回报的空间。
+
+【修改意见】最后一句是本节最重要的转折，但表述较抽象，读者容易一扫而过。建议改为更具体的版本："A proof that does not immediately please may still deepen understanding once a reader has followed its argument far enough to see which connections it opens."这既回应 Rota 的"enlightenment"，也直接预示 Section 3 中欧拉和拉马努金案例将要展示的内容。
+
+
+════════════════════════════════════════════════════
+3. What a second method can teach us        ← 完整成品
+════════════════════════════════════════════════════
+
+The two pairs of cases considered here each set a geometrically transparent method against one that looks, at first sight, opaque. The comparison is not between a good proof and a bad one. It is between two kinds of achievement: one that makes an idea immediately accessible, and one that connects that idea to a larger mathematical world.
+
+【中文】这里考察的两对案例, 各自把一种几何上透明的方法, 与一种初看显得晦涩的方法对照起来. 比较的不是好证明与坏证明, 而是两类成就: 一类让思想立刻可及, 另一类则把该思想连接到更大的数学世界.
+
+────────────────────────────────────────────────────
+
+Consider the problem of estimating π. Independently, Archimedes in Greece and Zu Chongzhi in fifth-century China each noticed that inscribing a regular polygon inside a circle, and circumscribing another outside it, traps the circumference between two measurable perimeters. As the number of sides increases, the two perimeters converge on each other. With 96 sides, Archimedes established that π lies between 3 + 10/71 and 3 + 1/7 (Archimedes, 1897, Proposition 3). Working independently, Zu Chongzhi extended the method to a polygon with 24,576 sides and obtained a value accurate to seven decimal places. A student meeting this approach for the first time can explain why the outer polygon is needed, why more sides give a tighter bound, and why the method must eventually reach any desired accuracy. The geometric picture makes the reasoning transparent and the error bound visible. That two mathematicians from opposite ends of the ancient world arrived at the same geometric insight suggests that the elegance here is not culturally contingent—it follows directly from the definition of a circle.
+
+【中文】以估计 π 为例. 古希腊的阿基米德与五世纪中国的祖冲之各自独立地注意到: 在圆内接一个正多边形, 再在圆外切另一个, 就能把圆周夹在两条可测周长之间. 边数增加时, 内外周长彼此逼近. 阿基米德用 96 边证明了 π 介于 3 + 10/71 与 3 + 1/7 之间 (阿基米德, 1897, 命题 3). 祖冲之独立地把方法推到 24,576 边, 得到精确到七位小数的值. 初遇此法的学生可以说清: 为何需要外接多边形, 为何边数越多界越紧, 以及为何该方法终能达到任意精度. 几何图像使推理透明, 误差界也一目了然. 古代世界两端的两位数学家抵达同一几何洞见, 说明此处的优雅并不依赖文化偶然——它直接来自圆的定义.
+
+────────────────────────────────────────────────────
+
+Ramanujan's 1914 series for 1/π presents a striking contrast. Its first term alone gives π correct to six decimal places; each additional term adds roughly eight more (1914, eq. 44). A reader who attempts the calculation confirms the accuracy immediately. The same reader will find it harder to explain why the formula contains the number 1103, or why the base 396 appears in the denominator. These are not arbitrary choices. The constants arise from modular equations—relations between special values of elliptic integrals that connect π to algebraic number theory in a deep and non-obvious way. A reader still working towards an understanding of modular forms cannot yet see this connection; in Rota's terms, the series does not enlighten on first encounter. It is, however, extraordinarily efficient at producing digits, and that efficiency is itself a mathematical fact—one that only becomes fully intelligible once the underlying structure is in view.
+
+【中文】拉马努金 1914 年关于 1/π 的级数形成鲜明对照. 仅第一项就能给出正确到六位小数的 π; 每多一项大约再多出八位 (1914, 式 44). 动手算一下的读者立刻能确认精度. 同一位读者却更难解释: 公式里为何出现 1103, 分母里为何是底数 396. 这些并非任意选取. 常数来自模方程——椭圆积分特殊值之间的关系, 以深刻且不显然的方式把 π 与代数数论联系起来. 尚在摸索模形式的读者一时看不见这条联系; 用罗塔的话说, 该级数在初次相遇时并不启迪. 然而它生成数字的效率极高, 而这效率本身就是一个数学事实——只有当底层结构进入视野时, 它才变得完全可理解.
+
+────────────────────────────────────────────────────
+
+The two proofs that there are infinitely many primes offer a parallel contrast. Euclid's argument supposes someone has listed every prime. Multiply those primes together and add one. The resulting number, when divided by any prime on the list, leaves a remainder of one; it therefore has a prime factor not on the list, and the list is incomplete. Hardy singles out this proof in A Mathematician's Apology for its economy (1940, §§12, 18): one operation defeats any finite list, using nothing beyond the definition of divisibility. A student can point to the precise step that produces the contradiction and explain why that step works against every list, however long.
+
+【中文】「素数无穷」的两种证明提供了平行对照. 欧几里得的论证假定有人已列出全部素数. 把它们相乘再加一. 所得之数被列表上任一素数除时余一; 因此它必有不在列表上的素因子, 列表并不完备. 哈代在《一位数学家的辩白》中特别称赞此证的简洁 (1940, §§12, 18): 一次操作击败任意有限列表, 所用不过整除的定义. 学生能指出产生矛盾的精确步骤, 并说明该步骤为何对无论多长的列表都有效.
+
+────────────────────────────────────────────────────
+
+Euler approached the same theorem by a route that initially seems extravagant. Rather than constructing a new integer, he connected the primes to the sum 1 + 1/2 + 1/3 + 1/4 + … by factoring each term according to its prime decomposition. Because every positive integer has a unique prime factorisation, the product of the geometric series for each prime, taken together, accounts for every reciprocal exactly once (Euler, 1744). That product, if the primes were finite in number, would itself be finite. But the partial sums of 1 + 1/2 + 1/3 + … grow without bound—a fact Euler also established. The contradiction is the same as Euclid's, but the route opens something Euclid's does not: a bridge between the discrete world of prime divisors and the continuous world of infinite series. This bridge became the foundation of analytic number theory and, eventually, of the prime number theorem.
+
+【中文】欧拉用一条初看铺张的路径处理同一定理. 他并不构造新整数, 而是按素分解把各项拆开, 把素数与和式 1 + 1/2 + 1/3 + 1/4 + … 联系起来. 因每个正整数有唯一素分解, 各素数对应几何级数之积合在一起, 恰好覆盖每一个倒数一次 (欧拉, 1744). 若素数有限, 该积本身也应有限. 但 1 + 1/2 + 1/3 + … 的部分和无界增长——欧拉也证明了这一点. 矛盾与欧几里得相同, 但路径打开了欧几里得所没有的东西: 素数因子的离散世界与无穷级数的连续世界之间的桥梁. 这座桥后来成为解析数论的基础, 并最终通向素数定理.
+
+────────────────────────────────────────────────────
+
+In both pairs, the more transparent method makes an idea accessible; the less transparent method makes visible a connection that the accessible method leaves hidden. Neither is simply more valuable. A teacher choosing between Euclid and Euler is choosing which question the student will be equipped to ask next. The polygon makes an error bound for π intelligible; Ramanujan's series earns its place through convergence speed that only modular theory can fully explain. These examples suggest that the right question is not which method is more elegant, but what each method enables a reader to do—and that the answer often depends on how far along the reader already is.
+
+【中文】在这两对案例中, 更透明的方法使思想可及; 较不透明的方法则显出可及方法所遮蔽的联系. 两者都不是单纯「更有价值」. 教师在欧几里得与欧拉之间选择, 是在选择学生接下来有能力追问什么问题. 多边形让 π 的误差界变得可理解; 拉马努金级数则凭只有模理论才能充分解释的收敛速度赢得一席之地. 这些例子表明: 正确的问题不是哪种方法更优雅, 而是每种方法让读者能做什么——而答案往往取决于读者已经走了多远.
+
+
+════════════════════════════════════════════════════
+4. Why humans crave elegance—and what that reveals
+   about mathematical depth                 ← 完整成品
+════════════════════════════════════════════════════
+
+If an apparently inelegant argument can contain deep structure, why do mathematicians still reach, almost instinctively, for the economical and the elegant? Hardy's answer appeals to beauty; Rota's appeals to clarity of exposition. Both leave open a more basic question: what makes complex mathematical propositions hard for humans to handle in the first place? A framework from mathematical logic helps answer it.
+
+【中文】若表面不优雅的论证也能蕴含深层结构, 数学家为何仍几乎本能地伸向简洁与优雅? 哈代诉诸美; 罗塔诉诸表述的清晰. 两者都留下一个更基本的问题: 复杂的数学命题究竟为何一开始就难为人处理? 数理逻辑中的一个框架有助于回答.
+
+────────────────────────────────────────────────────
+
+In 1943, Stephen Cole Kleene introduced the arithmetical hierarchy as a way of measuring the logical complexity of a proposition. The measure counts how many times the quantifiers "for all" and "there exists" alternate in the statement (Kleene, 1943). A proposition of the first layer uses a single quantifier—"for all even numbers, their square is even"—and a reader can verify it without difficulty. A second-layer proposition introduces one alternation: "for any number N, there exists a prime greater than N." This is still manageable. A third-layer proposition introduces a second alternation, and here the cognitive load rises sharply.
+
+【中文】1943 年, 斯蒂芬·科尔·克林引入算术分层, 用以度量命题的逻辑复杂度. 该度量统计陈述中「任意」与「存在」量词交替的次数 (克林, 1943). 第一层命题只用一个量词——「对所有偶数, 其平方为偶」——读者不难核验. 第二层引入一次交替: 「对任意数 N, 存在大于 N 的素数.」这仍可应付. 第三层再引入一次交替, 认知负荷在此急剧上升.
+
+────────────────────────────────────────────────────
+
+The epsilon-delta definition of a limit from introductory mathematical analysis is a standard example at the third layer: for all ε greater than zero, there exists δ greater than zero, such that for all x satisfying a certain distance condition, the function value lies within ε of the limit. Three alternating quantifiers. Students who encounter this definition for the first time—even students who can follow each individual step—consistently report that holding all three clauses in view simultaneously is the point at which intuition begins to fail. The definition is not obscure because it is poorly written; it is hard because its logical structure genuinely reaches the boundary of unassisted human working memory.
+
+【中文】初等数学分析中极限的 ε-δ 定义是第三层的标准例子: 对所有大于零的 ε, 存在大于零的 δ, 使得对所有满足某距离条件的 x, 函数值落在极限的 ε 邻域内. 三个交替量词. 初遇此定义的学生——即便能跟上每一步——常报告说: 同时把三款条件都放在视野里, 正是直觉开始失灵之处. 定义难懂, 并非写得差; 难在其逻辑结构确实抵达了无外援人类工作记忆的边界.
+
+────────────────────────────────────────────────────
+
+This boundary explains the human preference for elegant presentation. When a proof can be compressed into a form that fits within a few steps, working memory is freed to look for connections rather than merely track the argument. Elegance, in this sense, is not purely an aesthetic preference; it is a cognitive tool. The demand for economical proofs is an adaptation to a real limitation. Rota's insight that presentation and enlightenment are distinct criteria is sharpened by this observation: what looks elegant to a human reader is what costs the least cognitive effort to process, not necessarily what reveals the deepest structure. The preference for Euclid over Euler in a first course on number theory is not a judgement about mathematical depth—it is a judgement about where a student's working memory is currently allocated.
+
+【中文】这条边界解释了人类对优雅呈现的偏好. 当证明能压缩成几步之内的形式时, 工作记忆便可腾出来寻找联系, 而不只是跟踪论证. 此意义上的优雅并非纯粹审美偏好; 它是一种认知工具. 对简洁证明的需求, 是对真实局限的适应. 罗塔关于「呈现」与「启迪」是不同标准的洞见, 由此更锐利: 对人类读者显得优雅的, 是处理成本最低的形式, 未必是揭示最深结构的形式. 数论入门课偏爱欧几里得而非欧拉, 并非关于数学深度的判断——而是关于学生工作记忆此刻分配在何处的判断.
+
+────────────────────────────────────────────────────
+
+Recent developments in artificial intelligence make this boundary visible from the other side. When an AI system works on a mathematical problem, it is not subject to the same working-memory constraints. Two capacities matter. The first is breadth of knowledge: a large language model trained on the mathematical literature can draw on connections across fields that no individual researcher is likely to hold simultaneously in mind. The second is depth of reasoning: a chain of argument involving many nested quantifiers or a long sequence of algebraic substitutions does not become harder to track as it grows. What exhausts a human reader is a matter of scale for a system whose operation does not depend on conscious attention to each step.
+
+【中文】人工智能的近期发展从另一侧让这条边界可见. AI 系统处理数学问题时, 不受同样的工作记忆约束. 有两种能力很关键. 其一是知识广度: 在数学文献上训练的大语言模型, 可调动跨领域联系, 而单个研究者很少能同时把它们放在心里. 其二是推理深度: 含多层嵌套量词或长串代数代换的论证链, 并不因变长而更难跟踪. 令人类读者筋疲力尽的, 对一个运作不依赖逐步有意识注意的系统而言, 只是规模问题.
+
+────────────────────────────────────────────────────
+
+In June 2026, an OpenAI model disproved the unit distance conjecture—the problem introduced in the previous section—by a route that illustrates both capacities (OpenAI, 2026). For decades, geometers working within the methods of discrete geometry had not found a construction exceeding the conjectured growth rate. The AI proof crossed into algebraic number theory, using properties of integer rings and properties of splitting primes in algebraic extensions to construct point sets with more unit-distance pairs than the conjecture permitted. The result was confirmed by nine mathematicians in a companion paper; Tim Bloom described the argument as valid, and Timothy Gowers called it a milestone (Alon et al., 2026). The knowledge required was available in the literature; the connection between planar geometry and algebraic number theory was not one a researcher working within either field alone was positioned to make. This is exactly the kind of cross-domain bridge that Euler's proof opened for arithmetic and analysis—but constructed by a system not constrained by the cognitive specialisation that organises human mathematical practice.
+
+【中文】2026 年 6 月, 一个 OpenAI 模型反驳了单位距离猜想——即上一节引入的问题——其路径同时展示了上述两种能力 (OpenAI, 2026). 数十年来, 在离散几何方法内工作的几何学家, 未能找到超过猜想增长率的构造. AI 证明跨入代数数论, 利用整数环的性质以及代数扩张中分裂素数的性质, 构造出单位距离对数多于猜想所许的点集. 结果由九位数学家在伴随论文中确认; Tim Bloom 称论证有效, Timothy Gowers 称之为里程碑 (Alon 等, 2026). 所需知识本已见于文献; 平面几何与代数数论之间的联系, 却不是只在其中一领域工作的研究者所易建立的. 这正是欧拉证明为算术与分析所打开的那种跨域桥梁——却由一个不受组织人类数学实践的那种认知专门化所约束的系统建成.
+
+────────────────────────────────────────────────────
+
+The companion paper does more than confirm the result. It rewrites part of the proof in a form that mathematicians can follow more directly—the single-prime construction described in the previous section being one example (Alon et al., 2026, §§1.2–2). This rewriting is not editorial tidying. It is an act of translation: taking a valid but cognitively demanding argument and finding a presentation that lets a human reader see which steps were essential. The loop is now explicit. AI supplies arguments that exceed the human working-memory threshold; human mathematicians translate those arguments back into forms that fit within it. Each direction of travel produces a different kind of contribution. The AI contribution lies in the result it establishes and the structural connections it exploits. The human contribution lies in making those connections accessible—in turning a correct argument into one that a reader can follow, examine, and use.
+
+【中文】伴随论文不止确认结果. 它把证明的一部分改写成数学家更能直接跟上的形式——上一节所述的单素数构造即为一例 (Alon 等, 2026, §§1.2–2). 这种改写不是编辑上的收拾. 它是一种翻译: 把正确但认知要求很高的论证, 转成让人类读者看见哪些步骤是本质的呈现. 循环至此显明. AI 提供越过人类工作记忆阈值的论证; 人类数学家再把它们译回阈值之内的形式. 每个方向产生不同类型的贡献. AI 的贡献在于它确立的结果与它所利用的结构联系. 人类的贡献在于使这些联系可及——把正确的论证变成读者能跟上、审视并使用的论证.
+
+────────────────────────────────────────────────────
+
+This loop returns us to the central distinction of this essay. The AI proof is not more valuable because it is more complex; Euler's proof is not less valuable because it is less immediately accessible than Euclid's. Mathematical value lies in what a proof establishes, what structural connections it makes visible, and what it allows a reader to do next. Elegance is a measure of how readily a human reader can reach that value from a given starting point—constrained, as we now understand more precisely, by the cognitive limits that the arithmetical hierarchy helps to map.
+
+【中文】这一循环把我们带回本文的核心区分. AI 证明并不因更复杂而更有价值; 欧拉证明也不因不如欧几里得那么立刻可及而减损价值. 数学价值在于一个证明确立了什么, 显出了哪些结构联系, 以及让读者接下来能做什么. 优雅则度量: 从某一起点出发, 人类读者能多容易抵达那种价值——而我们现在更精确地理解到, 它受算术分层所帮助刻画的那些认知限度所约束.
+
+
+════════════════════════════════════════════════════
+5. What elegance lets us judge
+════════════════════════════════════════════════════
+
+Return to the square of sixteen tiles. If a student can draw the border of nine and explain its two arms and shared corner, the teacher has evidence of what the diagram accomplished. A different student might prefer the chessboard colouring for its symmetry. That preference is intelligible too, but it gives the teacher little reason to choose the chessboard for a lesson about odd numbers. Aesthetic judgement becomes more informative when we specify what someone has come to understand.
+
+【中文】回到那个十六块瓷砖的正方形。如果一位学生能画出九块的边框，并解释其两条臂和共同角落，教师就有了证据，知道这张图完成了什么。另一位学生可能更喜欢棋盘色，因为它的对称性。这种偏好也是可以理解的，但它给教师很少理由在讲授奇数这一课时选择棋盘格。当我们指明某人已经理解了什么，美学判断就变得更有信息量。
+
+【修改意见】对第一节的回扣有效。可以在最后一句前加一句连接 Section 4 的话，使结论不显孤立："In a world where AI can supply arguments that exceed human cognitive reach, specifying what a reader has come to understand is more pressing, not less."这将 Section 4 的论点自然拉入结论，而不需要重复其细节。
+
+────────────────────────────────────────────────────
+
+The same care belongs in research. Looking back from the one-prime construction, it is easy to treat the earlier need for several primes as an obvious blemish. Before the conjecture was disproved, even that more demanding construction was enough to change the question facing geometers. They could now investigate how far the old bound fails. The later proof earned a different distinction by showing how much could be dispensed with along the way.
+
+【中文】研究领域亦然。从"单一素数"这个构造回望，很容易把之前对多个素数的需求视为一个明显的缺陷。但在猜想被反驳之前，即使是那个要求更高的构造，也足以改变几何学家所面临的问题：他们现在可以研究旧界限的失效程度有多大。后来的证明则通过展示沿途可以舍弃多少条件，获得了另一种意义上的价值。
+
+【修改意见】实质性好，但可以用 Section 4 建立的词汇再加一句，使三层框架在此收束："The original proof contributed a result; the revision contributed an understanding of which assumptions that result required."这把"贡献（Contribution）""呈现（Presentation）""理解（Understanding）"三者的区分清晰对应到具体案例，完成全文论证的最后闭环。
+
+────────────────────────────────────────────────────
+
+Hardy invites us to notice how much a simple idea can do. Rota asks what enables a reader to recognise that achievement, sometimes only after considerable work. Read together, they give us a more generous and more exacting way to judge mathematics. We can credit an awkward first proof for the question it settles, and we can ask of a beautifully presented one which step, relationship or possibility its beauty has helped bring into view.
+
+【中文】哈代邀请我们注意一个简单的思想能做多少事。罗塔追问是什么让读者能够认识到这种成就——有时要经过相当多的工作才能做到。两人合读，给了我们一种更宽广、也更严格的评判数学的方式。我们可以肯定一个拙劣的初始证明因其解决的问题而有价值，也可以追问一个呈现精美的证明：它的美，帮助我们看见了哪个步骤、哪种关系或哪种可能性。
+
+【修改意见】最后一句优雅有力，保留。建议在段末补充一句显式对接课程 CLO，因为课程要求论文须有清晰的 CLO 关联（CLO 1 & CLO 2），且这句不会是贴标签式的附会："Mathematics develops as a human cultural practice not despite this tension—between the drive to compress and the need to reach beyond compression—but through it; each generation refines what it can teach while extending its reach into what no single mind could previously hold."这回应 CLO 1（数学的"Way"与美）和 CLO 2（数学作为人类文化实践），与全文的 AI-human loop 论点自然衔接。
+
+
+════════════════════════════════════════════════════
+References
+════════════════════════════════════════════════════
+
+Alon, N., Bloom, T. F., Gowers, W. T., Litt, D., Sawin, W., Shankar, A., Tsimerman, J., Wang, V., & Wood, M. M. (2026). Remarks on the disproof of the unit distance conjecture. arXiv:2605.20695.
+
+Archimedes. (1897). Measurement of a circle (T. L. Heath, Trans.). In The works of Archimedes. Cambridge University Press. (Original work approx. 250 BCE)
+
+Euler, L. (1744). Variae observationes circa series infinitas. Commentarii academiae scientiarum Petropolitanae, 9, 160–188. (Euler Archive, E72)
+
+Hardy, G. H. (1940). A mathematician's apology. Cambridge University Press.
+
+Kleene, S. C. (1943). Recursive predicates and quantifiers. Transactions of the American Mathematical Society, 53(1), 41–73.
+
+OpenAI. (2026). Planar point sets with many unit distances.
+
+Ramanujan, S. (1914). Modular equations and approximations to π. Quarterly Journal of Pure and Applied Mathematics, 45, 350–372. (eq. 44)
+
+Rota, G.-C. (1997). The phenomenology of mathematical beauty. Synthese, 111(2), 171–182.
